@@ -1,6 +1,6 @@
 # CNX Energy Website — To-do
 
-_Last updated: 2026-10-18. Client goal: launch the first version this week._
+_Last updated: 2026-12-06. Client goal: launch the first version this week._
 
 **Rule from the client (13 Oct):** no coding of NEW pages until they review the wireframes and confirm. Revisions, About Us changes and backend features are OK now.
 
@@ -37,6 +37,25 @@ Already done locally (goes out with this push):
 - [x] C9 Floating bar buttons work; labels and links editable per product
 - [x] Show/Hide for every page (Settings → Page visibility); links to missing pages never 404
 - [x] Duplicate "| CNX Energy | CNX Energy" titles fixed
+
+## 0c. Revision 1201 + solar-panel product pages (Vicky, 6 Dec)
+
+Done locally, committed `263e947` (not pushed, not live):
+- [x] Five product pages from "products pages-solar panel.zip": Back-Contact, HJT, N-Type TOPCon, ODM & Private Label, Revamping & Replacement — `/manufacturing/solar-panels/{bc,hjt,topcon,odm,revamping}`, editable in Pages like the other block pages
+- [x] 1 Home banner shows the whole photo; 2 banner copy moved to the middle
+- [x] 3 Home "CurrentWave Revamping" card uses the full NEW/PAST "Made For Replacement" image
+- [x] 4 About Us "Project Developers & Asset Owners" card uses the client's revamping photo
+- [x] 5 FAQ: contact card stays in view beside the questions; no tall empty column
+- [x] 6 Mega menu opens on the current page's group (Off-grid → Renewable Projects)
+- [x] Migration `20261206090000_revision_1201_images` swaps the two images in saved Pages content on live
+
+Open:
+- [ ] French copy of the five pages is still English
+- [ ] Brief asked for `/products/manufacturing/...` URLs; built under `/manufacturing/solar-panels/...` to match the site — confirm with client
+- [ ] Old Figma BC page (live slug `bc-solar-panels`) is off the menu but still reachable — redirect it to `/manufacturing/solar-panels/bc` once approved
+- [ ] If the live dashboard ever saved Revamping page text, that saved text overrides the new copy — check after deploy ("Use default" restores it)
+- [ ] Photos on the five pages are from the existing image pack — ask for real product, factory and project photos
+- [?] These are new pages (Phase 2 scope) — confirm billing with the client
 
 ## 0b. Revision 1022 (docx "website modification suggestions 1022" + "CNX-About us Page", 24 Oct)
 
