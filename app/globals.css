@@ -494,8 +494,10 @@ html.lenis body {
 }
 
 /* Phones/tablets: the aside dissolves so the order is heading → questions →
-   inquiry card. Desktop: heading + card form one sticky column beside the
-   questions, so a long FAQ never leaves the left side blank (revision 1022). */
+   inquiry card. Desktop (revision 1201): the heading runs across the top and
+   only the inquiry card sits beside the questions, held in view (sticky) while
+   they scroll — the left column is never taller than the list, so no blank
+   space opens up under a short FAQ. */
 .faq-aside {
   display: contents;
 }
@@ -503,16 +505,15 @@ html.lenis body {
 @media (width >= 64rem) {
   .faq-grid {
     grid-template-columns: 420fr 760fr;
-    grid-template-areas: "aside accordion";
+    grid-template-areas: "header header" "contact accordion";
     column-gap: 80px;
-    row-gap: 0;
+    row-gap: 48px;
     align-items: start;
   }
-  .faq-aside {
-    grid-area: aside;
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
+  .faq-header {
+    max-width: 760px;
+  }
+  .faq-contact-area {
     position: sticky;
     top: 136px;
   }
@@ -689,7 +690,8 @@ html.lenis body {
 }
 
 /* Hero carousel (desktop): slow continuous "Ken Burns" zoom on the active
-   slide. Scales 1 → 1.07 over the full autoplay duration (set inline from
+   slide. Scales 1 → 1.035 over the full autoplay duration (kept small so the
+   whole photo stays in view — client revision 1201) (set inline from
    AUTOPLAY_MS in HeroCarousel.tsx). Runs once per activation; re-triggered by
    a key change on each activation. animation-fill-mode: both holds the final
    scale so a slide leaving mid-zoom doesn't snap back during its crossfade. */
@@ -706,7 +708,7 @@ html.lenis body {
     transform: scale(1);
   }
   to {
-    transform: scale(1.07);
+    transform: scale(1.035);
   }
 }
 

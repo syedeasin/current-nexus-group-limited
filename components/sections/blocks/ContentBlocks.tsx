@@ -10,7 +10,7 @@ import SceneCarousel from "@/components/sections/home/application-scenes/SceneCa
 import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "@/components/icons/ArrowRight";
-import { CircleCheck } from "lucide-react";
+import { ArrowUpRight, CircleCheck } from "lucide-react";
 import BlockHeader, { BlockIntro, BlockTitle, paragraphs } from "@/components/sections/blocks/BlockHeader";
 import { pageIcon } from "@/lib/page-content/icons";
 import { entries, str } from "@/lib/page-content/read";
@@ -53,18 +53,30 @@ export function BlockSection({ data, tone, children, centered = false, id }: Blo
   );
 }
 
-/** Gold-underlined text link with an arrow, used under rows and cards. */
+/** An address outside the site (opens in a new tab). */
+export function isExternalHref(href: string): boolean {
+  return /^https?:\/\//i.test(href);
+}
+
+/** Gold-underlined text link with an arrow, used under rows and cards. Outside sources open in a new tab. */
 export function TextLink({ href, label, dark = false, className }: { href: string; label: string; dark?: boolean; className?: string }) {
   if (!href || !label) return null;
+  const classes = cn(
+    "group inline-flex w-fit items-center gap-8 text-p3 font-semibold underline decoration-secondary decoration-2 underline-offset-8 transition-colors duration-150 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary",
+    dark ? "text-white" : "text-neutral-1",
+    className
+  );
+  if (isExternalHref(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {label}
+        <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 transition-transform duration-200 group-hover:-translate-y-2 group-hover:translate-x-2 motion-reduce:transition-none" />
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className={cn(
-        "group inline-flex w-fit items-center gap-8 text-p3 font-semibold underline decoration-secondary decoration-2 underline-offset-8 transition-colors duration-150 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary",
-        dark ? "text-white" : "text-neutral-1",
-        className
-      )}
-    >
+    <Link href={href} className={classes}>
       {label}
       <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-2 motion-reduce:transition-none" />
     </Link>
@@ -78,7 +90,12 @@ export function BlockCta({ data, className }: { data: MessageTree; className?: s
   if (!label || !href) return null;
   return (
     <Reveal as="div" delay={cascade(3)} className={className}>
-      <Button href={href} size="lg" className="w-full whitespace-nowrap min-[481px]:w-fit">
+      <Button
+        href={href}
+        size="lg"
+        className="h-auto min-h-48 w-full py-12 text-center min-[481px]:h-48 min-[481px]:w-fit min-[481px]:whitespace-nowrap min-[481px]:py-0"
+        {...(isExternalHref(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         {label}
         <ArrowRight size={BUTTON_ICON_SIZE} />
       </Button>
@@ -336,7 +353,7 @@ export function FeatureCards({ data }: BlockProps) {
   const items = entries(data.items);
   const heading = str(data, "heading");
   const image = str(data, "image");
-  const aside = paragraphs(str(data, "intro")).length > 0 || Boolean(str(data, "ctaLabel"));
+  const aside = paragraphs(str(data, "intro")).length > 0 || Boolean(str(data, "ctaLabel")) || Boolean(str(data, "linkLabel"));
   return (
     <section aria-label={heading || undefined} className="relative isolate w-full overflow-hidden bg-neutral-1">
       {image ? <Image src={image} alt="" aria-hidden="true" fill sizes="100vw" className="-z-20 object-cover" /> : null}
@@ -353,6 +370,8 @@ export function FeatureCards({ data }: BlockProps) {
             <div className="flex flex-col items-start gap-24 lg:w-[40%] lg:shrink-0">
               <BlockIntro text={str(data, "intro")} dark />
               <BlockCta data={data} />
+              {/* A source to read further (e.g. research), as a quieter text link. */}
+              <TextLink href={str(data, "linkHref")} label={str(data, "linkLabel")} dark />
             </div>
           ) : null}
         </div>
@@ -392,7 +411,7 @@ export function Steps({ data, tone }: BlockProps) {
   // Long processes (5+ steps or a deliverable per step) read as a timeline.
   if (steps.length >= 5 || steps.some(([, step]) => str(step, "deliverable"))) return <StepTimeline data={data} tone={tone} />;
   const columns = steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
-  const aside = paragraphs(str(data, "intro")).length > 0 || Boolean(str(data, "ctaLabel"));
+  const aside = paragraphs(str(data, "intro")).length > 0 || Boolean(str(data, "ctaLabel")) || Boolean(str(data, "linkLabel"));
   return (
     <section aria-label={heading || undefined} className={cn("w-full scroll-mt-[120px]", SECTION_BG[tone])}>
       <Container className={cn("flex flex-col gap-48", SECTION_Y)}>
@@ -404,6 +423,7 @@ export function Steps({ data, tone }: BlockProps) {
             <div className="flex flex-col items-start gap-24 lg:w-[40%] lg:shrink-0">
               <BlockIntro text={str(data, "intro")} />
               <BlockCta data={data} />
+              <TextLink href={str(data, "linkHref")} label={str(data, "linkLabel")} />
             </div>
           ) : null}
         </div>
@@ -464,6 +484,7 @@ function StepTimeline({ data, tone }: BlockProps) {
           <BlockTitle eyebrow={str(data, "eyebrow")} heading={heading} />
           <BlockIntro text={str(data, "intro")} />
           <BlockCta data={data} />
+          <TextLink href={str(data, "linkHref")} label={str(data, "linkLabel")} />
           {str(data, "note") ? <p className="max-w-[480px] text-p4 text-neutral-5">{str(data, "note")}</p> : null}
         </div>
         <ol className={cn("flex flex-col rounded-16 border border-neutral-10 px-24 py-8 md:px-32", panelBg(tone))}>

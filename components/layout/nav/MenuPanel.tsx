@@ -78,6 +78,25 @@ function ProductCard({
 }
 
 /**
+ * Index of the group that owns `pathname` — its own page, one of its links, or
+ * any page under its path (the longest matching path wins) — or -1.
+ */
+function groupIndexForPath(groups: NavGroup[], pathname: string): number {
+  let best = -1;
+  let bestLength = -1;
+  groups.forEach((group, index) => {
+    const paths = [group.href, ...(group.links ?? []).map((link) => link.href)];
+    for (const path of paths) {
+      if ((pathname === path || pathname.startsWith(`${path}/`)) && path.length > bestLength) {
+        best = index;
+        bestLength = path.length;
+      }
+    }
+  });
+  return best;
+}
+
+/**
  * Second-level column, a rule, then the active group's third level.
  *
  * Hovering (or focusing) a second-level entry swaps the third level beside it,
@@ -96,15 +115,21 @@ function GroupsPanel({
   onClose: () => void;
 }) {
   const t = useTranslations("nav");
-  const [activeIndex, setActiveIndex] = useState(0);
+  // The group the current page belongs to (client revision 1201: on an
+  // Off-Grid page the panel opens on Renewable Projects, not Solutions).
+  const routeIndex = Math.max(0, groupIndexForPath(groups, pathname));
+  const [activeIndex, setActiveIndex] = useState(routeIndex);
   const [wasOpen, setWasOpen] = useState(isOpen);
+  const [openedOn, setOpenedOn] = useState(pathname);
 
-  // Reopening the menu starts from the first group again, not from wherever the
-  // pointer happened to leave off last time. Adjusted during render rather than
-  // in an effect so the closed panel never commits a stale highlight first.
-  if (wasOpen !== isOpen) {
+  // Reopening the menu (or landing on another page) starts from the current
+  // page's group again, not from wherever the pointer happened to leave off
+  // last time. Adjusted during render rather than in an effect so the closed
+  // panel never commits a stale highlight first.
+  if (wasOpen !== isOpen || openedOn !== pathname) {
     setWasOpen(isOpen);
-    if (!isOpen) setActiveIndex(0);
+    setOpenedOn(pathname);
+    if (!isOpen || openedOn !== pathname) setActiveIndex(routeIndex);
   }
 
   const active = groups[activeIndex] ?? groups[0];

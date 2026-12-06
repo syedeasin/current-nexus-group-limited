@@ -17,6 +17,7 @@ import {
   type BlockTone,
 } from "@/components/sections/blocks/ContentBlocks";
 import { Buyers, CaseExample, Comparison, Routes, TrustStrip } from "@/components/sections/blocks/RevampingBlocks";
+import { FormatCards, SectionMenu, SpecTable, TextMedia } from "@/components/sections/blocks/ProductBlocks";
 import { BLOCK_PAGES_NAMESPACE, getBlockPage, type BlockKind, type BlockSectionDef } from "@/lib/block-pages/config";
 import { bool, str } from "@/lib/page-content/read";
 import { getAt, isTree, type MessageTree } from "@/lib/page-content/tree";
@@ -35,15 +36,23 @@ const TONED: Partial<Record<BlockKind, (props: BlockProps) => React.ReactNode | 
   buyers: Buyers,
   caseExample: CaseExample,
   trust: TrustStrip,
+  formats: FormatCards,
+  table: SpecTable,
+  textMedia: TextMedia,
 };
 
+/** Kinds that need no anchor wrapper: the banner, the sticky menu (a wrapper would end its sticky run) and the form (sets its own id). */
+const ANCHORLESS = new Set<BlockKind>(["hero", "sectionNav", "inquiry"]);
+
 /** Kinds that draw their own fixed background, so the white / grey rhythm skips them. */
-const OWN_BACKGROUND = new Set<BlockKind>(["hero", "cta", "features"]);
+const OWN_BACKGROUND = new Set<BlockKind>(["hero", "cta", "features", "sectionNav"]);
 
 function renderSection(pageKey: string, section: BlockSectionDef, data: MessageTree, tone: BlockTone) {
   switch (section.kind) {
     case "hero":
       return <BlockHero data={data} />;
+    case "sectionNav":
+      return <SectionMenu data={data} />;
     case "features":
       return <FeatureCards data={data} tone="dark" />;
     case "inquiry":
@@ -98,9 +107,17 @@ export default async function BlockPage({ pageKey }: { pageKey: string }) {
 
   return (
     <>
-      {visible.map(({ section, data, tone }) => (
-        <Fragment key={section.id}>{renderSection(page.key, section, data, tone)}</Fragment>
-      ))}
+      {/* Each section answers to its id as an anchor (#formats, #faq …) for the
+          banner buttons and the in-page menu; the form sets its own. */}
+      {visible.map(({ section, data, tone }) =>
+        ANCHORLESS.has(section.kind) ? (
+          <Fragment key={section.id}>{renderSection(page.key, section, data, tone)}</Fragment>
+        ) : (
+          <div key={section.id} id={section.id} className="scroll-mt-[72px] focus:outline-none">
+            {renderSection(page.key, section, data, tone)}
+          </div>
+        )
+      )}
     </>
   );
 }

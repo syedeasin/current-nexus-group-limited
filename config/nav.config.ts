@@ -110,10 +110,7 @@ export const NAV_ITEMS: NavItem[] = [
             { labelKey: "backContact", href: "/manufacturing/solar-panels/bc" },
             { labelKey: "hjt", href: "/manufacturing/solar-panels/hjt" },
             { labelKey: "topcon", href: "/manufacturing/solar-panels/topcon" },
-            {
-              labelKey: "odmVerticalSolarModules",
-              href: "/manufacturing/solar-panels/odm-vertical-solar-modules",
-            },
+            { labelKey: "odmVerticalSolarModules", href: "/manufacturing/solar-panels/odm" },
             { labelKey: "revamping", href: "/manufacturing/solar-panels/revamping" },
           ],
         },
@@ -321,17 +318,6 @@ export function buildNavItems({ solutions = [], manufacturing = [], brands = [],
     manufacturingLinks.set(key, links);
   }
 
-  function withDynamicGroups(item: NavItem, source: Map<NavLabelKey, NavLink[]>): NavItem {
-    if (item.panel.kind !== "groups") return item;
-    return {
-      ...item,
-      panel: {
-        ...item.panel,
-        groups: item.panel.groups.map((group) => ({ ...group, links: source.get(group.labelKey) ?? [] })),
-      },
-    };
-  }
-
   // Solutions & Projects always lists the client's full page set (revision
   // 1022): published pages link and use their dashboard label, the rest show
   // as plain text until they are published (SafeLink), and any extra
@@ -359,9 +345,32 @@ export function buildNavItems({ solutions = [], manufacturing = [], brands = [],
     };
   }
 
+  // Solar Panels always lists its five product pages (client revision 1201:
+  // Back-Contact, HJT, TOPCon, ODM & Private Label, Revamping), which are
+  // code-built pages; any other published Solar Panels page from Dashboard →
+  // Manufacturing is appended unless it shares a planned page's first slug
+  // word (an older "bc-solar-panels" page is superseded by /bc). BESS stays
+  // fully data-driven.
+  function withManufacturingGroups(item: NavItem): NavItem {
+    if (item.panel.kind !== "groups") return item;
+    return {
+      ...item,
+      panel: {
+        ...item.panel,
+        groups: item.panel.groups.map((group) => {
+          const live = manufacturingLinks.get(group.labelKey) ?? [];
+          if (group.labelKey !== "solarPanels") return { ...group, links: live };
+          const planned = group.links ?? [];
+          const plannedWords = new Set(planned.map((link) => firstSlugWord(link.href)));
+          return { ...group, links: [...planned, ...live.filter((link) => !plannedWords.has(firstSlugWord(link.href)))] };
+        }),
+      },
+    };
+  }
+
   const items = NAV_ITEMS.map((item) => {
     if (item.labelKey === "solutionsProjects") return withFullSolutionGroups(item);
-    if (item.labelKey === "manufacturing") return withDynamicGroups(item, manufacturingLinks);
+    if (item.labelKey === "manufacturing") return withManufacturingGroups(item);
     if (item.labelKey === "tier1Brands" && item.panel.kind === "brands") {
       const items = brands.map((brand) => ({
         label: brand.name,

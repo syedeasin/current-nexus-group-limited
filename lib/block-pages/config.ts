@@ -30,7 +30,11 @@ export type BlockKind =
   | "buyers"
   | "caseExample"
   | "trust"
-  | "inquiry";
+  | "inquiry"
+  | "sectionNav"
+  | "formats"
+  | "table"
+  | "textMedia";
 
 export interface BlockSectionDef {
   /** Message key under the page, also the section's anchor id (#inquiry). */
@@ -65,7 +69,97 @@ const FAQ: BlockSectionDef = { id: "faq", kind: "faq", label: "FAQ" };
 const CTA: BlockSectionDef = { id: "cta", kind: "cta", label: "Bottom call to action" };
 const WHY: BlockSectionDef = { id: "whyChoose", kind: "features", label: "Why choose CNX" };
 
-export const BLOCK_PAGES: BlockPageDef[] = [
+/* Solar Panels product pages (client revision 1201, "products pages - solar
+   panel"): banner, in-page menu, formats or programme options, technology,
+   applications, documents, FAQ, related products and a project inquiry form. */
+const SECTION_NAV: BlockSectionDef = {
+  id: "nav",
+  kind: "sectionNav",
+  label: "In-page menu",
+  description: "Links to the sections below; each Link points at a section id (#formats, #faq, #inquiry …).",
+};
+const RELATED: BlockSectionDef = { id: "related", kind: "products", label: "Related products and services" };
+const productInquiry = (label: string): BlockSectionDef => ({
+  id: "inquiry",
+  kind: "inquiry",
+  label,
+  description: "Add, remove, reorder or hide fields. The Email field is always shown and required. Requests arrive in Dashboard → Inquiries.",
+});
+
+const SOLAR_PANEL_PAGES: BlockPageDef[] = [
+  {
+    key: "backContact",
+    label: "Back-Contact Solar Modules",
+    group: "Manufacturing",
+    href: "/manufacturing/solar-panels/bc",
+    description: "Manufacturing → Solar Panels → Back-Contact. Sample and quote requests arrive in Dashboard → Inquiries.",
+    sections: [
+      HERO,
+      SECTION_NAV,
+      { id: "formats", kind: "formats", label: "Module formats" },
+      { id: "technology", kind: "features", label: "How back-contact cells affect module design" },
+      { id: "applications", kind: "rows", label: "Applications in Japan and Europe" },
+      { id: "documents", kind: "textMedia", label: "Technical documents and samples" },
+      FAQ,
+      RELATED,
+      productInquiry("Sample / project quote form"),
+    ],
+  },
+  {
+    key: "hjt",
+    label: "HJT Solar Modules",
+    group: "Manufacturing",
+    href: "/manufacturing/solar-panels/hjt",
+    description: "Manufacturing → Solar Panels → HJT. Project review requests arrive in Dashboard → Inquiries.",
+    sections: [
+      HERO,
+      SECTION_NAV,
+      { id: "formats", kind: "formats", label: "Half-cell and multi-cut formats" },
+      { id: "technology", kind: "list", label: "How HJT performance fits the site" },
+      { id: "applications", kind: "rows", label: "Applications in Europe, Japan and Australia" },
+      { id: "documents", kind: "textMedia", label: "Technical documents and quality records" },
+      FAQ,
+      RELATED,
+      productInquiry("HJT project review form"),
+    ],
+  },
+  {
+    key: "topcon",
+    label: "N-Type TOPCon Solar Modules",
+    group: "Manufacturing",
+    href: "/manufacturing/solar-panels/topcon",
+    description: "Manufacturing → Solar Panels → TOPCon. Datasheet and quote requests arrive in Dashboard → Inquiries.",
+    sections: [
+      HERO,
+      SECTION_NAV,
+      { id: "formats", kind: "formats", label: "TOPCon module formats" },
+      { id: "technology", kind: "features", label: "How TOPCon technology works" },
+      { id: "applications", kind: "rows", label: "Applications by market" },
+      { id: "documents", kind: "textMedia", label: "Technical documents and project review" },
+      FAQ,
+      RELATED,
+      productInquiry("Datasheet and quote form"),
+    ],
+  },
+  {
+    key: "odm",
+    label: "ODM & Private Label Solar Modules",
+    group: "Manufacturing",
+    href: "/manufacturing/solar-panels/odm",
+    description: "Manufacturing → Solar Panels → ODM & Private Label. ODM briefs arrive in Dashboard → Inquiries.",
+    sections: [
+      HERO,
+      SECTION_NAV,
+      { id: "programs", kind: "rows", label: "Solar module programmes" },
+      { id: "customization", kind: "table", label: "What can be customised" },
+      { id: "process", kind: "steps", label: "How a private-label or ODM project proceeds" },
+      { id: "launch", kind: "textMedia", label: "Launch into your destination market" },
+      { id: "vertical", kind: "textMedia", label: "Vertical solar in practice" },
+      FAQ,
+      RELATED,
+      productInquiry("ODM brief form"),
+    ],
+  },
   {
     key: "revamping",
     label: "Solar Panel Revamping",
@@ -74,33 +168,20 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Manufacturing → Solar Panels → Revamping. Plant assessment requests arrive in Dashboard → Inquiries.",
     sections: [
       HERO,
-      {
-        id: "routes",
-        kind: "routes",
-        label: "Replacement routes (4 selectable cards)",
-        description: "“Goal in the form” must match one of the Project goal options in the inquiry form exactly; choosing the card pre-selects it.",
-      },
-      { id: "solutions", kind: "list", label: "Replacement solution (4 cards)" },
-      { id: "comparison", kind: "comparison", label: "Why choose CNX (comparison table)" },
-      { id: "buyers", kind: "buyers", label: "Solutions for different buyers" },
-      {
-        id: "caseExample",
-        kind: "caseExample",
-        label: "Project case example",
-        description: "Keep the “Simulation case” badge and note until a real, authorised CNX project replaces this example.",
-      },
-      { id: "process", kind: "steps", label: "Supply & delivery process" },
-      { id: "products", kind: "products", label: "Product recommendations", description: "Cards with the same Group are shown together under that group name." },
+      SECTION_NAV,
+      { id: "services", kind: "rows", label: "Revamping services for operating PV plants" },
+      { id: "compatibility", kind: "table", label: "What we check before a replacement is specified" },
+      { id: "process", kind: "steps", label: "How a revamping project proceeds" },
+      { id: "markets", kind: "list", label: "Revamping projects in Europe and Japan" },
       FAQ,
-      {
-        id: "inquiry",
-        kind: "inquiry",
-        label: "Plant assessment form",
-        description: "Add, remove, reorder or hide fields. The Email field is always shown and required. Validation and consent texts are shared with Pages → Contact.",
-      },
-      { id: "trust", kind: "trust", label: "Trust signals" },
+      RELATED,
+      productInquiry("Plant assessment form"),
     ],
   },
+];
+
+export const BLOCK_PAGES: BlockPageDef[] = [
+  ...SOLAR_PANEL_PAGES,
   {
     key: "solutionsHub",
     label: "Solutions (overview)",

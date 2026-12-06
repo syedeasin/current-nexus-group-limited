@@ -317,10 +317,11 @@ export default function HeroCarousel({
         ))}
 
         {/* A shade behind the header so the white logo and menu read on bright
-            skies, a light veil over the middle, and the darkest part at the
-            bottom under the copy. */}
+            skies, an oval veil behind the centred copy, and a light fade at the
+            foot into the next section — the rest of the photo stays clear
+            (client revision 1201). */}
         <div
-          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,13,27,0.6)_0%,rgba(10,13,27,0.3)_20%,rgba(10,13,27,0.3)_45%,rgba(10,13,27,0.75)_75%,rgba(10,13,27,0.95)_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_58%_42%_at_50%_54%,rgba(10,13,27,0.62)_0%,rgba(10,13,27,0.38)_60%,rgba(10,13,27,0)_100%),linear-gradient(to_bottom,rgba(10,13,27,0.6)_0%,rgba(10,13,27,0.18)_18%,rgba(10,13,27,0.18)_78%,rgba(10,13,27,0.6)_100%)]"
           aria-hidden="true"
         />
 
@@ -341,8 +342,11 @@ export default function HeroCarousel({
         />
 
         {/* The copy lets clicks fall through to the halves, except on the
-            button and the dots. */}
-        <Container className="pointer-events-none relative z-10 flex min-h-720 flex-col items-center justify-end gap-40 pt-108 pb-48 xl:min-h-960 xl:pb-110">
+            button and the dots. The banner is as tall as the 16:9 slide photos
+            at the window's width (never under 600px), so the whole photo shows
+            instead of a zoomed-in middle, and the copy sits in the vertical
+            middle (client revision 1201). */}
+        <Container className="pointer-events-none relative z-10 flex min-h-[max(600px,56.25vw)] flex-col items-center justify-center gap-40 pt-108 pb-64">
           <div aria-live="polite" className="flex w-full flex-col items-center gap-40">
             <div className="flex w-full flex-col items-center gap-19 text-center">
               <TextReveal delay={HERO_HEADING_DELAY_MS} className="w-full xl:max-w-888">

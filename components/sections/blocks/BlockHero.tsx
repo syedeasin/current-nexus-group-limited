@@ -27,6 +27,8 @@ export default function BlockHero({ data }: { data: MessageTree }) {
   const secondary = { label: str(data, "secondaryLabel"), href: str(data, "secondaryHref") };
   const [lead = "", ...rest] = paragraphs(str(data, "description"));
   const note = str(data, "note");
+  // Product pages: a transparent module cutout on the right (desktop), beside the copy.
+  const productImage = rest.length === 0 ? str(data, "productImage") : "";
 
   return (
     <section
@@ -48,7 +50,8 @@ export default function BlockHero({ data }: { data: MessageTree }) {
         className={cn(
           "relative z-10 grid gap-40 pt-120 pb-56 md:pt-140 md:pb-80 xl:pb-100",
           // The glass panel takes a fixed 400px; without it the copy has the full width.
-          rest.length > 0 && "lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-end lg:gap-64"
+          rest.length > 0 && "lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-end lg:gap-64",
+          productImage && "lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end lg:gap-64 xl:grid-cols-[minmax(0,1fr)_minmax(0,480px)]"
         )}
       >
         <div className="flex flex-col gap-28">
@@ -108,6 +111,23 @@ export default function BlockHero({ data }: { data: MessageTree }) {
             </Reveal>
           ) : null}
         </div>
+
+        {productImage ? (
+          <Reveal as="div" delay={HERO_CTA_DELAY_MS} className="relative hidden aspect-square w-full lg:block">
+            {/* Cool backlight so a black module still reads on the navy banner. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(120,146,220,0.42)_0%,rgba(70,92,170,0.18)_42%,rgba(10,13,27,0)_70%)]"
+            />
+            <Image
+              src={productImage}
+              alt={str(data, "productImageAlt")}
+              fill
+              sizes="480px"
+              className="object-contain drop-shadow-[0_32px_48px_rgba(0,0,0,0.5)]"
+            />
+          </Reveal>
+        ) : null}
 
         {/* Desktop: the longer supporting copy and the note move into a glass
             panel at the bottom right, so the left column stays headline, lead

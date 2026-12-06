@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Search } from "lucide-react";
@@ -31,6 +31,13 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
   const forceOpen = openKey !== null || isSearchOpen || isMobileOpen;
   const { visual, hidden } = useHeaderScroll({ forceOpen, pathname });
   const isTransparent = visual === "transparent";
+  const barShown = !isTransparent && !hidden;
+
+  // Lets sticky in-page menus (product-page section nav) sit under the white
+  // bar while it is on screen and move up to the top edge once it slides away.
+  useEffect(() => {
+    document.documentElement.dataset.header = barShown ? "shown" : "hidden";
+  }, [barShown]);
 
   function handleHoverItem(key: string) {
     setIsSearchOpen(false);

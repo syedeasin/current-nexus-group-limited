@@ -149,7 +149,7 @@
             },
             "odmVerticalSolarModules": {
               "title": "CurrentWave Revamping",
-              "image": "/images/client/products/tab/currentwave-revamping.webp",
+              "image": "/images/client/products/tab/currentwave-revamping-full.webp",
               "href": "/manufacturing/solar-panels/revamping"
             }
           }
@@ -560,7 +560,7 @@
     "backContact": "CurrentWave BC",
     "hjt": "CurrentWave HJT",
     "topcon": "CurrentWave TOPCon",
-    "odmVerticalSolarModules": "ODM-Vertical Solar Modules",
+    "odmVerticalSolarModules": "ODM & Private Label",
     "odmVertical": "ODM-Vertical Solar",
     "revamping": "CurrentWave Revamping",
     "residentialBess": "Residential BESS",
@@ -641,8 +641,8 @@
           "odm": {
             "title": "ODM / Private Label Solar Modules",
             "description": "Launch premium solar products faster with customized OEM and ODM manufacturing.",
-            "image": "/images/client/products/cutout/private-label-solar-modules.webp",
-            "href": "/manufacturing/solar-panels/odm-vertical-solar-modules",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "href": "/manufacturing/solar-panels/odm",
             "featured": ""
           }
         }
@@ -1085,8 +1085,8 @@
             "body": "Customized replacement modules for existing PV plants, including PV revamping and repowering projects.",
             "featured": "true",
             "featuredLabel": "PV Revamping & Repowering",
-            "image": "/images/news/news-hjt-tracker.webp",
-            "imageAlt": "Technicians servicing an operating solar plant",
+            "image": "/images/client/about/revamping.webp",
+            "imageAlt": "Legacy solar module beside its CNX replacement module on a rooftop",
             "linkLabel": "Explore PV Revamping",
             "linkHref": "/manufacturing/solar-panels/revamping"
           }
@@ -1892,409 +1892,225 @@
     }
   },
   "blockPages": {
-    "revamping": {
+    "backContact": {
       "meta": {
-        "title": "Solar Panel Replacement & PV Revamping Solutions",
-        "description": "Replace ageing or discontinued solar modules with a compatibility-led plan. CNX reviews dimensions, mounting, electrical parameters, target power and documentation before you order."
+        "title": "Back-Contact Solar Modules and All-Black Panels",
+        "description": "Compare all-black and large-format bifacial back-contact solar modules from CNX. Request product images, model documents, a sample or a project quote."
       },
       "hero": {
-        "eyebrow": "Solar Panel Replacement | PV Revamping | Repowering",
-        "heading": "Customized Solar Panel Replacement Solutions for Aging PV Systems",
-        "description": "Replace ageing or discontinued modules with a solution designed around your existing plant—not just the latest panel wattage.\nCNX helps solar asset owners, O&M teams and EPC contractors assess replacement options for ageing photovoltaic plants. We coordinate project-specific checks for module dimensions, mounting details, electrical parameters, target power ratings and documentation—so you can identify key compatibility risks before committing to procurement.",
-        "image": "/images/hero/hero-750w-solar.webp",
-        "imageAlt": "Technician inspecting the modules of a ground-mounted solar plant",
-        "primaryLabel": "Get Your Free Plant Assessment",
-        "primaryHref": "#inquiry",
-        "secondaryLabel": "Explore Replacement Solutions",
-        "secondaryHref": "#solutions",
-        "note": "Share your plant location, installation year and existing module details to start a preliminary review."
+        "eyebrow": "Solar Panels · Back-Contact (BC)",
+        "heading": "Back-Contact Solar Modules",
+        "description": "Back-contact (BC) solar cells place both electrical contacts on the rear of the cell. The front surface is free of conventional busbars, giving the module a more uniform appearance. CurrentNexus (CNX) offers BC module options for premium residential roofs and larger commercial projects. Compare the compact all-black format for residential roofs with the large bifacial format for commercial or ground-mounted arrays.",
+        "image": "/images/manufacturing/bc-solar/productPageHeroBgDesktop.webp",
+        "imageAlt": "",
+        "imagePosition": "center",
+        "productImage": "/images/client/products/cutout/currentwave-bc.webp",
+        "productImageAlt": "Three-quarter view of an all-black back-contact module",
+        "primaryLabel": "Compare Back-Contact Formats",
+        "primaryHref": "#formats",
+        "secondaryLabel": "Request a Sample and Quote",
+        "secondaryHref": "#inquiry",
+        "note": ""
       },
-      "routes": {
-        "eyebrow": "Find your replacement route",
-        "heading": "What Do You Need to Solve in Your Existing PV Plant?",
-        "intro": "Every revamping project starts with a different constraint. Choose the closest match to your current challenge and tell us what you know about the original system.",
-        "cards": {
-          "discontinued": {
-            "icon": "package-search",
-            "title": "Replace Discontinued Solar Panels",
-            "description": "Your original module may no longer be available. Start with the model number, datasheet or label photos to identify the key specifications a replacement must meet.",
-            "ctaLabel": "Assess My Replacement Options",
-            "goal": "Discontinued module replacement"
+      "nav": {
+        "label": "On this page",
+        "links": {
+          "formats": {
+            "label": "Module Formats",
+            "href": "#formats"
           },
-          "dimensions": {
-            "icon": "ruler",
-            "title": "Match Existing Module Dimensions",
-            "description": "Compare length, width, frame height, mounting-hole positions and clamp zones before ordering—especially when the existing mounting structure is intended to remain.",
-            "ctaLabel": "Check Physical Compatibility",
-            "goal": "Like-for-like replacement"
+          "technology": {
+            "label": "Back-Contact Technology",
+            "href": "#technology"
           },
-          "electrical": {
-            "icon": "zap",
-            "title": "Review Electrical Compatibility",
-            "description": "Check module current and voltage characteristics against string configuration, inverter limits and protective devices before finalising a replacement.",
-            "ctaLabel": "Review Electrical Requirements",
-            "goal": "Not sure yet"
-          },
-          "targetPower": {
-            "icon": "sliders",
-            "title": "Control Target Power Rating",
-            "description": "If the plant has a defined capacity or contract constraint, assess like-for-like, target-power and higher-output options separately. Local requirements must be confirmed.",
-            "ctaLabel": "Discuss My Target Rating",
-            "goal": "Target power rating"
-          }
-        }
-      },
-      "solutions": {
-        "eyebrow": "Replacement solution",
-        "heading": "More Than a Panel Swap—A Compatibility-Led Replacement Plan",
-        "intro": "Choosing a replacement module is not only about watts per panel. The new specification needs to be assessed against the physical, electrical, structural and commercial constraints of the existing plant.",
-        "items": {
-          "physical": {
-            "icon": "ruler",
-            "title": "Physical Matching",
-            "description": "Review module length, width, frame profile, mounting-hole pattern, grounding points and clamp zones. The aim is to identify fit issues before procurement and avoid relying on unapproved on-site modifications."
-          },
-          "electrical": {
-            "icon": "zap",
-            "title": "Electrical Matching",
-            "description": "Review Voc, Vmp, Isc and Imp alongside string configuration, inverter MPPT range, maximum input voltage, temperature conditions, connectors and protective-device ratings."
-          },
-          "targetPower": {
-            "icon": "gauge",
-            "title": "Target Power Options",
-            "description": "Assess like-for-like replacement, a defined target wattage or a same-footprint upgrade where technically feasible. Final power tolerance and availability depend on the approved product specification."
-          },
-          "documentation": {
-            "icon": "file-check",
-            "title": "Documentation & Traceability",
-            "description": "Agree the required datasheets, applicable test reports, serial-number lists, flash-test data, EL images, warranty terms and market-specific documents before order confirmation."
-          }
-        },
-        "closing": "Make the replacement specification clearer before purchase—reducing avoidable mismatch risk, repeated clarification and installation surprises.",
-        "ctaLabel": "Discuss My Replacement Project",
-        "ctaHref": "#inquiry"
-      },
-      "comparison": {
-        "eyebrow": "Why choose CNX",
-        "heading": "Why Solar Asset Owners Choose a Compatibility-Led Approach",
-        "intro": "Replacing older modules can involve more than sourcing a new product. CNX helps coordinate the information and supply decisions that need to be resolved before an order is placed.",
-        "commonLabel": "Common Replacement Approach",
-        "cnxLabel": "CNX Approach",
-        "rows": {
-          "modules": {
-            "common": "One-size-fits-all modules",
-            "cnx": "Start with the original module data and site constraints; compare candidate replacements against the plant’s physical and electrical requirements."
-          },
-          "fit": {
-            "common": "Fit problems discovered on site",
-            "cnx": "Review dimensions, frame height, mounting-hole positions, clamp zones and weight before the specification is approved."
-          },
-          "wattage": {
-            "common": "Highest wattage chosen by default",
-            "cnx": "Compare like-for-like, target-rating and higher-output options against technical needs and applicable capacity requirements."
+          "applications": {
+            "label": "Applications",
+            "href": "#applications"
           },
           "documents": {
-            "common": "Documents chased after delivery",
-            "cnx": "Confirm the required technical and traceability document pack before order confirmation, subject to product availability."
+            "label": "Technical Documents",
+            "href": "#documents"
           },
-          "handoffs": {
-            "common": "Multiple disconnected supplier handoffs",
-            "cnx": "Coordinate the agreed technical review, product sourcing, documentation and logistics scope through one procurement workflow."
-          }
-        },
-        "benefit": "Clearer specifications, fewer avoidable procurement gaps and a more manageable path from assessment to delivery.",
-        "ctaLabel": "Request a Plant Assessment",
-        "ctaHref": "#inquiry"
-      },
-      "buyers": {
-        "eyebrow": "Solutions for different project needs",
-        "heading": "Replacement Support for Asset Owners, O&M Teams and EPC Contractors",
-        "intro": "Whether you manage a single ageing plant or multiple replacement projects, the first step is to clarify the existing system, target outcome and requirements that cannot change.",
-        "cards": {
-          "owners": {
-            "label": "For Solar Asset Owners & Plant Operators",
-            "title": "Protect the Value of Your Existing PV Asset",
-            "description": "When original modules fail, degrade or become difficult to source, you need a replacement route that accounts for the plant’s existing design and commercial conditions. CNX helps organise the information needed to compare feasible replacement options before procurement.",
-            "image": "/images/client/home/case-study.webp",
-            "linkLabel": "Assess My PV Plant",
-            "linkHref": "#inquiry"
+          "faq": {
+            "label": "FAQ",
+            "href": "#faq"
           },
-          "om": {
-            "label": "For O&M Providers",
-            "title": "Make Repeated Module Replacement Easier to Manage",
-            "description": "For maintenance teams handling discontinued modules or recurring replacements, consistent specifications and traceable documentation matter. CNX can help review the original module information and define a repeatable replacement checklist for the agreed project scope.",
-            "image": "/images/client/why-choose/technical-after-sales.webp",
-            "linkLabel": "Discuss O&M Replacement Needs",
-            "linkHref": "#inquiry"
-          },
-          "epc": {
-            "label": "For EPC Contractors & Repowering Developers",
-            "title": "Clarify Technical Requirements Before Ordering",
-            "description": "Replacement and repowering projects can involve module selection, inverter limits, structural checks, documentation and delivery sequencing. CNX coordinates the agreed product and technical information so your engineering team can review the proposed specification before order release.",
-            "image": "/images/client/why-choose/epc-financing.webp",
-            "linkLabel": "Share Project Requirements",
-            "linkHref": "#inquiry"
-          }
-        }
-      },
-      "caseExample": {
-        "eyebrow": "Application & project case",
-        "heading": "What a Repowering Project Can Achieve on the Same Site",
-        "intro": "An illustrative revamping scenario: an ageing plant re-equipped with high-efficiency modules while the land, mounting structure and grid connection stay in place.",
-        "image": "/images/client/about/revamping.webp",
-        "imageAlt": "Ageing solar module replaced by a new high-efficiency module",
-        "badge": "Simulation case",
-        "facts": {
-          "region": {
-            "label": "Region",
-            "value": "Japan"
-          },
-          "original": {
-            "label": "Original plant",
-            "value": "2012 · 3.2 MW"
-          },
-          "replacement": {
-            "label": "Replacement",
-            "value": "2026 · HJT 700 W"
-          },
-          "capacity": {
-            "label": "Capacity on the same land",
-            "value": "3.2 → 5.1 MW"
-          }
-        },
-        "stages": {
-          "before": {
-            "label": "Before",
-            "text": "Installed in 2012 with 3.2 MW of multicrystalline 270 W modules; power generation had decreased by 18%."
-          },
-          "after": {
-            "label": "After",
-            "text": "Replaced in 2026 with HJT 700 W modules: capacity on the same land area rises to 5.1 MW and annual power generation by 42%."
-          },
-          "result": {
-            "label": "Result",
-            "text": "The existing land, mounting structure and grid connection are reused, with an estimated CAPEX saving of 35%."
-          }
-        },
-        "note": "Simulation case based on industry-standard assumptions, not a completed CNX project. Results for a real plant depend on the site, the approved replacement specification and local requirements."
-      },
-      "process": {
-        "eyebrow": "Supply & delivery process",
-        "heading": "From Plant Information to a Confirmed Replacement Specification",
-        "intro": "A clear process helps reduce specification gaps, unnecessary quotation rounds and avoidable delivery delays.",
-        "steps": {
-          "share": {
-            "icon": "clipboard-list",
-            "title": "Share Plant Details",
-            "description": "Provide plant location, installed capacity, installation year, original module model and inverter details if known. Datasheets and label photos are helpful but not mandatory for the first contact.",
-            "deliverable": "You provide basic plant and module information."
-          },
-          "review": {
-            "icon": "search-check",
-            "title": "Preliminary Compatibility Review",
-            "description": "We review the information supplied and identify the main physical, electrical, target-rating and documentation questions that need to be resolved.",
-            "deliverable": "You receive an initial gap list and next steps."
-          },
-          "quotation": {
-            "icon": "file-check",
-            "title": "Specification & Quotation",
-            "description": "Align on dimensions, electrical parameters, target rating, quantity, documentation and delivery destination before finalising the proposed supply scope.",
-            "deliverable": "You receive a proposed specification and quotation."
-          },
-          "approval": {
-            "icon": "check-circle",
-            "title": "Approval & Order Confirmation",
-            "description": "Where applicable, review drawings, samples or final datasheets and confirm commercial terms before the order is released.",
-            "deliverable": "You approve the agreed specification and order terms."
-          },
-          "delivery": {
-            "icon": "truck",
-            "title": "Supply, Documentation & Delivery",
-            "description": "CNX coordinates the confirmed supply scope, available quality records, shipping documents and logistics updates.",
-            "deliverable": "You receive the agreed products and document pack."
-          }
-        },
-        "note": "Lead time depends on specification, quantity, availability, approvals and destination.",
-        "ctaLabel": "Start Your Assessment",
-        "ctaHref": "#inquiry"
-      },
-      "products": {
-        "eyebrow": "Product recommendations",
-        "heading": "Modules, Inverters and Storage for Revamping Projects",
-        "intro": "Explore product options that can be reviewed against your plant’s requirements. The final selection follows the approved replacement specification.",
-        "cards": {
-          "hjt": {
-            "group": "Solar modules",
-            "image": "/images/client/products/square/currentwave-hjt.webp",
-            "imageAlt": "CNX CurrentWave HJT solar module",
-            "title": "CurrentWave HJT",
-            "description": "High-efficiency heterojunction modules, suitable for high-irradiation areas.",
-            "specs": "Heterojunction, High efficiency",
-            "linkLabel": "View Products",
-            "href": "/manufacturing/solar-panels/hjt",
-            "fallbackHref": "/manufacturing/solar-panels"
-          },
-          "topcon": {
-            "group": "Solar modules",
-            "image": "/images/client/products/square/currentwave-topcon.webp",
-            "imageAlt": "CNX CurrentWave TOPCon solar module",
-            "title": "CurrentWave TOPCon",
-            "description": "N-type tunnel oxide passivated contact modules with low degradation and a high bifaciality rate.",
-            "specs": "N-type, Low degradation, High bifaciality",
-            "linkLabel": "View Products",
-            "href": "/manufacturing/solar-panels/topcon",
-            "fallbackHref": "/manufacturing/solar-panels"
-          },
-          "bc": {
-            "group": "Solar modules",
-            "image": "/images/client/products/square/currentwave-bc.webp",
-            "imageAlt": "CNX CurrentWave BC solar module",
-            "title": "CurrentWave BC",
-            "description": "Back-contact modules: a clean look and high efficiency, suitable for rooftops and limited space.",
-            "specs": "Back contact, Rooftops, Limited space",
-            "linkLabel": "View Products",
-            "href": "/manufacturing/solar-panels/bc",
-            "fallbackHref": "/manufacturing/solar-panels"
-          },
-          "odm": {
-            "group": "Solar modules",
-            "image": "/images/client/products/square/currentwave-revamping.webp",
-            "imageAlt": "CNX CurrentWave Revamping replacement module",
-            "title": "CurrentWave Revamping",
-            "description": "Customised size and power to fit the existing bracket holes and the system’s voltage level.",
-            "specs": "Custom size, Custom power, Voltage matching",
-            "linkLabel": "Request a Plant Assessment",
+          "inquiry": {
+            "label": "Project Inquiry",
             "href": "#inquiry"
-          },
-          "growatt": {
-            "group": "Inverters",
-            "image": "/images/trustedLogos/growatt%20Logo.svg",
-            "imageAlt": "Growatt",
-            "title": "Growatt Inverters",
-            "description": "Support for voltage adaptation of older systems, intelligent monitoring and energy-storage readiness.",
-            "specs": "Old-system adaptation, Smart monitoring, Storage-ready",
-            "linkLabel": "View Products",
-            "href": "/tier-1-brands/growatt",
-            "fallbackHref": "/tier-1-brands"
-          },
-          "deye": {
-            "group": "Inverters",
-            "image": "/images/trustedLogos/deye%20Logo.svg",
-            "imageAlt": "DEYE",
-            "title": "DEYE Inverters",
-            "description": "Support for voltage adaptation of older systems, intelligent monitoring and energy-storage readiness.",
-            "specs": "Old-system adaptation, Smart monitoring, Storage-ready",
-            "linkLabel": "View Products",
-            "href": "/tier-1-brands/deye",
-            "fallbackHref": "/tier-1-brands"
-          },
-          "solis": {
-            "group": "Inverters",
-            "image": "/images/trustedLogos/solisLogo.svg",
-            "imageAlt": "Solis",
-            "title": "Solis Inverters",
-            "description": "Support for voltage adaptation of older systems, intelligent monitoring and energy-storage readiness.",
-            "specs": "Old-system adaptation, Smart monitoring, Storage-ready",
-            "linkLabel": "View Products",
-            "href": "/tier-1-brands/solis",
-            "fallbackHref": "/tier-1-brands"
-          },
-          "goodwe": {
-            "group": "Inverters",
-            "image": "/images/trustedLogos/goodweLogo.svg",
-            "imageAlt": "GoodWe",
-            "title": "GoodWe Inverters",
-            "description": "Support for voltage adaptation of older systems, intelligent monitoring and energy-storage readiness.",
-            "specs": "Old-system adaptation, Smart monitoring, Storage-ready",
-            "linkLabel": "View Products",
-            "href": "/tier-1-brands/goodwe",
-            "fallbackHref": "/tier-1-brands"
-          },
-          "bessResidential": {
-            "group": "Energy storage (BESS)",
-            "image": "/images/client/products/square/bess-residential.webp",
-            "imageAlt": "CNX residential battery storage",
-            "title": "Residential BESS",
-            "description": "Household-level battery storage for residential systems.",
-            "specs": "5–20 kWh",
-            "linkLabel": "View Products",
-            "href": "/manufacturing/bess/residential",
-            "fallbackHref": "/manufacturing/bess"
-          },
-          "bessCi": {
-            "group": "Energy storage (BESS)",
-            "image": "/images/client/products/square/bess-ci-grid-tied.webp",
-            "imageAlt": "CNX commercial and industrial battery storage",
-            "title": "Commercial & Industrial BESS",
-            "description": "Industrial and commercial battery storage cabinets.",
-            "specs": "Grid forming, Grid tied",
-            "linkLabel": "View Products",
-            "href": "/manufacturing/bess/261kwh",
-            "fallbackHref": "/manufacturing/bess"
-          },
-          "bessUtility": {
-            "group": "Energy storage (BESS)",
-            "image": "/images/client/products/square/bess-utility-container.webp",
-            "imageAlt": "CNX utility container battery storage",
-            "title": "Utility – Container BESS",
-            "description": "Power-station-level battery storage for utility-scale projects.",
-            "specs": "488 kWh and above",
-            "linkLabel": "View Products",
-            "href": "/manufacturing/bess/488kwh",
-            "fallbackHref": "/manufacturing/bess"
           }
         }
+      },
+      "formats": {
+        "eyebrow": "Module formats",
+        "heading": "Back-contact module formats",
+        "intro": "Choose the compact format when roof geometry and finish are the first constraints. Consider the large format when the array has room for a bigger module and the mounting system and equipment can support it.",
+        "specLabel": "Module construction",
+        "useLabel": "Typical application",
+        "items": {
+          "compact": {
+            "tag": "Monofacial · All-black",
+            "name": "Compact all-black",
+            "spec": "Monofacial back-contact module with a uniform black front and frame",
+            "use": "Premium residential roofs and small commercial arrays",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "Request a front close-up and sample",
+            "linkHref": "#inquiry"
+          },
+          "large": {
+            "tag": "Bifacial · Glass-glass",
+            "name": "Large bifacial",
+            "spec": "Large-format glass-glass back-contact module with rear-side light collection",
+            "use": "Commercial arrays and ground-mounted projects",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "Share your array design for review",
+            "linkHref": "#inquiry"
+          }
+        },
+        "note": "For the compact all-black format, request a front close-up and a module sample for finish review. For the large bifacial format, share the structure, rear clearance and inverter inputs so the module can be assessed against the full array design.",
+        "asideTitle": "What to compare at a glance",
+        "asideBody": "Check module dimensions, weight and rated power together. A compact module may fit more usable roof positions around setbacks and obstructions. For large modules, account for lifting, pallet staging and rack or roof layout before comparing the installed DC capacity.",
+        "ctaLabel": "Get a Back-Contact Model Recommendation",
+        "ctaHref": "#inquiry"
+      },
+      "technology": {
+        "eyebrow": "Back-contact technology",
+        "heading": "How back-contact cells affect module design",
+        "intro": "With both contacts behind the cell, the design choices show up in the module’s appearance, its power per square metre and how it behaves in shade and heat.",
+        "image": "/images/client/manufacturing/technology-2.webp",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "linkLabel": "Read Fraunhofer ISE’s research on back-contact cell measurement",
+        "linkHref": "https://www.ise.fraunhofer.de/en/press-media/press-releases/2025/contactless-method-for-measuring-the-performance-of-back-contact-solar-cells.html",
+        "items": {
+          "front": {
+            "title": "Front surface and appearance",
+            "description": "Moving both contacts behind the cell removes conventional front busbars. For roofs where the array is visible from street level, compare the physical samples in daylight. Glass reflection, frame finish and installation alignment also shape the appearance of the finished roof."
+          },
+          "efficiency": {
+            "title": "Efficiency and roof area",
+            "description": "Back-contact architecture leaves more of the front available to receive light. Compare finished-module efficiency and power per square metre using datasheets with the same test basis. Then calculate how many full panels fit the usable area."
+          },
+          "shade": {
+            "title": "Partial shade and temperature",
+            "description": "Partial shading depends on the obstacle, the direction of the shadow and the module’s electrical layout. Model the actual roof and string configuration before estimating shade losses. Use the exact model’s power temperature coefficient to assess output under hot operating conditions."
+          }
+        }
+      },
+      "applications": {
+        "eyebrow": "Applications",
+        "heading": "Back-contact applications in Japan and Europe",
+        "intro": "",
+        "rows": {
+          "japan": {
+            "image": "/images/client/solutions/residential-hero.webp",
+            "imageAlt": "All-black modules on a residential roof",
+            "title": "Premium residential roofs in Japan",
+            "description": "Start with a compact all-black layout that works around roof sections, obstructions and walkways. Provide the roof drawing, local wind and snow design conditions and the document language your installation team needs.",
+            "linkHref": ""
+          },
+          "europe": {
+            "image": "/images/client/solutions/residential-why-choose.webp",
+            "imageAlt": "Solar modules on a tiled residential roof in Europe",
+            "title": "Residential and design-led commercial roofs in Europe",
+            "description": "Compare the proposed finish with the surrounding roof materials in daylight. Review the mounting and fire documentation applicable to the roof assembly and ask for warranty terms for the intended country and model.",
+            "linkHref": ""
+          },
+          "commercial": {
+            "image": "/images/client/solutions/commercial-industrial-hero.webp",
+            "imageAlt": "Large-format solar modules on a commercial roof",
+            "title": "Large commercial arrays and ground-mounted projects",
+            "description": "Assess the load, clamp zones and lifting method for the large-format module. For bifacial layouts, estimate how much of the rear surface sees useful light. Equipment limits and row geometry should inform the module comparison.",
+            "linkHref": ""
+          }
+        }
+      },
+      "documents": {
+        "eyebrow": "Documents and samples",
+        "heading": "Technical documents and samples",
+        "body": "Request the datasheet, mechanical drawing and installation instructions for the exact back-contact module under review. If a project needs particular conformity documents, fire classification, test evidence or warranty terms, include the destination and the governing project requirements with your request.\nFor appearance-sensitive projects, request a front close-up, rear view and sample. Identify the roof finish and viewing conditions when you share your intended design. For engineering review, attach the proposed layout and inverter or mounting specification.",
+        "image": "/images/manufacturing/bc-solar/bc-solar-product-introduction.webp",
+        "imageAlt": "Glass and frame finish on an all-black back-contact module",
+        "imageSide": "right",
+        "caption": "",
+        "ctaLabel": "Request BC Documents or a Sample",
+        "ctaHref": "#inquiry",
+        "linkLabel": "",
+        "linkHref": ""
       },
       "faq": {
         "eyebrow": "FAQ",
-        "heading": "Solar Panel Replacement FAQs",
+        "heading": "Frequently asked questions",
         "cardCtaHref": "#inquiry",
         "items": {
           "q1": {
-            "question": "Can I replace old solar panels with a different model?",
-            "answer": "Potentially. Assess the candidate module’s dimensions, mounting details, electrical characteristics, weight and compatibility with the existing system. A qualified engineer should confirm the final design."
+            "question": "How do back-contact solar panels work?",
+            "answer": "The cell’s positive and negative contacts sit on the rear. This arrangement removes conventional front busbars and produces the clean front surface associated with back-contact modules."
           },
           "q2": {
-            "question": "Can replacement solar modules match the original dimensions?",
-            "answer": "CNX can review the original module dimensions and mounting details and assess whether a suitable replacement specification is feasible. Exact tolerances, available models and production capability must be confirmed for each project."
+            "question": "Is an all-black module always a back-contact module?",
+            "answer": "All-black describes the appearance. Back contact describes where the cell contacts sit. Use the product datasheet and front close-up to verify both properties."
           },
           "q3": {
-            "question": "Can I use a higher-wattage module during PV repowering?",
-            "answer": "Possibly, but higher wattage does not automatically mean a suitable replacement. Check module format, string current and voltage, inverter limits, structural conditions, registered capacity and local rules."
+            "question": "Do BC modules solve shading problems?",
+            "answer": "Some back-contact designs handle particular shade patterns differently. The result depends on the module circuit, bypass arrangement, string layout and location of the shadow. A site model can estimate the likely impact."
           },
           "q4": {
-            "question": "Can I replace panels without changing the mounting structure?",
-            "answer": "That depends on module dimensions, frame profile, mounting-hole positions, clamp zones, weight and the condition of the existing structure. Reuse should be confirmed by the responsible technical professional."
+            "question": "Can I use a large bifacial BC module on a commercial roof?",
+            "answer": "Ask your project team to check the roof structure, handling plan, mounting approvals, cable routing and inverter limits. The expected rear-side contribution also depends on the space and light below the modules."
           },
           "q5": {
-            "question": "What information should I send for a solar panel replacement assessment?",
-            "answer": "Start with site location, installed capacity, installation year, original module model or datasheet, inverter model and estimated replacement quantity. Label photos and mounting details are useful if the datasheet is unavailable."
+            "question": "How do I compare the all-black and bifacial variants?",
+            "answer": "Begin with roof or array dimensions and the available rear light. Compare approved ratings, weight, mounting guidance, finish and document coverage for the model you intend to install."
           },
           "q6": {
-            "question": "How long does a PV module replacement project take?",
-            "answer": "Timing depends on specification, quantity, availability, approvals, documentation, shipping and whether site work is included. CNX will confirm an expected schedule after reviewing the scope."
+            "question": "Are back-contact modules available for private-label projects?",
+            "answer": "CNX can review private-label requests by configuration, market, artwork and forecast volume. The proposed model and its document coverage are confirmed as part of that review."
+          }
+        }
+      },
+      "related": {
+        "eyebrow": "Related",
+        "heading": "Related products and services",
+        "intro": "",
+        "cards": {
+          "hjt": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-hjt.webp",
+            "imageAlt": "Bifacial HJT solar module",
+            "title": "HJT Solar Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
+            "specs": "Heterojunction, Bifacial",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/hjt",
+            "fallbackHref": "/manufacturing/solar-panels"
           },
-          "q7": {
-            "question": "Will replacing modules affect my feed-in tariff, subsidy or permit?",
-            "answer": "This depends on the country, scheme, contract and exact changes to the plant. Confirm requirements with the relevant authority, network operator, contract counterparty or qualified local adviser."
-          },
-          "q8": {
-            "question": "Can CNX provide installation and commissioning?",
-            "answer": "Installation and commissioning coordination must be confirmed for each project. The quotation should distinguish module supply from removal, recycling, installation, testing and grid-related work."
+          "odm": {
+            "group": "",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "imageAlt": "Solar modules for a private-label programme",
+            "title": "ODM and Private Label Solar Modules",
+            "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
+            "specs": "Private label, ODM",
+            "linkLabel": "Start a Brief",
+            "href": "/manufacturing/solar-panels/odm",
+            "fallbackHref": "/manufacturing/solar-panels"
           }
         }
       },
       "inquiry": {
-        "eyebrow": "Free plant assessment",
-        "heading": "Let’s Review Your Solar Panel Replacement Project",
-        "body": "Tell us a little about your existing PV system and what you need to replace. CNX will review the information provided and follow up with the key compatibility questions, possible replacement routes and details needed for a project-specific quotation.",
+        "eyebrow": "Project inquiry",
+        "heading": "Request a BC sample or project quote",
+        "body": "Tell us which format you want to review and where it will be installed. If appearance is a deciding factor, upload a roof image or describe the finish you want to match.",
         "checklistTitle": "",
         "checklistNote": "",
         "formTitle": "",
-        "topic": "Plant assessment · Solar panel revamping",
+        "topic": "Back-contact modules · Sample / quote",
         "fields": {
           "name": {
-            "label": "Full Name",
+            "label": "Full name",
             "type": "text",
             "placeholder": "",
             "options": "",
@@ -2303,7 +2119,7 @@
             "fullWidth": ""
           },
           "email": {
-            "label": "Business Email",
+            "label": "Work email",
             "type": "email",
             "placeholder": "",
             "options": "",
@@ -2312,16 +2128,7 @@
             "fullWidth": ""
           },
           "company": {
-            "label": "Company Name",
-            "type": "text",
-            "placeholder": "",
-            "options": "",
-            "required": "",
-            "hidden": "",
-            "fullWidth": ""
-          },
-          "country": {
-            "label": "Country / Plant Location",
+            "label": "Company",
             "type": "text",
             "placeholder": "",
             "options": "",
@@ -2329,53 +2136,71 @@
             "hidden": "",
             "fullWidth": ""
           },
-          "capacity": {
-            "label": "Installed Capacity",
+          "country": {
+            "label": "Destination country",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "application": {
+            "label": "Application",
             "type": "select",
-            "placeholder": "Choose a range",
-            "options": "Under 1 MW\n1–10 MW\n10–50 MW\nOver 50 MW",
+            "placeholder": "Choose an application",
+            "options": "Premium residential\nSmall commercial roof\nLarge commercial array\nGround-mounted PV\nDistribution or private label\nOther",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "format": {
+            "label": "Format",
+            "type": "select",
+            "placeholder": "Compact all-black or large bifacial",
+            "options": "Compact all-black\nLarge bifacial\nNot sure yet",
             "required": "",
             "hidden": "",
             "fullWidth": ""
           },
-          "installationYear": {
-            "label": "Installation Year",
-            "type": "number",
-            "placeholder": "e.g. 2012",
-            "options": "",
+          "requestType": {
+            "label": "Sample or quote",
+            "type": "select",
+            "placeholder": "Choose one",
+            "options": "Sample\nQuote\nSample and quote",
             "required": "",
             "hidden": "",
             "fullWidth": ""
           },
           "quantity": {
-            "label": "Estimated Replacement Quantity",
+            "label": "Quantity",
             "type": "text",
-            "placeholder": "e.g. 1,200 modules",
+            "placeholder": "e.g. 500 modules or 250 kW",
             "options": "",
             "required": "",
             "hidden": "",
             "fullWidth": ""
           },
-          "models": {
-            "label": "Original Module Model / Inverter Model",
-            "type": "text",
+          "deliveryDate": {
+            "label": "Target delivery date",
+            "type": "date",
             "placeholder": "",
             "options": "",
             "required": "",
             "hidden": "",
             "fullWidth": ""
           },
-          "projectGoal": {
-            "label": "Project Goal",
-            "type": "select",
-            "placeholder": "Choose a goal",
-            "options": "Like-for-like replacement\nDiscontinued module replacement\nOutput upgrade\nTarget power rating\nNot sure yet",
+          "documents": {
+            "label": "Required documents",
+            "type": "text",
+            "placeholder": "e.g. datasheet, drawing, fire classification",
+            "options": "",
             "required": "",
             "hidden": "",
-            "fullWidth": "true"
+            "fullWidth": ""
           },
           "message": {
-            "label": "Project Details (optional)",
+            "label": "Project details (optional)",
             "type": "textarea",
             "placeholder": "",
             "options": "",
@@ -2384,7 +2209,7 @@
             "fullWidth": "true"
           },
           "attachment": {
-            "label": "Upload Datasheet or Module Photos (optional)",
+            "label": "Attach a roof image or drawing (optional)",
             "type": "file",
             "placeholder": "",
             "options": "",
@@ -2393,34 +2218,1465 @@
             "fullWidth": "true"
           }
         },
-        "submitLabel": "Request My Plant Assessment",
-        "privacy": "By submitting this form, you agree that CNX may contact you about this project. Please see our",
+        "submitLabel": "Send Back-Contact Inquiry",
+        "privacy": "CNX will use the details you provide to respond to this request. Read our",
         "privacyLinkLabel": "Privacy Policy",
         "privacyHref": "/privacy-policy",
         "successHeading": "Thank you.",
-        "successBody": "Your project details have been submitted. The CNX team will review the information and contact you about the next steps."
+        "successBody": "Your back-contact inquiry has been received. We’ll review the format, finish and documents you requested."
+      }
+    },
+    "hjt": {
+      "meta": {
+        "title": "HJT Solar Modules and Bifacial Heterojunction Panels",
+        "description": "Compare CNX half-cell and 0BB multi-cut HJT solar module formats for utility, commercial and premium rooftop projects. Request a project review."
       },
-      "trust": {
-        "heading": "Technical Clarity for a More Manageable Replacement Process",
-        "intro": "CNX coordinates replacement-module sourcing and project-specific requirements with a focus on physical fit, electrical review, documentation and procurement communication. We help you identify what needs to be confirmed before the replacement specification is approved.",
-        "stats": {
-          "experience": {
-            "value": "18",
-            "label": "Years of experience"
+      "hero": {
+        "eyebrow": "Solar Panels · Heterojunction (HJT)",
+        "heading": "HJT Solar Modules",
+        "description": "Heterojunction technology (HJT) combines a crystalline silicon wafer with thin amorphous silicon layers. CurrentNexus (CNX) offers HJT module options for projects where temperature response, rear-side generation or module footprint matters. Compare compact and large half-cell formats with 0BB multi-cut designs for utility arrays and appearance-sensitive rooftops.",
+        "image": "/images/manufacturing/bc-solar/productPageHeroBgDesktop.webp",
+        "imageAlt": "",
+        "imagePosition": "center",
+        "productImage": "/images/client/products/cutout/currentwave-hjt.webp",
+        "productImageAlt": "Front and rear sides of a bifacial HJT module",
+        "primaryLabel": "Compare HJT Module Formats",
+        "primaryHref": "#formats",
+        "secondaryLabel": "Request an HJT Project Review",
+        "secondaryHref": "#inquiry",
+        "note": ""
+      },
+      "nav": {
+        "label": "On this page",
+        "links": {
+          "formats": {
+            "label": "Module Formats",
+            "href": "#formats"
           },
-          "factories": {
-            "value": "6",
-            "label": "Own factories"
+          "technology": {
+            "label": "HJT Technology",
+            "href": "#technology"
           },
-          "countries": {
-            "value": "50+",
-            "label": "Countries exported to"
+          "applications": {
+            "label": "Applications",
+            "href": "#applications"
           },
-          "customers": {
-            "value": "200+",
-            "label": "Satisfied customers"
+          "documents": {
+            "label": "Technical Documents",
+            "href": "#documents"
+          },
+          "faq": {
+            "label": "FAQ",
+            "href": "#faq"
+          },
+          "inquiry": {
+            "label": "Project Inquiry",
+            "href": "#inquiry"
           }
         }
+      },
+      "formats": {
+        "eyebrow": "Module formats",
+        "heading": "Half-cell and multi-cut HJT formats",
+        "intro": "Select a module by roof or rack geometry, electrical window and rear-side exposure. For roof projects, include a preferred finish and handling limit. For ground-mounted arrays, share the row geometry and mounting system.",
+        "specLabel": "Layout or appearance",
+        "useLabel": "Typical application",
+        "items": {
+          "g12rCompact": {
+            "tag": "96 half-cell",
+            "name": "G12R compact",
+            "spec": "96 rectangular half-cell layout",
+            "use": "Residential roofs and compact commercial arrays",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "g12rMid": {
+            "tag": "108 half-cell",
+            "name": "G12R mid format",
+            "spec": "108 rectangular half-cell layout",
+            "use": "Commercial and industrial rooftops",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "g12rLarge": {
+            "tag": "132 half-cell",
+            "name": "G12R large format",
+            "spec": "132 rectangular half-cell layout",
+            "use": "Large commercial arrays and utility projects",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "g12Large": {
+            "tag": "132 half-cell",
+            "name": "G12 large format",
+            "spec": "132 half-cell layout",
+            "use": "Ground-mounted utility and tracker projects",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "zbbUtility": {
+            "tag": "0BB multi-cut",
+            "name": "0BB multi-cut utility",
+            "spec": "Large-format bifacial double glass",
+            "use": "Utility arrays with useful rear irradiance",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "zbbRooftop": {
+            "tag": "0BB multi-cut",
+            "name": "0BB multi-cut rooftop",
+            "spec": "Compact double-glass format. Ask about all-black and white-grid options.",
+            "use": "Appearance-sensitive residential and commercial roofs",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "",
+            "linkHref": ""
+          }
+        },
+        "note": "The exact glass, cell layout, power bin and mounting limits depend on the model and configuration. Request the model-specific document set for your market.",
+        "asideTitle": "",
+        "asideBody": "",
+        "ctaLabel": "Get an HJT Model Recommendation",
+        "ctaHref": "#inquiry"
+      },
+      "technology": {
+        "eyebrow": "HJT technology",
+        "heading": "How HJT performance fits the site",
+        "intro": "Three datasheet values decide how an HJT module performs on your site: its temperature coefficient, its rear-side response and its cell interconnection.",
+        "closing": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "items": {
+          "temperature": {
+            "icon": "thermometer",
+            "title": "Power at operating temperature",
+            "description": "The maximum-power temperature coefficient shows how rated output changes as cell temperature changes. A coefficient closer to zero indicates a smaller decline per degree of warming. Use the coefficient of the proposed model and the site’s expected cell temperatures to compare annual energy.",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "rear": {
+            "icon": "sun",
+            "title": "Rear-side response",
+            "description": "Module bifaciality describes rear-side response relative to front-side response under comparable test conditions. Actual rear-side generation depends on reflected light, clearance and the shadows cast by the system. Use those inputs to model the full array.",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "zbb": {
+            "icon": "layers",
+            "title": "Zero-busbar and multi-cut layouts",
+            "description": "Zero-busbar (0BB) describes the cell interconnection design without conventional busbars. Multi-cut describes how cells are divided and arranged in the module. The two features can be combined. Check the selected module’s current, voltage, wiring and appearance when comparing those layouts with half-cell designs.",
+            "linkLabel": "",
+            "linkHref": ""
+          }
+        }
+      },
+      "applications": {
+        "eyebrow": "Applications",
+        "heading": "Applications in Europe, Japan and Australia",
+        "intro": "",
+        "rows": {
+          "europe": {
+            "image": "/images/client/solutions/utility-hero.webp",
+            "imageAlt": "Solar modules in a European utility-scale array",
+            "title": "European commercial and utility projects",
+            "description": "Compare module footprints, rear-side access and the delivery plan for each project phase. Include required tender documents and installation methods in your inquiry so the model review covers procurement as well as array design.",
+            "linkHref": ""
+          },
+          "japan": {
+            "image": "/images/client/solutions/commercial-industrial-why-choose.webp",
+            "imageAlt": "Solar modules on a commercial rooftop",
+            "title": "Rooftops and distributed projects in Japan",
+            "description": "Share roof dimensions, roof material and local wind and snow design inputs. For installations where the panels are prominent, request front and rear views and specify the language needed for installer documents.",
+            "linkHref": ""
+          },
+          "australia": {
+            "image": "/images/news/news-hjt-inline-01.webp",
+            "imageAlt": "Solar modules on single-axis trackers",
+            "title": "Australian commercial and utility projects",
+            "description": "Share peak site temperatures, mounting details and the documentation your project requires. Compare hot-weather performance with string design and mechanical limits. Request confirmation of any model listing required for your application.",
+            "linkHref": ""
+          }
+        }
+      },
+      "documents": {
+        "eyebrow": "Documents and quality records",
+        "heading": "HJT technical documents and quality records",
+        "body": "Request the model datasheet and drawing to compare power and efficiency at standard test conditions with weight, glass thickness, mounting zones and connector options. For bifacial models, ask for the published bifaciality and its test basis. For hot sites, use the power temperature coefficient from the same datasheet revision.\nTell us which installation instructions, conformity documents, warranty terms or inspection records your project requires. We can review the requested documents against the model, build and destination market before you finalize procurement.",
+        "image": "/images/manufacturing/bc-solar/mechanical-parameters.webp",
+        "imageAlt": "HJT module in a studio view for drawing and dimension review",
+        "imageSide": "left",
+        "caption": "",
+        "ctaLabel": "Request HJT Technical Documents",
+        "ctaHref": "#inquiry",
+        "linkLabel": "",
+        "linkHref": ""
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "heading": "Frequently asked questions",
+        "cardCtaHref": "#inquiry",
+        "items": {
+          "q1": {
+            "question": "What is an HJT solar module?",
+            "answer": "An HJT solar module uses heterojunction cells made from a crystalline silicon wafer and thin amorphous silicon layers. Its datasheet provides the measured electrical ratings, temperature coefficient and applicable rear-side performance."
+          },
+          "q2": {
+            "question": "What does 0BB mean on a solar panel?",
+            "answer": "0BB means zero busbar. It refers to the way the cell is designed for interconnection. Buyers can assess the appearance and electrical ratings of the finished module from its product imagery and datasheet."
+          },
+          "q3": {
+            "question": "Are all HJT modules bifacial?",
+            "answer": "HJT is a cell technology. Bifacial capability depends on the module build, including the rear cover and cell arrangement. Check the model designation and bifacial rating for the configuration you select."
+          },
+          "q4": {
+            "question": "Is an HJT module a good choice for a hot site?",
+            "answer": "Include HJT in the comparison if operating temperature is a major driver of yield. Compare model-level temperature coefficients, expected cell temperatures and system losses using the same site assumptions for each option."
+          },
+          "q5": {
+            "question": "When is a larger HJT module worth considering?",
+            "answer": "A larger format can suit a utility row with adequate handling access and compatible racking. Compare module current, clamp zones, loads and installation labor along with capacity per row."
+          },
+          "q6": {
+            "question": "Can I specify a black finish or private label?",
+            "answer": "Share the finish, target dimensions, brand artwork and destination. CNX can review which configurations can meet the appearance, documentation and order requirements."
+          }
+        }
+      },
+      "related": {
+        "eyebrow": "Related",
+        "heading": "Related products and services",
+        "intro": "",
+        "cards": {
+          "topcon": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-topcon.webp",
+            "imageAlt": "N-type TOPCon glass-glass solar module",
+            "title": "N-Type TOPCon Solar Modules",
+            "description": "210 and 210R TOPCon formats for utility plants, commercial roofs and residential portfolios.",
+            "specs": "N-type, Glass-glass",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/topcon",
+            "fallbackHref": "/manufacturing/solar-panels"
+          },
+          "bc": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-bc.webp",
+            "imageAlt": "All-black back-contact solar module",
+            "title": "Back-Contact Solar Modules",
+            "description": "All-black and large-format bifacial back-contact modules for premium roofs and commercial arrays.",
+            "specs": "Back contact, All-black",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/bc",
+            "fallbackHref": "/manufacturing/solar-panels"
+          }
+        }
+      },
+      "inquiry": {
+        "eyebrow": "Project inquiry",
+        "heading": "Request an HJT project review",
+        "body": "Share your application and site constraints. For bifacial projects, attach the layout or provide row spacing and clearance. For rooftops, include the preferred footprint and finish.",
+        "checklistTitle": "",
+        "checklistNote": "",
+        "formTitle": "",
+        "topic": "HJT modules · Project review",
+        "fields": {
+          "name": {
+            "label": "Full name",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "email": {
+            "label": "Work email",
+            "type": "email",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "company": {
+            "label": "Company",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "country": {
+            "label": "Destination country",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "projectType": {
+            "label": "Project type",
+            "type": "select",
+            "placeholder": "Choose a project type",
+            "options": "Utility or tracker\nCommercial or industrial rooftop\nResidential or architectural rooftop\nDistributor or private label\nOther",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "format": {
+            "label": "Preferred format",
+            "type": "select",
+            "placeholder": "Choose a format",
+            "options": "G12R compact (96 half-cell)\nG12R mid format (108 half-cell)\nG12R large format (132 half-cell)\nG12 large format (132 half-cell)\n0BB multi-cut utility\n0BB multi-cut rooftop\nNot sure yet",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "volume": {
+            "label": "Project capacity or expected order volume",
+            "type": "text",
+            "placeholder": "e.g. 5 MW or 2 containers",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "deliveryWindow": {
+            "label": "Delivery window",
+            "type": "text",
+            "placeholder": "e.g. Q2 2027",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "documents": {
+            "label": "Required documents",
+            "type": "text",
+            "placeholder": "e.g. datasheet, drawing, inspection records",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "message": {
+            "label": "Site and mounting details (optional)",
+            "type": "textarea",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          },
+          "attachment": {
+            "label": "Attach a project layout (optional)",
+            "type": "file",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          }
+        },
+        "submitLabel": "Send HJT Project Inquiry",
+        "privacy": "CNX will use the details you provide to respond to this request. Read our",
+        "privacyLinkLabel": "Privacy Policy",
+        "privacyHref": "/privacy-policy",
+        "successHeading": "Thank you.",
+        "successBody": "Your HJT inquiry has been received. We’ll review the format, site inputs and documents you requested."
+      }
+    },
+    "topcon": {
+      "meta": {
+        "title": "N-Type TOPCon Solar Modules for Solar Projects",
+        "description": "Compare n-type TOPCon solar module formats for utility, commercial and residential projects. Request a CNX model datasheet and project quote."
+      },
+      "hero": {
+        "eyebrow": "Solar Panels · N-Type TOPCon",
+        "heading": "N-Type TOPCon Solar Modules",
+        "description": "CurrentNexus (CNX) supplies n-type TOPCon solar modules for utility plants, commercial rooftops and residential portfolios. Choose a large-format module for a ground-mounted array, a rectangular format for commercial projects or a compact finish for a residential roof. We can help you compare module footprints, electrical limits and the documents available for your destination market.",
+        "image": "/images/manufacturing/bc-solar/productPageHeroBgDesktop.webp",
+        "imageAlt": "",
+        "imagePosition": "center",
+        "productImage": "/images/client/products/cutout/currentwave-topcon.webp",
+        "productImageAlt": "Angled view of a TOPCon glass-glass module",
+        "primaryLabel": "Compare Module Formats",
+        "primaryHref": "#formats",
+        "secondaryLabel": "Request a Datasheet and Quote",
+        "secondaryHref": "#inquiry",
+        "note": ""
+      },
+      "nav": {
+        "label": "On this page",
+        "links": {
+          "formats": {
+            "label": "Module Formats",
+            "href": "#formats"
+          },
+          "technology": {
+            "label": "Technology",
+            "href": "#technology"
+          },
+          "applications": {
+            "label": "Applications",
+            "href": "#applications"
+          },
+          "documents": {
+            "label": "Technical Documents",
+            "href": "#documents"
+          },
+          "faq": {
+            "label": "FAQ",
+            "href": "#faq"
+          },
+          "inquiry": {
+            "label": "Project Inquiry",
+            "href": "#inquiry"
+          }
+        }
+      },
+      "formats": {
+        "eyebrow": "Module formats",
+        "heading": "TOPCon module formats",
+        "intro": "Start with the available installation area and the limits of your mounting system and inverter. Select a format below to discuss the matching model, finish and power class with CNX.",
+        "specLabel": "Construction to evaluate",
+        "useLabel": "Typical application",
+        "items": {
+          "large210": {
+            "tag": "132 half-cell",
+            "name": "210 large format",
+            "spec": "132 half-cell layout with bifacial double glass",
+            "use": "Ground-mounted utility projects and large fixed-tilt arrays",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "Discuss this format",
+            "linkHref": "#inquiry"
+          },
+          "large210r": {
+            "tag": "132 rectangular half-cell",
+            "name": "210R large format",
+            "spec": "132 rectangular half-cell layout with bifacial double glass",
+            "use": "Utility plants and large commercial arrays where layout width matters",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "Discuss this format",
+            "linkHref": "#inquiry"
+          },
+          "mid210r": {
+            "tag": "108 rectangular half-cell",
+            "name": "210R mid format",
+            "spec": "108 rectangular half-cell layout with white-grid and full-black finish options",
+            "use": "Commercial and industrial roofs",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "Discuss this format",
+            "linkHref": "#inquiry"
+          },
+          "compact210r": {
+            "tag": "96 rectangular half-cell",
+            "name": "210R compact format",
+            "spec": "96 rectangular half-cell layout with white-grid and full-black finish options",
+            "use": "Residential roofs and smaller commercial arrays",
+            "image": "",
+            "imageAlt": "",
+            "linkLabel": "Discuss this format",
+            "linkHref": "#inquiry"
+          }
+        },
+        "note": "Typical applications are starting points for selection. Confirm the exact dimensions, electrical ratings and rear construction in the datasheet for the configuration you intend to purchase.",
+        "asideTitle": "",
+        "asideBody": "",
+        "ctaLabel": "Get a TOPCon Model Recommendation",
+        "ctaHref": "#inquiry"
+      },
+      "technology": {
+        "eyebrow": "TOPCon technology",
+        "heading": "How TOPCon technology works",
+        "intro": "TOPCon stands for tunnel oxide passivated contact. In an n-type TOPCon cell, a very thin oxide and a silicon layer form a selective contact that limits charge-carrier losses at the contact. At module level, cell layout, electrical interconnection and glass construction also affect the ratings that an engineer uses to design an array.",
+        "image": "/images/client/manufacturing/technology-1.webp",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "linkLabel": "Read Fraunhofer ISE’s overview of TOPCon passivated contacts",
+        "linkHref": "https://www.ise.fraunhofer.de/en/research-projects/fortes.html",
+        "items": {
+          "density": {
+            "title": "Power density and layout",
+            "description": "Compare rated power per square metre with the number of modules that fit the roof or table. Setbacks, obstructions and row geometry can change which footprint delivers the most installed capacity."
+          },
+          "bifacial": {
+            "title": "Bifacial glass-glass construction",
+            "description": "Bifacial designs can use light reaching the rear of the module. Ground reflectance, row spacing, clearance and shading from the structure determine how much rear light is available on site."
+          },
+          "heat": {
+            "title": "Performance in hot conditions",
+            "description": "Compare the maximum-power temperature coefficient of each model and use expected cell temperatures in the energy model. For hot or dusty sites, include soiling and cleaning assumptions when comparing annual yield."
+          },
+          "logistics": {
+            "title": "Installation and logistics",
+            "description": "Frame dimensions, module weight and approved clamp zones affect handling and mounting. For large orders, compare pallet dimensions and site unloading requirements before settling on an installation sequence."
+          }
+        }
+      },
+      "applications": {
+        "eyebrow": "Applications",
+        "heading": "TOPCon applications by market",
+        "intro": "",
+        "rows": {
+          "utility": {
+            "image": "/images/client/home/scene-utility.webp",
+            "imageAlt": "Ground-mounted solar array",
+            "title": "Utility projects in the Middle East and beyond",
+            "description": "For tracker or fixed-tilt layouts, review module width, clamp positions and load limits alongside string voltage and maximum input current. Share site temperatures, the mounting-system model and the project's required test evidence when requesting a quote.",
+            "linkHref": ""
+          },
+          "commercial": {
+            "image": "/images/client/solutions/commercial-industrial-hero.webp",
+            "imageAlt": "Solar modules on an industrial roof",
+            "title": "Commercial rooftops in Asia Pacific",
+            "description": "On industrial roofs, compare compact and mid-format modules using roof geometry, lifting limits and the local requirements for the roof assembly. An inverter model and roof layout help narrow the options.",
+            "linkHref": ""
+          },
+          "residential": {
+            "image": "/images/client/home/scene-residential.webp",
+            "imageAlt": "Solar modules on a pitched residential roof",
+            "title": "Residential portfolios and installer networks",
+            "description": "Choose the frame finish and visual treatment that suit the roof. Review front and rear views, cable reach and installer documents before selecting a configuration for repeat orders.",
+            "linkHref": ""
+          }
+        }
+      },
+      "documents": {
+        "eyebrow": "Documents and project review",
+        "heading": "Technical documents and project review",
+        "body": "Request the datasheet for the exact model under review. Use the standard test condition (STC) table to compare rated power, efficiency, operating voltage and current. For electrical design, check cold-weather open-circuit voltage and input-current limits against the inverter. Check the installation manual for mounting method, clamp zones, mechanical loading and cable connections.\nTell us which conformity documents, warranty terms, packing information or quality records your tender requires. For inspection planning, include your requirements for electroluminescence (EL) imaging, current-voltage (I–V) records and serial traceability. CNX can confirm which documents correspond to the proposed configuration and destination.",
+        "image": "/images/client/manufacturing/technology-4.webp",
+        "imageAlt": "Technician inspecting a TOPCon module during quality checks",
+        "imageSide": "right",
+        "caption": "",
+        "ctaLabel": "Request TOPCon Technical Documents",
+        "ctaHref": "#inquiry",
+        "linkLabel": "",
+        "linkHref": ""
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "heading": "Frequently asked questions",
+        "cardCtaHref": "#inquiry",
+        "items": {
+          "q1": {
+            "question": "What is an n-type TOPCon solar module?",
+            "answer": "It is a photovoltaic module made with n-type silicon cells that use tunnel oxide passivated contacts to reduce losses at the cell contact. The finished module’s power, voltage, current and efficiency are listed in its model datasheet."
+          },
+          "q2": {
+            "question": "What is the difference between 210 and 210R?",
+            "answer": "210 identifies a cell-size family. 210R denotes a rectangular cell format. Module dimensions and string characteristics depend on the complete cell layout and should be checked on the model drawing and datasheet."
+          },
+          "q3": {
+            "question": "How much extra energy can a bifacial TOPCon module generate?",
+            "answer": "Rear-side contribution varies by site. Use bifaciality from the model datasheet together with local irradiance, ground reflectance, clearance, row spacing and rear shading in your yield estimate."
+          },
+          "q4": {
+            "question": "Does an all-black finish tell me whether a module is bifacial?",
+            "answer": "The finish describes appearance. Ask for the rear-glass or rear-cover specification and the model’s bifacial rating to confirm how the module generates power."
+          },
+          "q5": {
+            "question": "Can I order TOPCon modules under my own brand?",
+            "answer": "CNX reviews private-label projects by model, artwork, order volume and destination market. Share your label, packaging and document requirements to discuss a configuration."
+          },
+          "q6": {
+            "question": "Can CNX quote directly from a project specification?",
+            "answer": "Yes. Include the country, application, target volume, delivery window and required documents. A drawing and inverter model are useful for tighter layout or electrical constraints."
+          }
+        }
+      },
+      "related": {
+        "eyebrow": "Related",
+        "heading": "Related products and services",
+        "intro": "",
+        "cards": {
+          "hjt": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-hjt.webp",
+            "imageAlt": "Bifacial HJT solar module",
+            "title": "HJT Solar Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
+            "specs": "Heterojunction, Bifacial",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/hjt",
+            "fallbackHref": "/manufacturing/solar-panels"
+          },
+          "odm": {
+            "group": "",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "imageAlt": "Solar modules for a private-label programme",
+            "title": "ODM and Private Label Solar Modules",
+            "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
+            "specs": "Private label, ODM",
+            "linkLabel": "Start a Brief",
+            "href": "/manufacturing/solar-panels/odm",
+            "fallbackHref": "/manufacturing/solar-panels"
+          }
+        }
+      },
+      "inquiry": {
+        "eyebrow": "Project inquiry",
+        "heading": "Request a TOPCon datasheet and quote",
+        "body": "Tell us where the modules will be installed, which format you are considering and how many you expect to need. Include the reference model or layout if you have one.",
+        "checklistTitle": "",
+        "checklistNote": "",
+        "formTitle": "",
+        "topic": "TOPCon modules · Datasheet / quote",
+        "fields": {
+          "name": {
+            "label": "Full name",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "email": {
+            "label": "Work email",
+            "type": "email",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "company": {
+            "label": "Company",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "country": {
+            "label": "Destination country",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "projectType": {
+            "label": "Project type",
+            "type": "select",
+            "placeholder": "Choose a project type",
+            "options": "Utility plant\nCommercial or industrial roof\nResidential portfolio\nDistributor or OEM supply\nOther",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "format": {
+            "label": "Preferred format or power class",
+            "type": "text",
+            "placeholder": "e.g. 210R mid format, 450 W",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "volume": {
+            "label": "Order volume",
+            "type": "text",
+            "placeholder": "e.g. 5 MW or 2 containers",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "deliveryWindow": {
+            "label": "Delivery window",
+            "type": "text",
+            "placeholder": "e.g. Q2 2027",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "documents": {
+            "label": "Required documents",
+            "type": "text",
+            "placeholder": "e.g. datasheet, warranty terms, EL records",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "message": {
+            "label": "Project details (optional)",
+            "type": "textarea",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          },
+          "attachment": {
+            "label": "Attach a layout or inverter datasheet (optional)",
+            "type": "file",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          }
+        },
+        "submitLabel": "Send TOPCon Inquiry",
+        "privacy": "CNX will use the details you provide to respond to this request. Read our",
+        "privacyLinkLabel": "Privacy Policy",
+        "privacyHref": "/privacy-policy",
+        "successHeading": "Thank you.",
+        "successBody": "Your TOPCon inquiry has been received. We’ll review the application and destination to identify the relevant format and documentation."
+      }
+    },
+    "odm": {
+      "meta": {
+        "title": "ODM and Private Label Solar Modules for Distributors",
+        "description": "Source solar modules under your brand. CNX supports platform selection, custom formats, samples, branding, market documentation and delivery planning."
+      },
+      "hero": {
+        "eyebrow": "Solar Panels · ODM & Private Label",
+        "heading": "ODM and Private Label Solar Modules",
+        "description": "CurrentNexus (CNX) develops private-label and ODM solar modules for distributors, installers, EPCs and project developers. A private-label program pairs your brand with an agreed module platform. An ODM program starts with your product requirements and can include changes to the format, construction or appearance, subject to engineering and certification review.",
+        "image": "/images/client/why-choose/vertical-manufacturing.webp",
+        "imageAlt": "Solar module production line for private-label programmes",
+        "imagePosition": "center",
+        "productImage": "",
+        "productImageAlt": "",
+        "primaryLabel": "Start an ODM Brief",
+        "primaryHref": "#inquiry",
+        "secondaryLabel": "Discuss Your Private Label",
+        "secondaryHref": "#programs",
+        "note": ""
+      },
+      "nav": {
+        "label": "On this page",
+        "links": {
+          "programs": {
+            "label": "Program Options",
+            "href": "#programs"
+          },
+          "customization": {
+            "label": "Customization",
+            "href": "#customization"
+          },
+          "process": {
+            "label": "Development Process",
+            "href": "#process"
+          },
+          "faq": {
+            "label": "FAQ",
+            "href": "#faq"
+          },
+          "inquiry": {
+            "label": "ODM Inquiry",
+            "href": "#inquiry"
+          }
+        }
+      },
+      "programs": {
+        "eyebrow": "Program options",
+        "heading": "Solar module programs",
+        "intro": "",
+        "rows": {
+          "privateLabel": {
+            "image": "/images/manufacturing/solar-panels/private-label-solar-modules.webp",
+            "imageAlt": "Private-label module",
+            "title": "Private-label portfolio for distributors",
+            "description": "Build a branded range around an existing module platform. Define the destination markets, preferred technologies and expected volumes. CNX can review the module label, datasheet, packaging and documentation together so distributors and installers can identify the right product and revision.",
+            "linkHref": ""
+          },
+          "fence": {
+            "image": "/images/client/solutions/supply-chain-financing-hero.webp",
+            "imageAlt": "Residential solar fence",
+            "title": "Residential solar fence modules",
+            "description": "Develop a module for vertical installation along a residential perimeter. Share the fence bay dimensions, visual requirements, mounting concept and cable routing. The module and the complete fence assembly have separate mechanical and safety requirements that must be reviewed together.",
+            "linkHref": ""
+          },
+          "vertical": {
+            "image": "/images/client/home/case-study.webp",
+            "imageAlt": "Solar rows on farmland",
+            "title": "Vertical utility and agrivoltaic modules",
+            "description": "Evaluate a vertical bifacial format for agricultural land, perimeter arrays or higher-latitude sites. The brief should specify row spacing, access for machinery, ground clearance, wind and snow design inputs and the areas where rear-side light is available.",
+            "linkHref": ""
+          },
+          "easyGo": {
+            "image": "/images/client/solutions/commercial-industrial-why-choose.webp",
+            "imageAlt": "Compact modules on a commercial roof",
+            "title": "EasyGo compact commercial modules",
+            "description": "For a small commercial or industrial roof, share the maximum module dimensions, allowable weight and roof or mounting details. CNX can evaluate compact footprints, a double-glass construction and handling requirements against the proposed application.",
+            "linkHref": ""
+          }
+        },
+        "ctaLabel": "Discuss a Standard or Custom Program",
+        "ctaHref": "#inquiry"
+      },
+      "customization": {
+        "eyebrow": "Customization",
+        "heading": "What can be customized",
+        "intro": "List the decisions below in your brief. CNX reviews them together, because a change in one area can affect the documents and validation needed in another.",
+        "col1Label": "Area",
+        "col2Label": "Decisions to include in the brief",
+        "rows": {
+          "platform": {
+            "label": "Module platform",
+            "detail": "Technology family, target power class, dimensions and electrical window."
+          },
+          "construction": {
+            "label": "Construction and appearance",
+            "detail": "Glass and rear cover, frame finish, cell appearance, cable lengths and connector requirements."
+          },
+          "brand": {
+            "label": "Brand assets",
+            "detail": "Model name, label artwork, datasheet identity, carton and pallet markings, and serial or QR information."
+          },
+          "documents": {
+            "label": "Market documents",
+            "detail": "Destination countries, language requirements, applicable model documentation and warranty responsibilities."
+          },
+          "order": {
+            "label": "Order and delivery",
+            "detail": "First-order quantity, annual forecast, sample requirements, packing, destination and target launch date."
+          }
+        },
+        "note": "The proposed configuration depends on engineering feasibility, the scope of testing or certification, and the expected order volume. Changes to dimensions, materials or electrical ratings may require further validation.",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      "process": {
+        "eyebrow": "Development process",
+        "heading": "How a private-label or ODM project proceeds",
+        "intro": "Four reviews take a brief to a confirmed production and delivery plan.",
+        "ctaLabel": "Send Your Project Requirements",
+        "ctaHref": "#inquiry",
+        "linkLabel": "",
+        "linkHref": "",
+        "note": "",
+        "steps": {
+          "brief": {
+            "icon": "clipboard-list",
+            "title": "Submit the brief",
+            "description": "Tell us who will use the product, where it will be sold and what size, power or appearance the application requires. Include a target launch date and estimated volumes."
+          },
+          "define": {
+            "icon": "file-check",
+            "title": "Define the product and documents",
+            "description": "Review the platform, configuration, certification route, required languages and warranty responsibilities. Confirm the quoted scope and identify which changes need separate testing."
+          },
+          "sample": {
+            "icon": "search-check",
+            "title": "Review the sample and artwork",
+            "description": "Check the sample against the agreed specification. Review the label, datasheet and packaging proofs together so the same model information appears on each item."
+          },
+          "plan": {
+            "icon": "truck",
+            "title": "Set the production and delivery plan",
+            "description": "Confirm the accepted sample and artwork, packing details, inspection scope, serial tracking, shipment documents and expected order schedule."
+          }
+        }
+      },
+      "launch": {
+        "eyebrow": "Market launch",
+        "heading": "Launch into your destination market",
+        "body": "For a new distributor range, start with intended sales countries, channel needs and the documents installers will use. For a project-specific product, start with the site constraints and coordinate module evaluation with the mounting or system designer. The quote can then set out the model scope, required validation and agreed commercial terms.",
+        "image": "/images/client/why-choose/global-logistics.webp",
+        "imageAlt": "Packed solar modules ready for shipment",
+        "imageSide": "right",
+        "caption": "",
+        "ctaLabel": "Start an ODM Brief",
+        "ctaHref": "#inquiry",
+        "linkLabel": "",
+        "linkHref": ""
+      },
+      "vertical": {
+        "eyebrow": "Vertical solar in practice",
+        "heading": "Vertical bifacial rows with farming in between",
+        "body": "The Agri-PVplus research installation in Saxony-Anhalt, Germany uses vertical bifacial modules with cultivated rows between them. Its layout illustrates why agricultural access and row spacing belong in the module brief from the beginning.",
+        "image": "/images/client/solutions/supply-chain-financing-hero.webp",
+        "imageAlt": "Concept illustration of vertical solar rows with room for farm machinery",
+        "imageSide": "left",
+        "caption": "Illustration: vertical bifacial modules with open ground between rows.",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "linkLabel": "See the Agri-PVplus vertical installation",
+        "linkHref": "https://www.hs-anhalt.de/landingsites/nachhaltigkeit/pilotprojekte-zur-nachhaltigkeit-an-der-hochschule-anhalt/agri-photovoltaik.html"
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "heading": "Frequently asked questions",
+        "cardCtaHref": "#inquiry",
+        "items": {
+          "q1": {
+            "question": "What is the difference between private label and ODM solar modules?",
+            "answer": "Private label applies your branding to an agreed product platform. ODM can include developing or adapting the module around requirements that affect its dimensions, electrical ratings, appearance or intended use."
+          },
+          "q2": {
+            "question": "Can the modules carry our own model numbers and branding?",
+            "answer": "Custom model names, labels, datasheets and packaging can be reviewed as part of the program. The approved artwork must match the model, traceability information and destination requirements."
+          },
+          "q3": {
+            "question": "Can we use an existing certification for our brand?",
+            "answer": "That depends on the certification scope, the exact configuration and the process for adding or changing a brand. We review the applicable route before the product and launch documents are finalized."
+          },
+          "q4": {
+            "question": "What are the minimum order and lead time?",
+            "answer": "They depend on the platform, customization, validation requirements and order schedule. Share your first order, annual forecast and target delivery window so CNX can quote the applicable terms."
+          },
+          "q5": {
+            "question": "Can we request a sample before placing a production order?",
+            "answer": "Yes. Include the intended application, model or dimensions, and the finish and documents you want to check. The sample scope and review steps can be agreed as part of the program."
+          },
+          "q6": {
+            "question": "Can CNX develop a module for vertical installation?",
+            "answer": "CNX can review vertical module projects for solar fences, utility sites or agrivoltaics. Share the proposed structure, mechanical loads, electrical layout, clearances and installation country for an initial review."
+          }
+        }
+      },
+      "related": {
+        "eyebrow": "Related",
+        "heading": "Related products",
+        "intro": "",
+        "cards": {
+          "topcon": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-topcon.webp",
+            "imageAlt": "N-type TOPCon glass-glass solar module",
+            "title": "N-Type TOPCon Solar Modules",
+            "description": "210 and 210R TOPCon formats for utility plants, commercial roofs and residential portfolios.",
+            "specs": "N-type, Glass-glass",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/topcon",
+            "fallbackHref": "/manufacturing/solar-panels"
+          },
+          "hjt": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-hjt.webp",
+            "imageAlt": "Bifacial HJT solar module",
+            "title": "HJT Solar Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
+            "specs": "Heterojunction, Bifacial",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/hjt",
+            "fallbackHref": "/manufacturing/solar-panels"
+          },
+          "bc": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-bc.webp",
+            "imageAlt": "All-black back-contact solar module",
+            "title": "Back-Contact Solar Modules",
+            "description": "All-black and large-format bifacial back-contact modules for premium roofs and commercial arrays.",
+            "specs": "Back contact, All-black",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/bc",
+            "fallbackHref": "/manufacturing/solar-panels"
+          }
+        }
+      },
+      "inquiry": {
+        "eyebrow": "ODM inquiry",
+        "heading": "Start your ODM or private-label project",
+        "body": "Tell us the destination market, the application and your expected first order. Attach a drawing, specification or brand brief if you have one.",
+        "checklistTitle": "",
+        "checklistNote": "",
+        "formTitle": "",
+        "topic": "ODM / private-label solar modules · Brief",
+        "fields": {
+          "name": {
+            "label": "Full name",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "email": {
+            "label": "Work email",
+            "type": "email",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "company": {
+            "label": "Company",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "country": {
+            "label": "Destination country or market",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "programType": {
+            "label": "Program type",
+            "type": "select",
+            "placeholder": "Choose a program",
+            "options": "Private-label portfolio\nResidential solar fence\nVertical utility or agrivoltaics\nEasyGo compact commercial\nOther custom module",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "salesChannel": {
+            "label": "Sales channel",
+            "type": "text",
+            "placeholder": "e.g. distributor, installer network, EPC",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "target": {
+            "label": "Target dimensions, power and finish",
+            "type": "text",
+            "placeholder": "e.g. 1722 × 1134 mm, 430 W, all-black",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "forecast": {
+            "label": "First order and annual forecast",
+            "type": "text",
+            "placeholder": "e.g. 1 MW first order, 20 MW a year",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "documents": {
+            "label": "Required documents",
+            "type": "text",
+            "placeholder": "e.g. datasheet, label, warranty terms",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "branding": {
+            "label": "Branding and packing",
+            "type": "text",
+            "placeholder": "e.g. own label, carton print, QR codes",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "delivery": {
+            "label": "Destination and delivery terms",
+            "type": "text",
+            "placeholder": "e.g. Rotterdam, CIF",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "launchDate": {
+            "label": "Target launch date",
+            "type": "date",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "message": {
+            "label": "Brief (optional)",
+            "type": "textarea",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          },
+          "attachment": {
+            "label": "Attach a brief or drawing (optional)",
+            "type": "file",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          }
+        },
+        "submitLabel": "Send ODM Brief",
+        "privacy": "CNX will use the details you provide to respond to this request. Read our",
+        "privacyLinkLabel": "Privacy Policy",
+        "privacyHref": "/privacy-policy",
+        "successHeading": "Thank you.",
+        "successBody": "Your brief has been received. We’ll review the product fit, customization and destination requirements before contacting you."
+      }
+    },
+    "revamping": {
+      "meta": {
+        "title": "Solar Panel Revamping and PV Module Replacement",
+        "description": "Replace damaged, degraded or discontinued solar modules. CNX reviews diagnostics, dimensions, string and inverter compatibility, and phased replacement."
+      },
+      "hero": {
+        "eyebrow": "Solar Panels · Revamping & Replacement",
+        "heading": "Solar Panel Revamping and Replacement",
+        "description": "CurrentNexus (CNX) helps PV asset owners, operators and EPCs evaluate replacements for damaged, degraded or discontinued solar panels. We start with the existing installation, including the module dimensions, mounting points, string design and inverter limits. That review helps determine whether to replace individual modules, commission a custom replacement or evaluate broader plant repowering.",
+        "image": "/images/client/why-choose/technical-after-sales.webp",
+        "imageAlt": "Technicians reviewing module data at an operating solar plant",
+        "imagePosition": "center",
+        "productImage": "",
+        "productImageAlt": "",
+        "primaryLabel": "Start a Plant Assessment",
+        "primaryHref": "#inquiry",
+        "secondaryLabel": "Upload a Legacy Datasheet",
+        "secondaryHref": "#inquiry",
+        "note": ""
+      },
+      "nav": {
+        "label": "On this page",
+        "links": {
+          "services": {
+            "label": "Service Options",
+            "href": "#services"
+          },
+          "compatibility": {
+            "label": "Compatibility Checks",
+            "href": "#compatibility"
+          },
+          "process": {
+            "label": "Project Process",
+            "href": "#process"
+          },
+          "faq": {
+            "label": "FAQ",
+            "href": "#faq"
+          },
+          "inquiry": {
+            "label": "Plant Assessment",
+            "href": "#inquiry"
+          }
+        }
+      },
+      "services": {
+        "eyebrow": "Service options",
+        "heading": "Revamping services for operating PV plants",
+        "intro": "",
+        "rows": {
+          "inspection": {
+            "image": "/images/client/manufacturing/technology-4.webp",
+            "imageAlt": "Module frame inspection",
+            "title": "Inspection and power grading",
+            "description": "Use visual inspection and available performance records to identify affected modules. Where included in the project scope, electroluminescence (EL) imaging and current-voltage (I–V) testing can help distinguish cell or interconnection defects from other sources of underperformance. The assessment can document module condition and prioritize what to inspect or replace.",
+            "linkHref": ""
+          },
+          "newCells": {
+            "image": "/images/client/about/revamping.webp",
+            "imageAlt": "Replacement module beside the legacy module it replaces",
+            "title": "New cells in a legacy module footprint",
+            "description": "When the original model is discontinued, CNX can evaluate a custom module built with current cells around the existing frame envelope and electrical limits. Suitability depends on verified dimensions, mounting loads, string behavior and the required documentation.",
+            "linkHref": ""
+          },
+          "rebuild": {
+            "image": "/images/client/manufacturing/technology-3.webp",
+            "imageAlt": "Module production line for legacy-format rebuilds",
+            "title": "Assessment of legacy-cell rebuilds",
+            "description": "For projects that need a legacy cell or module format, we review whether a rebuild is feasible. Cell condition, material availability, traceability, testing, local requirements and agreement on warranty terms determine the scope.",
+            "linkHref": ""
+          },
+          "phased": {
+            "image": "/images/client/why-choose/global-logistics.webp",
+            "imageAlt": "Palletized replacement modules",
+            "title": "Phased replacement and spare planning",
+            "description": "Start with the affected strings or a representative pilot area. The work plan can define batch quantities, delivery sequence, spare stock and serial-number records so the operator can schedule installation around outages.",
+            "linkHref": ""
+          }
+        },
+        "ctaLabel": "Discuss Your Replacement Options",
+        "ctaHref": "#inquiry"
+      },
+      "compatibility": {
+        "eyebrow": "Compatibility checks",
+        "heading": "What we check before a replacement is specified",
+        "intro": "A replacement is specified against the plant it joins. These are the checks we work through with your team.",
+        "col1Label": "Compatibility check",
+        "col2Label": "Information reviewed",
+        "rows": {
+          "physical": {
+            "label": "Physical fit",
+            "detail": "Length, width, frame height, mounting-hole spacing, clamp zones, connector reach, cable routing and clearance."
+          },
+          "electrical": {
+            "label": "Electrical fit",
+            "detail": "Voc, Vmp, Isc and Imp, temperature coefficients, string length, inverter MPPT voltage window and maximum input current."
+          },
+          "structure": {
+            "label": "Structure and site",
+            "detail": "Approved mounting method, design loads, site conditions, access and any material changes to the existing structure."
+          },
+          "documentation": {
+            "label": "Project documentation",
+            "detail": "Legacy and proposed specifications, drawings, project approvals, applicable warranty terms and test records."
+          },
+          "delivery": {
+            "label": "Delivery and removed modules",
+            "detail": "Pilot quantities, batch sequence, serial traceability, spares and locally available reuse or recycling routes."
+          }
+        },
+        "note": "",
+        "ctaLabel": "",
+        "ctaHref": ""
+      },
+      "process": {
+        "eyebrow": "Project process",
+        "heading": "How a revamping project proceeds",
+        "intro": "From the first label photo to documented batches, each step settles what the next one needs.",
+        "ctaLabel": "Start a Plant Assessment",
+        "ctaHref": "#inquiry",
+        "linkLabel": "Read the IEA PVPS review of solar module failure and diagnostic methods",
+        "linkHref": "https://iea-pvps.org/key-topics/review-of-failures-of-photovoltaic-modules-final/",
+        "note": "",
+        "steps": {
+          "review": {
+            "icon": "clipboard-list",
+            "title": "Review the existing plant",
+            "description": "Send the module label or datasheet, the inverter model, affected quantities and the site location. Include photos and a string diagram if available."
+          },
+          "compare": {
+            "icon": "search-check",
+            "title": "Compare the replacement options",
+            "description": "CNX reviews the available evidence and identifies mechanical and electrical constraints. The proposed scope sets out the candidate approach, key differences and any checks required before installation."
+          },
+          "pilot": {
+            "icon": "ruler",
+            "title": "Validate a sample and pilot",
+            "description": "Review the comparison sheet and drawings. Where the project calls for a pilot, have the project team verify the sample’s fit, installation method and string operation on a representative section of the plant."
+          },
+          "release": {
+            "icon": "file-check",
+            "title": "Release batches and document the change",
+            "description": "Agree delivery phases around the installation schedule. Record the replacement configuration and serial numbers, and retain the agreed test and warranty documents for the asset file."
+          }
+        }
+      },
+      "markets": {
+        "eyebrow": "Markets",
+        "heading": "Revamping projects in Europe and Japan",
+        "intro": "What to prepare depends on where the plant operates.",
+        "closing": "",
+        "ctaLabel": "Start a Plant Assessment",
+        "ctaHref": "#inquiry",
+        "items": {
+          "europe": {
+            "icon": "globe",
+            "title": "Europe",
+            "description": "For operating portfolios, prioritize the assets with recurring faults, obsolete replacements or expensive outages. Share the owner’s change-control requirements, the outage windows and any local take-back or recycling arrangements.",
+            "linkLabel": "",
+            "linkHref": ""
+          },
+          "japan": {
+            "icon": "building",
+            "title": "Japan",
+            "description": "For a site with a legacy module, provide the original label, frame and hole measurements, mounting photos and inverter information. Tell us the documentation language and any local approvals your project team needs to review.",
+            "linkLabel": "",
+            "linkHref": ""
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "heading": "Frequently asked questions",
+        "cardCtaHref": "#inquiry",
+        "items": {
+          "q1": {
+            "question": "Can a higher-wattage panel replace an older module?",
+            "answer": "A higher-rated panel may be considered if it fits the installation and is compatible with the other modules and inverter. Check voltage and current across the operating temperature range, together with mounting, loads and project approvals."
+          },
+          "q2": {
+            "question": "What if the original module datasheet is missing?",
+            "answer": "Send clear photos of the rear label, the frame and its mounting points. Add any commissioning drawings or inspection records you have. CNX can use these to identify the information needed for the next review."
+          },
+          "q3": {
+            "question": "What do EL imaging and I–V testing show?",
+            "answer": "EL imaging can reveal features such as cell cracks or interrupted interconnections. I–V testing measures electrical behavior and helps quantify performance. The findings can be combined with visual inspection and operating history."
+          },
+          "q4": {
+            "question": "Can replacement modules match an obsolete frame size?",
+            "answer": "A custom footprint can be evaluated using dimensioned drawings or a sample. CNX also reviews the electrical window, mounting loads and documentation before proposing a custom build."
+          },
+          "q5": {
+            "question": "When does full repowering make sense?",
+            "answer": "Compare it with targeted replacement when faults are widespread or a larger system change is already planned. Useful inputs include remaining asset life, outage costs, inverter limitations, expected energy recovery and any changes to project approvals."
+          },
+          "q6": {
+            "question": "Can removed panels be reused or recycled?",
+            "answer": "Reuse depends on inspection, safety testing and local requirements. Recycling routes depend on the site location and provider availability. Include removal and handling requirements in the assessment scope."
+          }
+        }
+      },
+      "related": {
+        "eyebrow": "Related",
+        "heading": "Related service",
+        "intro": "",
+        "cards": {
+          "odm": {
+            "group": "",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "imageAlt": "Solar modules for a private-label programme",
+            "title": "ODM and Private Label Solar Modules",
+            "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
+            "specs": "Private label, ODM",
+            "linkLabel": "Start a Brief",
+            "href": "/manufacturing/solar-panels/odm",
+            "fallbackHref": "/manufacturing/solar-panels"
+          }
+        }
+      },
+      "inquiry": {
+        "eyebrow": "Plant assessment",
+        "heading": "Start a plant assessment",
+        "body": "Share the site location and what you are seeing. A legacy datasheet, module label photo or site drawing will help us identify what can be checked first.",
+        "checklistTitle": "",
+        "checklistNote": "",
+        "formTitle": "",
+        "topic": "Plant assessment · Solar panel revamping",
+        "fields": {
+          "name": {
+            "label": "Full name",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "email": {
+            "label": "Work email",
+            "type": "email",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "company": {
+            "label": "Company",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "country": {
+            "label": "Site country",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "issueType": {
+            "label": "Issue type",
+            "type": "select",
+            "placeholder": "Choose an issue",
+            "options": "Discontinued module\nStorm or impact damage\nDegradation or mismatch\nFleet inspection\nOther",
+            "required": "true",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "capacity": {
+            "label": "Plant capacity and commissioning year",
+            "type": "text",
+            "placeholder": "e.g. 12 MW, 2013",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "quantity": {
+            "label": "Affected quantity",
+            "type": "text",
+            "placeholder": "e.g. 1,200 modules",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "legacyModel": {
+            "label": "Legacy module model",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "inverterModel": {
+            "label": "Inverter model",
+            "type": "text",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "schedule": {
+            "label": "Target schedule",
+            "type": "text",
+            "placeholder": "e.g. before the summer outage",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": ""
+          },
+          "message": {
+            "label": "What you are seeing (optional)",
+            "type": "textarea",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          },
+          "attachment": {
+            "label": "Attach datasheet, site layout, photos or test results (optional)",
+            "type": "file",
+            "placeholder": "",
+            "options": "",
+            "required": "",
+            "hidden": "",
+            "fullWidth": "true"
+          }
+        },
+        "submitLabel": "Send Plant Assessment Request",
+        "privacy": "CNX will use the details you provide to respond to this request. Read our",
+        "privacyLinkLabel": "Privacy Policy",
+        "privacyHref": "/privacy-policy",
+        "successHeading": "Thank you.",
+        "successBody": "Your assessment request has been received. We’ll review the site details and contact you about the information needed for the compatibility assessment."
       }
     },
     "solutionsHub": {
