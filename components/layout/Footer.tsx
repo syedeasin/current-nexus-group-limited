@@ -83,10 +83,14 @@ export default async function Footer({ solutions, brands, hidden }: FooterProps)
     })
     .filter((column) => column.links.length > 0);
 
+  const contactValue = (key: string) => (t.has(`contact.${key}` as never) ? t(`contact.${key}` as never) : "");
   const contact = {
-    location: t("contact.location"),
-    email: t("contact.email"),
-    phone: t("contact.phone"),
+    addresses: [
+      { name: contactValue("factoryName"), address: contactValue("factoryAddress") },
+      { name: contactValue("officeName"), address: contactValue("officeAddress") },
+    ].filter((entry) => entry.name || entry.address),
+    email: contactValue("email"),
+    phone: contactValue("phone"),
   };
   const social = entries(t.raw("socialLinks" as never))
     .filter(([, item]) => bool(item, "show") && str(item, "href"))
@@ -139,13 +143,20 @@ export default async function Footer({ solutions, brands, hidden }: FooterProps)
             <div className="flex w-full flex-col gap-40 border-t border-white/10 pt-40 lg:flex-row lg:items-end lg:justify-between lg:gap-64">
               <div className="flex flex-col gap-24">
                 <span className="text-p3 font-normal text-neutral-6">{t("contactInfo")}</span>
+                {contact.addresses.length > 0 && (
+                  <ul className="flex flex-col gap-16 md:flex-row md:gap-40">
+                    {contact.addresses.map((entry) => (
+                      <li key={`${entry.name}-${entry.address}`} className="flex max-w-[400px] items-start gap-8">
+                        <MapPin size={20} className="mt-2 shrink-0 text-white" aria-hidden="true" />
+                        <address className="flex flex-col gap-4 not-italic">
+                          {entry.name && <span className="text-p3 font-medium text-white">{entry.name}</span>}
+                          {entry.address && <span className="text-p4 text-neutral-8">{entry.address}</span>}
+                        </address>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <ul className="flex flex-col gap-12 md:flex-row md:flex-wrap md:items-center md:gap-x-40">
-                  {contact.location && (
-                    <li className="flex items-center gap-8">
-                      <MapPin size={20} className="shrink-0 text-white" aria-hidden="true" />
-                      <span className="text-p3 font-medium text-white">{contact.location}</span>
-                    </li>
-                  )}
                   {contact.email && (
                     <li className="flex items-center gap-8">
                       <Mail size={20} className="shrink-0 text-white" aria-hidden="true" />

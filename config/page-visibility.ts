@@ -74,7 +74,13 @@ export const ROUTES_WITHOUT_PAGE: { exact?: string[]; prefixes?: string[] } = {
 };
 
 /** Pages in code that sit under a CMS detail base (below), so they exist without a published CMS page. */
-export const CODE_PAGES_UNDER_CMS_BASES = ["/manufacturing/solar-panels/revamping"];
+export const CODE_PAGES_UNDER_CMS_BASES = [
+  "/manufacturing/solar-panels/bc",
+  "/manufacturing/solar-panels/hjt",
+  "/manufacturing/solar-panels/topcon",
+  "/manufacturing/solar-panels/odm",
+  "/manufacturing/solar-panels/revamping",
+];
 
 /** CMS-driven detail routes: only the published slugs under these bases exist. */
 export const CMS_DETAIL_BASES = [

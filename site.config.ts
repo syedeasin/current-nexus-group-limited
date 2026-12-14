@@ -5,9 +5,14 @@ export const siteConfig = {
   url: "https://www.currentnexus.com",
   /** Defaults — overridable in Dashboard → Pages → Footer → Contact info. */
   contact: {
-    location: "Hong Kong, China",
+    /** Footer addresses (revision 1213). An empty name and address hides that address. */
+    factoryName: "CurrentNexus Energy (Wuxi) Co., Ltd",
+    factoryAddress: "No. 888 Qinghong Road, Ehu Town, Xishan District, Wuxi City (within the Dilin Enterprise)",
+    officeName: "CurrentNexus Group Limited",
+    officeAddress: "Flat/Rm A, 12/F, ZJ 300, 300 Lockhart Road, Wan Chai, Hong Kong",
     email: "info@CurrentNexus.com",
-    phone: "+1 (000) 000-0000",
+    /** Hidden while empty (client, revision 1213: "the phone section is temporarily hidden"). */
+    phone: "",
   },
   /**
    * Default footer social profiles — Dashboard → Pages → Footer → Social links

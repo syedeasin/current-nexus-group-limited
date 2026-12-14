@@ -226,6 +226,11 @@ export const CHOICE_FIELDS: Record<string, readonly { value: string; label: stri
     { value: "DRAFT", label: "Draft (not on the website)" },
     { value: "PUBLISHED", label: "Published" },
   ],
+  /** Where a section's button sits under its cards (revision 1213). */
+  ctaAlign: [
+    { value: "left", label: "Left" },
+    { value: "right", label: "Right" },
+  ],
 };
 
 /** Links that may be left empty (an empty one is simply not shown). */

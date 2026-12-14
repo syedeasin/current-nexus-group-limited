@@ -19,8 +19,15 @@ export default async function ProductGrid({ category }: { category: ProductCateg
         <div className="grid grid-cols-1 gap-24 md:grid-cols-2">
           {products.map(([id, product], index) => {
             const delay = Math.min(index * CARD_STEP_MS, CARD_STAGGER_CAP_MS);
+            // An odd last card (five panel lines, revision 1213) sits centred under the pairs.
+            const loneLast = products.length % 2 === 1 && index === products.length - 1;
             return (
-              <Reveal key={id} as="div" delay={delay}>
+              <Reveal
+                key={id}
+                as="div"
+                delay={delay}
+                className={loneLast ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : undefined}
+              >
                 <ManufacturingProductCard
                   href={str(product, "href") || `/manufacturing/${category.slug}`}
                   image={str(product, "image")}

@@ -24,9 +24,10 @@ export default async function ContactPage() {
 
   // Office, email and phone are the site-wide contact details edited in
   // Pages → Footer → Contact info, so the footer and this page never disagree.
-  const location = footer("contact.location");
-  const email = footer("contact.email");
-  const phone = footer("contact.phone");
+  const footerValue = (key: string) => (footer.has(`contact.${key}` as never) ? footer(`contact.${key}` as never) : "");
+  const location = footerValue("location");
+  const email = footerValue("email");
+  const phone = footerValue("phone");
 
   // Factory + office addresses (revision 1022), edited in Pages → Contact →
   // Addresses. Without any, the single footer location is shown instead.

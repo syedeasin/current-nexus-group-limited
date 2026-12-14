@@ -102,13 +102,15 @@ export default async function SourcingRoutes() {
               className="grid overflow-hidden rounded-24 border border-white/10 bg-[linear-gradient(120deg,rgba(213,172,93,0.14),rgba(213,172,93,0.02)_60%)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
             >
               {featured.image && (
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                // Whole photo at its own 16:9 ratio (revision 1213: the old 4:3 crop
+                // plus zoom cut both modules off the revamping photo).
+                <div className="relative aspect-[16/9] w-full self-center overflow-hidden">
                   <Image
                     src={featured.image}
                     alt={featured.imageAlt}
                     fill
                     sizes="(min-width: 1024px) 720px, 100vw"
-                    className="scale-[1.08] object-cover"
+                    className="object-cover"
                   />
                 </div>
               )}

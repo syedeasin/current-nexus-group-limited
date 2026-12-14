@@ -24,6 +24,23 @@ const nextConfig: NextConfig = {
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  // The old Dashboard-built Back-Contact page is superseded by the code-built
+  // /bc page (client approval, 11 Dec 2026). Shared and indexed links to the
+  // old address land on the new page.
+  async redirects() {
+    return [
+      {
+        source: "/:locale/manufacturing/solar-panels/bc-solar-panels",
+        destination: "/:locale/manufacturing/solar-panels/bc",
+        permanent: true,
+      },
+      {
+        source: "/manufacturing/solar-panels/bc-solar-panels",
+        destination: "/manufacturing/solar-panels/bc",
+        permanent: true,
+      },
+    ];
+  },
   experimental: {
     // forbidden() → app/dashboard/forbidden.tsx when a role opens a dashboard
     // page it has no permission for (lib/auth.ts requirePageAccess).

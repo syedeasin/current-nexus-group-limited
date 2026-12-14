@@ -14,7 +14,7 @@
           "heading": "Reduce your LCOE, boost your ROI",
           "body": "Using 750W+ high Bifaciality HJT solar modules reduces BOS and boosts\npower generation yield, enhancing project returns.",
           "cta": "Inquiry 750W+",
-          "ctaHref": "/contact",
+          "ctaHref": "/manufacturing/solar-panels",
           "image": "/images/client/home/hero-1.webp",
           "imagePosition": "50% 65%"
         },
@@ -30,7 +30,7 @@
           "heading": "Smart PV System From Generation to Optimization",
           "body": "A hardware-software platform with real-time monitoring and AI analytics to maximize energy yield and minimize downtime.",
           "cta": "Explore Smart Solutions",
-          "ctaHref": "/contact",
+          "ctaHref": "/solutions-projects/solutions/virtual-power-plant",
           "image": "/images/client/home/hero-3.webp",
           "imagePosition": "50% 50%"
         }
@@ -125,7 +125,7 @@
     },
     "ecosystem": {
       "eyebrow": "OUR MANUFACTURING PRODUCTS",
-      "heading": "One complete energy ecosystem. Three powerful solutions.",
+      "heading": "Solar Panels & BESS: An Integrated Energy System Built for Performance",
       "backgroundImage": "/images/energyEcosystem/energyEcosystemSectionBackground.webp",
       "tabsAriaLabel": "Product categories",
       "learnMore": "Learn More",
@@ -345,19 +345,19 @@
       "next": "Next",
       "cards": {
         "residentialSolar": {
-          "title": "Residential solar",
+          "title": "Residential",
           "description": "Reduce energy costs while improving efficiency across modern commercial facilities.",
           "image": "/images/client/home/scene-residential.webp",
           "href": "/solutions-projects/solutions/residential"
         },
         "commercialBuildings": {
-          "title": "Commercial buildings",
+          "title": "Commercial & Industrial",
           "description": "Lower operating costs and enhance business efficiency with reliable energy solutions.",
           "image": "/images/client/home/scene-commercial-industrial.webp",
           "href": "/solutions-projects/solutions/commercial-industrial"
         },
         "utilityScaleSolar": {
-          "title": "Utility-Scale solar",
+          "title": "Utilities",
           "description": "Built for high-performance, large-scale modern renewable energy projects worldwide.",
           "image": "/images/client/home/scene-utility.webp",
           "href": "/solutions-projects/solutions/utilities"
@@ -536,7 +536,7 @@
       },
       "secondaryCta": {
         "label": "Explore our solutions",
-        "href": "/solutions"
+        "href": "/solutions-projects/solutions"
       },
       "backgroundImage": "/images/client/cta/cta-1.webp"
     }
@@ -645,6 +645,13 @@
             "image": "/images/client/products/square/private-label-solar-modules.webp",
             "href": "/manufacturing/solar-panels/odm",
             "featured": ""
+          },
+          "revamping": {
+            "title": "CurrentWave Revamping",
+            "description": "Customized replacement modules for existing PV plants, built around the original module size and project requirements.",
+            "image": "/images/client/products/square/currentwave-revamping-full.webp",
+            "href": "/manufacturing/solar-panels/revamping",
+            "featured": ""
           }
         }
       },
@@ -677,7 +684,7 @@
           }
         },
         "primaryCta": "Explore Our Solar Panels",
-        "primaryCtaHref": "#products",
+        "primaryCtaHref": "/service/downloads",
         "secondaryCta": "Discuss Your Requirements",
         "secondaryCtaHref": "/contact"
       },
@@ -993,7 +1000,7 @@
             "title": "EPC+F Credit Financing Support",
             "body": "For eligible customers and qualifying projects, CNX offers EPC+F credit financing support designed to help manage procurement cash flow and project funding requirements. Availability, credit terms, and eligibility are assessed on a case-by-case basis.",
             "cta": "Discuss Financing Options",
-            "ctaHref": "/contact",
+            "ctaHref": "/solutions-projects/solutions/supply-chain-financing",
             "image": "/images/client/why-choose/epc-financing.webp",
             "imageAlt": "Project team reviewing EPC financing plans"
           },
@@ -1002,7 +1009,7 @@
             "title": "Flexible, Integrated Procurement",
             "body": "CNX can coordinate self-manufactured solar modules with selected partner-brand inverters and battery energy storage products. By consolidating sourcing requirements through one partner, customers can simplify supplier coordination and improve visibility across their procurement process.",
             "cta": "Explore PV & BESS Solutions",
-            "ctaHref": "/manufacturing/bess",
+            "ctaHref": "/contact",
             "image": "/images/client/why-choose/hybrid-procurement.webp",
             "imageAlt": "Solar array with a battery energy storage system"
           },
@@ -3415,7 +3422,8 @@
           }
         },
         "ctaLabel": "Discuss Your Replacement Options",
-        "ctaHref": "#inquiry"
+        "ctaHref": "#inquiry",
+        "ctaAlign": "right"
       },
       "compatibility": {
         "eyebrow": "Compatibility checks",
@@ -3538,9 +3546,42 @@
       },
       "related": {
         "eyebrow": "Related",
-        "heading": "Related service",
+        "heading": "Related products and services",
         "intro": "",
         "cards": {
+          "bc": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-bc.webp",
+            "imageAlt": "All-black back-contact solar module",
+            "title": "Back-Contact Solar Modules",
+            "description": "All-black and large-format bifacial back-contact modules for premium roofs and commercial arrays.",
+            "specs": "Back contact, All-black",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/bc",
+            "fallbackHref": "/manufacturing/solar-panels"
+          },
+          "hjt": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-hjt.webp",
+            "imageAlt": "Bifacial HJT solar module",
+            "title": "HJT Solar Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
+            "specs": "Heterojunction, Bifacial",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/hjt",
+            "fallbackHref": "/manufacturing/solar-panels"
+          },
+          "topcon": {
+            "group": "",
+            "image": "/images/client/products/square/currentwave-topcon.webp",
+            "imageAlt": "N-type TOPCon glass-glass solar module",
+            "title": "N-Type TOPCon Solar Modules",
+            "description": "210 and 210R TOPCon formats for utility plants, commercial roofs and residential portfolios.",
+            "specs": "N-type, Glass-glass",
+            "linkLabel": "View Modules",
+            "href": "/manufacturing/solar-panels/topcon",
+            "fallbackHref": "/manufacturing/solar-panels"
+          },
           "odm": {
             "group": "",
             "image": "/images/client/products/square/private-label-solar-modules.webp",
