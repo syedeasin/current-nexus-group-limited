@@ -7,7 +7,7 @@ import PostNav from "@/components/sections/news/PostNav";
 import CaseStudyDetail from "@/components/sections/news/CaseStudyDetail";
 import { getAdjacentPosts, getAllSlugs, getOtherCaseStudies, getPostBySlug } from "@/lib/data/news";
 import { postPublicUrl } from "@/lib/routes";
-import { sanitizePostHtml } from "@/lib/sanitize-html";
+import { renderPostHtml } from "@/lib/sanitize-html";
 import { siteConfig } from "@/site.config";
 import { pageTitle } from "@/lib/seo";
 
@@ -151,10 +151,10 @@ export default async function NewsDetailsPage({
 
       <section className="w-full bg-white pt-48 pb-64 md:pt-64 md:pb-80 xl:pt-80 xl:pb-100">
         <Container>
-          {/* Content was sanitised on save (D2B-3); sanitised again on output as defence in depth. */}
+          {/* Sanitised on save (D2B-3) and again on output; wide tables get a scroll wrapper. */}
           <div
             className="prose-content mx-auto w-full max-w-820"
-            dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.content) }}
+            dangerouslySetInnerHTML={{ __html: renderPostHtml(post.content, t("tableLabel")) }}
           />
           <div className="mx-auto mt-32 w-full max-w-820">
             <PostNav prev={prev} next={next} previousLabel={t("previousPost")} nextLabel={t("nextPost")} />

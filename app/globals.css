@@ -689,6 +689,76 @@ html.lenis body {
   border-radius: 8px;
 }
 
+/* Article tables and figure captions (a line of italics right after a photo). */
+.prose-table {
+  margin: 0 0 24px;
+  overflow-x: auto;
+  border: 1px solid var(--color-neutral-10);
+  border-radius: 12px;
+}
+
+.prose-table:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+.prose-content table,
+.prose-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-p4);
+  line-height: var(--text-p4--line-height);
+}
+
+.prose-content table {
+  min-width: 560px;
+}
+
+.prose-content th,
+.prose-content td,
+.prose-editor th,
+.prose-editor td {
+  min-width: 120px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-neutral-10);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-content tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose-content th,
+.prose-editor th {
+  background-color: var(--color-surface-2);
+  font-weight: 600;
+}
+
+.prose-content :is(th, td) p,
+.prose-editor :is(th, td) p {
+  margin: 0;
+}
+
+.prose-content > img {
+  display: block;
+  width: 100%;
+  margin: 24px 0 12px;
+}
+
+.prose-content > img + p > em:only-child {
+  display: block;
+  margin-bottom: 24px;
+  font-size: var(--text-p4);
+  line-height: var(--text-p4--line-height);
+  font-style: normal;
+  color: var(--color-neutral-5);
+}
+
+.prose-content a {
+  overflow-wrap: anywhere;
+}
+
 /* Hero carousel (desktop): slow continuous "Ken Burns" zoom on the active
    slide. Scales 1 → 1.035 over the full autoplay duration (kept small so the
    whole photo stays in view — client revision 1201) (set inline from

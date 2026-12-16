@@ -2,6 +2,7 @@ import Image from "@/components/ui/Picture";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import Heading from "@/components/ui/Heading";
+import { FileDown } from "lucide-react";
 import SectionNav from "@/components/sections/blocks/SectionNav";
 import { BlockTitle, paragraphs } from "@/components/sections/blocks/BlockHeader";
 import { BlockCta, BlockSection, SECTION_Y, TextLink, type BlockProps } from "@/components/sections/blocks/ContentBlocks";
@@ -47,6 +48,7 @@ export function FormatCards({ data, tone }: BlockProps) {
   const items = entries(data.items);
   const specLabel = str(data, "specLabel");
   const useLabel = str(data, "useLabel");
+  const datasheetLabel = str(data, "sheetsLabel");
   const notes = paragraphs(str(data, "note"));
   const asideTitle = str(data, "asideTitle");
   const asideBody = str(data, "asideBody");
@@ -55,6 +57,7 @@ export function FormatCards({ data, tone }: BlockProps) {
       <ul className={cn("grid gap-16 lg:gap-24", formatGrid(items.length))}>
         {items.map(([id, item], index) => {
           const image = str(item, "image");
+          const datasheets = entries(item.datasheets).filter(([, sheet]) => str(sheet, "label") && str(sheet, "href"));
           return (
             <Reveal
               key={id}
@@ -90,7 +93,27 @@ export function FormatCards({ data, tone }: BlockProps) {
                     </div>
                   ) : null}
                 </dl>
-                <TextLink href={str(item, "linkHref")} label={str(item, "linkLabel")} className="mt-auto pt-4" />
+                {datasheets.length > 0 ? (
+                  <div className="mt-auto flex flex-col gap-12 border-t border-neutral-10 pt-20">
+                    <p className="text-p4 font-semibold uppercase tracking-[0.08em] text-neutral-5">{datasheetLabel}</p>
+                    <ul className="flex flex-col gap-4">
+                      {datasheets.map(([sheetId, sheet]) => (
+                        <li key={sheetId}>
+                          <a
+                            href={str(sheet, "href")}
+                            className="group inline-flex min-h-32 items-center gap-8 text-p4 font-semibold text-neutral-1 underline decoration-secondary decoration-2 underline-offset-4 transition-colors duration-150 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                          >
+                            <FileDown size={16} aria-hidden="true" className="shrink-0" />
+                            <span className="sr-only">{str(item, "name")}: </span>
+                            {str(sheet, "label")}
+                            <span className="sr-only"> (PDF)</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                <TextLink href={str(item, "linkHref")} label={str(item, "linkLabel")} className={datasheets.length > 0 ? "" : "mt-auto pt-4"} />
               </div>
             </Reveal>
           );

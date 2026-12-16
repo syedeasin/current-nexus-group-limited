@@ -21,7 +21,9 @@
 /build
 
 # uploaded media — not source code
-/public/uploads
+/public/uploads/*
+# ...except the files the client supplied for the 14 Dec 2026 content update
+!/public/uploads/client-1214/
 # enquiry attachments (BOQs) — private, served only to signed-in staff
 /private-uploads
 

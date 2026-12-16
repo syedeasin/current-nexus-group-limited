@@ -29,6 +29,9 @@ export default function BlockHero({ data }: { data: MessageTree }) {
   const note = str(data, "note");
   // Product pages: a transparent module cutout on the right (desktop), beside the copy.
   const productImage = rest.length === 0 ? str(data, "productImage") : "";
+  // Banner art with its own dark copy area on the left and the product on the
+  // right: the desktop scrim stays off the product instead of dimming it.
+  const productBanner = str(data, "imageStyle") === "product";
 
   return (
     <section
@@ -43,7 +46,12 @@ export default function BlockHero({ data }: { data: MessageTree }) {
           (left on desktop, bottom on phones) plus a top fade under the header. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,#0A0D1B_0%,rgba(10,13,27,0.92)_38%,rgba(10,13,27,0.45)_70%,rgba(10,13,27,0.25)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(10,13,27,0.55)_0%,rgba(10,13,27,0.85)_55%,#0A0D1B_100%)]"
+        className={cn(
+          "absolute inset-0",
+          productBanner
+            ? "bg-[linear-gradient(90deg,rgba(10,13,27,0.7)_0%,rgba(10,13,27,0.55)_40%,rgba(10,13,27,0)_62%)] max-lg:bg-[linear-gradient(180deg,rgba(10,13,27,0.5)_0%,rgba(10,13,27,0.82)_40%,#0A0D1B_100%)]"
+            : "bg-[linear-gradient(90deg,#0A0D1B_0%,rgba(10,13,27,0.92)_38%,rgba(10,13,27,0.45)_70%,rgba(10,13,27,0.25)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(10,13,27,0.55)_0%,rgba(10,13,27,0.85)_55%,#0A0D1B_100%)]"
+        )}
       />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-160 bg-[linear-gradient(to_bottom,rgba(10,13,27,0.6),rgba(10,13,27,0))]" />
       <Container
@@ -62,13 +70,13 @@ export default function BlockHero({ data }: { data: MessageTree }) {
               </Reveal>
             ) : null}
             <TextReveal delay={HERO_HEADING_DELAY_MS}>
-              <Heading level={1} size="h2" className="text-balance text-white">
+              <Heading level={1} size="h2" className={cn("text-balance text-white", productBanner && "lg:max-w-[50%]")}>
                 {str(data, "heading")}
               </Heading>
             </TextReveal>
             {lead ? (
               // Wide enough for 3–4 lines of intro; the top-heavy fit may not add a line.
-              <Reveal as="div" delay={HERO_BODY_DELAY_MS} className={cn("flex flex-col gap-12", rest.length > 0 ? "max-w-[860px]" : "max-w-[960px]")}>
+              <Reveal as="div" delay={HERO_BODY_DELAY_MS} className={cn("flex flex-col gap-12", productBanner ? "max-w-[960px] lg:max-w-[50%]" : rest.length > 0 ? "max-w-[860px]" : "max-w-[960px]")}>
                 <TopHeavyText maxExtraLines={0} className="text-p2 text-white/90">
                   {lead}
                 </TopHeavyText>

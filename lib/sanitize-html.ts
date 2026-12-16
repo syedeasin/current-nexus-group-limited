@@ -19,9 +19,15 @@ const ALLOWED_TAGS = [
   "blockquote",
   "a",
   "img",
+  "table",
+  "thead",
+  "tbody",
+  "tr",
+  "th",
+  "td",
 ];
 
-const ALLOWED_ATTR = ["href", "target", "rel", "src", "alt", "class"];
+const ALLOWED_ATTR = ["href", "target", "rel", "src", "alt", "class", "colspan", "rowspan", "scope"];
 
 const SITE_ORIGIN = new URL(siteConfig.url).origin;
 
@@ -50,14 +56,30 @@ function isAllowedImageSrc(src: string): boolean {
   }
 }
 
+/** A link to another page of this site ("/en/contact" or the full address). */
+function isInternalHref(href: string): boolean {
+  if (/^\/(?![/\\])/.test(href) || href.startsWith("#")) return true;
+  try {
+    return new URL(href).origin === SITE_ORIGIN;
+  } catch {
+    return false;
+  }
+}
+
 function registerHooks() {
   if (hooksRegistered) return;
   hooksRegistered = true;
 
   DOMPurify.addHook("afterSanitizeAttributes", (node) => {
     if (node.tagName === "A") {
-      node.setAttribute("rel", "noopener noreferrer nofollow");
-      node.setAttribute("target", "_blank");
+      if (isInternalHref(node.getAttribute("href") ?? "")) {
+        // Internal links stay in the same tab and keep their SEO value.
+        node.removeAttribute("rel");
+        node.removeAttribute("target");
+      } else {
+        node.setAttribute("rel", "noopener noreferrer nofollow");
+        node.setAttribute("target", "_blank");
+      }
     }
 
     if (node.tagName === "IMG") {
@@ -79,4 +101,16 @@ export function sanitizePostHtml(dirty: string): string {
     ALLOWED_ATTR,
     ALLOW_DATA_ATTR: false,
   });
+}
+
+/**
+ * Article HTML for the public page: sanitised again as defence in depth, with
+ * every table in a keyboard-focusable wrapper so a wide one scrolls sideways
+ * on phones instead of stretching the page.
+ */
+export function renderPostHtml(html: string, tableLabel: string): string {
+  const label = tableLabel.replace(/[&<>"]/g, "");
+  return sanitizePostHtml(html)
+    .replace(/<table/g, `<div class="prose-table" role="region" aria-label="${label}" tabindex="0"><table`)
+    .replace(/<\/table>/g, "</table></div>");
 }

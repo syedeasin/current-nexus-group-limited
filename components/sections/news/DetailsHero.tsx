@@ -34,7 +34,9 @@ export default async function DetailsHero({ post, postUrl }: DetailsHeroProps) {
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          // Only a blurred backdrop here: zoomed to its right half so a title
+          // printed on the left of a cover doesn't ghost behind the heading.
+          className="origin-right scale-[2] object-cover object-right"
         />
       )}
       <div

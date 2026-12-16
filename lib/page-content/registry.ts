@@ -72,6 +72,7 @@ export const COLLECTION_PATTERNS: CollectionDef[] = [
   { pattern: "blockPages.*.hero.chips", itemLabel: "Chip", titleKey: "text" },
   { pattern: "blockPages.*.*.rows", itemLabel: "Row", titleKey: "title" },
   { pattern: "blockPages.*.*.cards", itemLabel: "Card", titleKey: "title" },
+  { pattern: "blockPages.*.formats.items.*.datasheets", itemLabel: "Datasheet", titleKey: "label" },
   { pattern: "blockPages.*.*.items", itemLabel: "Item", titleKey: "title" },
   { pattern: "blockPages.*.*.steps", itemLabel: "Step", titleKey: "title" },
   { pattern: "blockPages.*.*.facets", itemLabel: "Facet", titleKey: "label" },

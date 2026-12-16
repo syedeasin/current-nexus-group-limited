@@ -5,6 +5,7 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
+import { TableKit } from "@tiptap/extension-table";
 import Placeholder from "@tiptap/extension-placeholder";
 import { z } from "zod";
 import {
@@ -94,6 +95,8 @@ export default function RichTextEditor({
       Image.configure({
         HTMLAttributes: { class: "rounded-8" },
       }),
+      // Keeps the tables of imported articles when a post is edited and saved.
+      TableKit.configure({ table: { resizable: false } }),
       Placeholder.configure({ placeholder: "Write the article…" }),
     ],
     content: defaultValue,

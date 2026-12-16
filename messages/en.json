@@ -641,7 +641,7 @@
           "odm": {
             "title": "ODM / Private Label Solar Modules",
             "description": "Launch premium solar products faster with customized OEM and ODM manufacturing.",
-            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "image": "/images/client/products/square/odm-product-range.webp",
             "href": "/manufacturing/solar-panels/odm",
             "featured": ""
           },
@@ -1296,6 +1296,7 @@
     "previousPage": "Previous page",
     "nextPage": "Next page",
     "shareLabel": "Share on social:",
+    "tableLabel": "Table, scrolls sideways",
     "shareAriaLabel": "Share on {network}",
     "previousPost": "Previous Post",
     "nextPost": "Next Post",
@@ -1908,11 +1909,12 @@
         "eyebrow": "Solar Panels · Back-Contact (BC)",
         "heading": "Back-Contact Solar Modules",
         "description": "Back-contact (BC) solar cells place both electrical contacts on the rear of the cell. The front surface is free of conventional busbars, giving the module a more uniform appearance. CurrentNexus (CNX) offers BC module options for premium residential roofs and larger commercial projects. Compare the compact all-black format for residential roofs with the large bifacial format for commercial or ground-mounted arrays.",
-        "image": "/images/manufacturing/bc-solar/productPageHeroBgDesktop.webp",
-        "imageAlt": "",
-        "imagePosition": "center",
-        "productImage": "/images/client/products/cutout/currentwave-bc.webp",
-        "productImageAlt": "Three-quarter view of an all-black back-contact module",
+        "image": "/images/client/manufacturing/banners/bc.webp",
+        "imageAlt": "All-black back-contact solar modules on a dark blue background",
+        "imagePosition": "right center",
+        "imageStyle": "product",
+        "productImage": "",
+        "productImageAlt": "",
         "primaryLabel": "Compare Back-Contact Formats",
         "primaryHref": "#formats",
         "secondaryLabel": "Request a Sample and Quote",
@@ -1954,26 +1956,39 @@
         "intro": "Choose the compact format when roof geometry and finish are the first constraints. Consider the large format when the array has room for a bigger module and the mounting system and equipment can support it.",
         "specLabel": "Module construction",
         "useLabel": "Typical application",
+        "sheetsLabel": "Datasheets",
         "items": {
           "compact": {
             "tag": "Monofacial · All-black",
             "name": "Compact all-black",
-            "spec": "Monofacial back-contact module with a uniform black front and frame",
+            "spec": "Double-glass back-contact module with a uniform black front and frame. 485–495 W, up to 24.3% efficiency, 1800 × 1134 × 30 mm, 26 kg.",
             "use": "Premium residential roofs and small commercial arrays",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/bc-compact.webp",
+            "imageAlt": "All-black back-contact module with a uniform dark front and frame",
             "linkLabel": "Request a front close-up and sample",
-            "linkHref": "#inquiry"
+            "linkHref": "#inquiry",
+            "datasheets": {
+              "sheet1": {
+                "label": "485–495 W · all-black",
+                "href": "/api/downloads/client1214-en-cw-bc2-210r-m108-dfk-485-495"
+              }
+            }
           },
           "large": {
             "tag": "Bifacial · Glass-glass",
             "name": "Large bifacial",
-            "spec": "Large-format glass-glass back-contact module with rear-side light collection",
+            "spec": "Large-format glass-glass back-contact module with rear-side light collection. 645–670 W, up to 24.8% efficiency, 2382 × 1134 × 30 mm, 32.5 kg.",
             "use": "Commercial arrays and ground-mounted projects",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/bc-large.webp",
+            "imageAlt": "Large-format bifacial back-contact module with a silver frame",
             "linkLabel": "Share your array design for review",
-            "linkHref": "#inquiry"
+            "linkHref": "#inquiry",
+            "datasheets": {
+              "sheet1": {
+                "label": "645–670 W · silver frame",
+                "href": "/api/downloads/client1214-en-cw-bc2-210r-b132-dfs-645-670"
+              }
+            }
           }
         },
         "note": "For the compact all-black format, request a front close-up and a module sample for finish review. For the large bifacial format, share the structure, rear clearance and inverter inputs so the module can be assessed against the full array design.",
@@ -2096,7 +2111,7 @@
           },
           "odm": {
             "group": "",
-            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "image": "/images/client/products/square/odm-product-range.webp",
             "imageAlt": "Solar modules for a private-label programme",
             "title": "ODM and Private Label Solar Modules",
             "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
@@ -2242,11 +2257,12 @@
         "eyebrow": "Solar Panels · Heterojunction (HJT)",
         "heading": "HJT Solar Modules",
         "description": "Heterojunction technology (HJT) combines a crystalline silicon wafer with thin amorphous silicon layers. CurrentNexus (CNX) offers HJT module options for projects where temperature response, rear-side generation or module footprint matters. Compare compact and large half-cell formats with 0BB multi-cut designs for utility arrays and appearance-sensitive rooftops.",
-        "image": "/images/manufacturing/bc-solar/productPageHeroBgDesktop.webp",
-        "imageAlt": "",
-        "imagePosition": "center",
-        "productImage": "/images/client/products/cutout/currentwave-hjt.webp",
-        "productImageAlt": "Front and rear sides of a bifacial HJT module",
+        "image": "/images/client/manufacturing/banners/hjt.webp",
+        "imageAlt": "Bifacial HJT solar modules on a dark blue background",
+        "imagePosition": "right center",
+        "imageStyle": "product",
+        "productImage": "",
+        "productImageAlt": "",
         "primaryLabel": "Compare HJT Module Formats",
         "primaryHref": "#formats",
         "secondaryLabel": "Request an HJT Project Review",
@@ -2288,66 +2304,103 @@
         "intro": "Select a module by roof or rack geometry, electrical window and rear-side exposure. For roof projects, include a preferred finish and handling limit. For ground-mounted arrays, share the row geometry and mounting system.",
         "specLabel": "Layout or appearance",
         "useLabel": "Typical application",
+        "sheetsLabel": "Datasheets",
         "items": {
           "g12rCompact": {
             "tag": "96 half-cell",
             "name": "G12R compact",
-            "spec": "96 rectangular half-cell layout",
+            "spec": "96 rectangular half-cell layout. 440–465 W, up to 23.3% efficiency, 1762 × 1134 × 30 mm, 21.8 kg.",
             "use": "Residential roofs and compact commercial arrays",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/hjt-g12r-96.webp",
+            "imageAlt": "96 half-cell HJT module with a silver frame",
             "linkLabel": "",
-            "linkHref": ""
+            "linkHref": "",
+            "datasheets": {
+              "sheet1": {
+                "label": "440–465 W · 1.6 mm glass",
+                "href": "/api/downloads/client1214-en-cw-h2-210rn-b96-dfs-440-465"
+              }
+            }
           },
           "g12rMid": {
             "tag": "108 half-cell",
             "name": "G12R mid format",
-            "spec": "108 rectangular half-cell layout",
+            "spec": "108 rectangular half-cell layout. 500–525 W, up to 23.6% efficiency, 1960 × 1134 × 30 mm, 27.4 kg.",
             "use": "Commercial and industrial rooftops",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/hjt-g12r-108.webp",
+            "imageAlt": "108 half-cell HJT module with a silver frame",
             "linkLabel": "",
-            "linkHref": ""
+            "linkHref": "",
+            "datasheets": {
+              "sheet1": {
+                "label": "500–525 W · 2.0 mm glass",
+                "href": "/api/downloads/client1214-en-cw-h2-210rn-b108-dfs-500-520"
+              }
+            }
           },
           "g12rLarge": {
             "tag": "132 half-cell",
             "name": "G12R large format",
-            "spec": "132 rectangular half-cell layout",
+            "spec": "132 rectangular half-cell layout. 600–630 W, up to 23.3% efficiency, 2382 × 1134 × 30 mm, 32.3 kg.",
             "use": "Large commercial arrays and utility projects",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/hjt-g12r-132.webp",
+            "imageAlt": "132 rectangular half-cell HJT module with a silver frame",
             "linkLabel": "",
-            "linkHref": ""
+            "linkHref": "",
+            "datasheets": {
+              "sheet1": {
+                "label": "600–630 W · 2.0 mm glass",
+                "href": "/api/downloads/client1214-en-cw-h2-210rn-b132-dfs-610-630"
+              }
+            }
           },
           "g12Large": {
             "tag": "132 half-cell",
             "name": "G12 large format",
-            "spec": "132 half-cell layout",
+            "spec": "132 half-cell layout. 700–730 W, up to 23.5% efficiency, 2384 × 1303 × 33 mm, 37.9 kg.",
             "use": "Ground-mounted utility and tracker projects",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/hjt-g12-132.webp",
+            "imageAlt": "Wide 132 half-cell HJT module with a silver frame",
             "linkLabel": "",
-            "linkHref": ""
+            "linkHref": "",
+            "datasheets": {
+              "sheet1": {
+                "label": "700–730 W · 2.0 mm glass",
+                "href": "/api/downloads/client1214-en-cw-h2-210n-b132-dfs-710-730"
+              }
+            }
           },
           "zbbUtility": {
             "tag": "0BB multi-cut",
             "name": "0BB multi-cut utility",
-            "spec": "Large-format bifacial double glass",
+            "spec": "Large-format bifacial double glass with an alloy steel frame. 730–765 W, up to 24.63% efficiency, 2384 × 1303 × 30 mm, 40.2 kg.",
             "use": "Utility arrays with useful rear irradiance",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/hjt-0bb-765.webp",
+            "imageAlt": "Large-format 0BB multi-cut HJT module with an alloy steel frame",
             "linkLabel": "",
-            "linkHref": ""
+            "linkHref": "",
+            "datasheets": {
+              "sheet1": {
+                "label": "730–765 W · alloy steel frame",
+                "href": "/api/downloads/client1214-en-cw-h4-210n-b276-dfs-730-765"
+              }
+            }
           },
           "zbbRooftop": {
             "tag": "0BB multi-cut",
             "name": "0BB multi-cut rooftop",
-            "spec": "Compact double-glass format. Ask about all-black and white-grid options.",
+            "spec": "Compact all-black double-glass format. 530–565 W, up to 24.61% efficiency, 1762 × 1303 × 30 mm, 26 kg. Ask about the white-grid option.",
             "use": "Appearance-sensitive residential and commercial roofs",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/hjt-0bb-565.webp",
+            "imageAlt": "Compact all-black 0BB multi-cut HJT module",
             "linkLabel": "",
-            "linkHref": ""
+            "linkHref": "",
+            "datasheets": {
+              "sheet1": {
+                "label": "530–565 W · all-black",
+                "href": "/api/downloads/client1214-en-cw-h4-210n-b204-dfkt-530-565"
+              }
+            }
           }
         },
         "note": "The exact glass, cell layout, power bin and mounting limits depend on the model and configuration. Request the model-specific document set for your market.",
@@ -2614,11 +2667,12 @@
         "eyebrow": "Solar Panels · N-Type TOPCon",
         "heading": "N-Type TOPCon Solar Modules",
         "description": "CurrentNexus (CNX) supplies n-type TOPCon solar modules for utility plants, commercial rooftops and residential portfolios. Choose a large-format module for a ground-mounted array, a rectangular format for commercial projects or a compact finish for a residential roof. We can help you compare module footprints, electrical limits and the documents available for your destination market.",
-        "image": "/images/manufacturing/bc-solar/productPageHeroBgDesktop.webp",
-        "imageAlt": "",
-        "imagePosition": "center",
-        "productImage": "/images/client/products/cutout/currentwave-topcon.webp",
-        "productImageAlt": "Angled view of a TOPCon glass-glass module",
+        "image": "/images/client/manufacturing/banners/topcon.webp",
+        "imageAlt": "N-type TOPCon solar modules on a dark blue background",
+        "imagePosition": "right center",
+        "imageStyle": "product",
+        "productImage": "",
+        "productImageAlt": "",
         "primaryLabel": "Compare Module Formats",
         "primaryHref": "#formats",
         "secondaryLabel": "Request a Datasheet and Quote",
@@ -2660,46 +2714,103 @@
         "intro": "Start with the available installation area and the limits of your mounting system and inverter. Select a format below to discuss the matching model, finish and power class with CNX.",
         "specLabel": "Construction to evaluate",
         "useLabel": "Typical application",
+        "sheetsLabel": "Datasheets",
         "items": {
           "large210": {
             "tag": "132 half-cell",
             "name": "210 large format",
-            "spec": "132 half-cell layout with bifacial double glass",
+            "spec": "132 half-cell layout with bifacial double glass. 720–750 W, up to 24.1% efficiency, 2384 × 1303 × 33 mm, 38 kg.",
             "use": "Ground-mounted utility projects and large fixed-tilt arrays",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/topcon-210-132.webp",
+            "imageAlt": "Large-format 210 TOPCon module with a silver frame",
             "linkLabel": "Discuss this format",
-            "linkHref": "#inquiry"
+            "linkHref": "#inquiry",
+            "datasheets": {
+              "sheet1": {
+                "label": "720–750 W · silver frame, 2 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210-b132-dfs-720-750-silver-wmg-2mm"
+              }
+            }
           },
           "large210r": {
             "tag": "132 rectangular half-cell",
             "name": "210R large format",
-            "spec": "132 rectangular half-cell layout with bifacial double glass",
+            "spec": "132 rectangular half-cell layout with bifacial double glass. 610–630 W, up to 23.3% efficiency, 2382 × 1134 × 30 mm, 32.2 kg.",
             "use": "Utility plants and large commercial arrays where layout width matters",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/topcon-210r-132.webp",
+            "imageAlt": "132 half-cell 210R TOPCon module with a silver frame",
             "linkLabel": "Discuss this format",
-            "linkHref": "#inquiry"
+            "linkHref": "#inquiry",
+            "datasheets": {
+              "sheet1": {
+                "label": "610–630 W · silver frame, 2 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b132-dfs-610-630-silver-wmg-2mm"
+              }
+            }
           },
           "mid210r": {
             "tag": "108 rectangular half-cell",
             "name": "210R mid format",
-            "spec": "108 rectangular half-cell layout with white-grid and full-black finish options",
+            "spec": "108 rectangular half-cell layout with white-grid and full-black finish options. 505–525 W, up to 23.61% efficiency, 1961 × 1134 × 30 mm, 23.3 kg (1.6 mm glass) or 26.8 kg (2 mm glass).",
             "use": "Commercial and industrial roofs",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/topcon-210r-108.webp",
+            "imageAlt": "108 half-cell 210R TOPCon modules: silver frame and full black",
             "linkLabel": "Discuss this format",
-            "linkHref": "#inquiry"
+            "linkHref": "#inquiry",
+            "datasheets": {
+              "sheet1": {
+                "label": "Silver frame, 1.6 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b108-dfs-505-525-silver-wmg-1-6mm"
+              },
+              "sheet2": {
+                "label": "Silver frame, 2 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b108-dfs-505-525-silver-wmg-2mm"
+              },
+              "sheet3": {
+                "label": "Full black FB-TG, 1.6 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b108-dfkt-505-525-fb-tg-1-6mm"
+              },
+              "sheet4": {
+                "label": "Full black FB-TG, 2 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b108-dfkt-505-525-fb-tg-2mm"
+              }
+            }
           },
           "compact210r": {
             "tag": "96 rectangular half-cell",
             "name": "210R compact format",
-            "spec": "96 rectangular half-cell layout with white-grid and full-black finish options",
+            "spec": "96 rectangular half-cell layout with white-grid and full-black finish options. 450–470 W, up to 23.52% efficiency, 1762 × 1134 × 30 mm, 21 kg (1.6 mm glass) or 23.8 kg (2 mm glass).",
             "use": "Residential roofs and smaller commercial arrays",
-            "image": "",
-            "imageAlt": "",
+            "image": "/images/client/products/formats/topcon-210r-96.webp",
+            "imageAlt": "96 half-cell 210R TOPCon modules: silver frame and two full-black finishes",
             "linkLabel": "Discuss this format",
-            "linkHref": "#inquiry"
+            "linkHref": "#inquiry",
+            "datasheets": {
+              "sheet1": {
+                "label": "Silver frame, 1.6 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b96-dfs-450-470-silver-wmg-1-6mm"
+              },
+              "sheet2": {
+                "label": "Silver frame, 2 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b96-dfs-450-470-silver-wmg-2mm"
+              },
+              "sheet3": {
+                "label": "Full black FB-BMG, 1.6 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b96-dfk-450-470-fb-bmg-1-6mm"
+              },
+              "sheet4": {
+                "label": "Full black FB-BMG, 2 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b96-dfk-450-470-fb-bmg-2mm"
+              },
+              "sheet5": {
+                "label": "Full black FB-TG, 1.6 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b96-dfkt-450-470-fb-tg-1-6mm"
+              },
+              "sheet6": {
+                "label": "Full black FB-TG, 2 mm glass",
+                "href": "/api/downloads/client1214-en-cw-t2-210r-b96-dfkt-450-470-fb-tg-2mm"
+              }
+            }
           }
         },
         "note": "Typical applications are starting points for selection. Confirm the exact dimensions, electrical ratings and rear construction in the datasheet for the configuration you intend to purchase.",
@@ -2826,7 +2937,7 @@
           },
           "odm": {
             "group": "",
-            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "image": "/images/client/products/square/odm-product-range.webp",
             "imageAlt": "Solar modules for a private-label programme",
             "title": "ODM and Private Label Solar Modules",
             "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
@@ -2963,9 +3074,10 @@
         "eyebrow": "Solar Panels · ODM & Private Label",
         "heading": "ODM and Private Label Solar Modules",
         "description": "CurrentNexus (CNX) develops private-label and ODM solar modules for distributors, installers, EPCs and project developers. A private-label program pairs your brand with an agreed module platform. An ODM program starts with your product requirements and can include changes to the format, construction or appearance, subject to engineering and certification review.",
-        "image": "/images/client/why-choose/vertical-manufacturing.webp",
-        "imageAlt": "Solar module production line for private-label programmes",
-        "imagePosition": "center",
+        "image": "/images/client/manufacturing/banners/odm.webp",
+        "imageAlt": "Private-label solar module with frame, glass, label and packaging options",
+        "imagePosition": "right center",
+        "imageStyle": "product",
         "productImage": "",
         "productImageAlt": "",
         "primaryLabel": "Start an ODM Brief",
@@ -3350,9 +3462,10 @@
         "eyebrow": "Solar Panels · Revamping & Replacement",
         "heading": "Solar Panel Revamping and Replacement",
         "description": "CurrentNexus (CNX) helps PV asset owners, operators and EPCs evaluate replacements for damaged, degraded or discontinued solar panels. We start with the existing installation, including the module dimensions, mounting points, string design and inverter limits. That review helps determine whether to replace individual modules, commission a custom replacement or evaluate broader plant repowering.",
-        "image": "/images/client/why-choose/technical-after-sales.webp",
-        "imageAlt": "Technicians reviewing module data at an operating solar plant",
-        "imagePosition": "center",
+        "image": "/images/client/manufacturing/banners/revamping.webp",
+        "imageAlt": "Legacy solar modules beside their replacement modules",
+        "imagePosition": "right center",
+        "imageStyle": "product",
         "productImage": "",
         "productImageAlt": "",
         "primaryLabel": "Start a Plant Assessment",
@@ -3583,7 +3696,7 @@
           },
           "odm": {
             "group": "",
-            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "image": "/images/client/products/square/odm-product-range.webp",
             "imageAlt": "Solar modules for a private-label programme",
             "title": "ODM and Private Label Solar Modules",
             "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",

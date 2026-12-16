@@ -38,6 +38,19 @@ Already done locally (goes out with this push):
 - [x] Show/Hide for every page (Settings → Page visibility); links to missing pages never 404
 - [x] Duplicate "| CNX Energy | CNX Energy" titles fixed
 
+## 0d. Client content 1214: banners, datasheets, news (Vicky, 14 Dec)
+
+Shipped 16 Dec 2026:
+- [x] Five banners on BC, HJT, TOPCon, ODM, Revamping
+- [x] 20 datasheets on Downloads (EN + FR); product photo, key figures and datasheet links on the BC, HJT, TOPCon format cards
+- [x] 8 news articles with covers, inline photos and tables; new ODM product picture
+- [x] Migration `20261216090000_client_1214_news_datasheets`; files in `public/uploads/client-1214` (tracked by Git)
+
+Open:
+- [ ] Original cover photos for articles 02, 04, 07 were not in the zip (stand-ins used)
+- [ ] Client to confirm: "TBC" on the BC 645-670 datasheet; HJT model names vs power ranges; 204 vs 102 cells on the HJT 530-565 datasheet
+- [ ] Old placeholder news posts and placeholder certificates are still published
+
 ## 0c. Revision 1201 + solar-panel product pages (Vicky, 6 Dec)
 
 Done locally, committed `263e947` (not pushed, not live):

@@ -81,6 +81,8 @@ const LABELS: Record<string, string> = {
   image: "Image",
   imageAlt: "Image description (alt text)",
   imagePosition: "Image focal point",
+  imageStyle: "Banner style (“product” = keep the right side of the photo bright)",
+  sheetsLabel: "Label above the datasheet links",
   bannerImage: "Banner image",
   bannerImagePosition: "Banner image focal point",
   backgroundImage: "Background image",
