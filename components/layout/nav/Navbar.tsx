@@ -111,12 +111,11 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
             )}
         >
           {/* ডেস্কটপ রো */}
-          {/* The row now sits on the global 1320 grid (64px gutters), which leaves
-              it ~1150px between 1280 and 1440 — just under what the logo, six
-              mega-menu labels and the action cluster need at their full spacing.
-              So the *chrome* compresses in that band rather than the container
-              widening: gaps and button padding step up at 1400/1500 instead of
-              the header claiming its own wider grid. */}
+          {/* Desktop row uses the Figma header gutter (--header-gutter: 100 at 1280,
+              120 at 1440, 140 at 1600), capped at the 1320 content width, so the
+              content column matches the Figma header frames. Gaps step up at
+              1400/1500 for the nav; the search and contact buttons step to
+              48px / 24px padding at 1440 (min-[90rem]). */}
           <div className="mx-auto hidden h-full w-full max-w-[calc(var(--container-max)+var(--header-gutter)*2)] items-center justify-between gap-8 px-[var(--header-gutter)] py-20 min-[1400px]:gap-16 min-[1500px]:gap-24 xl:flex">
             <Link href="/" className="shrink-0">
               <Logo isTransparent={isTransparent} width={129} height={32} className="h-32 w-129" />
