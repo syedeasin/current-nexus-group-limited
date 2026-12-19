@@ -261,7 +261,7 @@ export default function HeroCarousel({
                     {slide.heading}
                   </Heading>
                   <p className="mt-12 text-center text-p2 text-neutral-9">{slide.body}</p>
-                  <Button href={slide.ctaHref} size="lg" className="mt-27">
+                  <Button href={slide.ctaHref} size="xl" className="mt-27">
                     {slide.cta}
                     <ArrowRightIcon size={BUTTON_ICON_SIZE} />
                   </Button>
