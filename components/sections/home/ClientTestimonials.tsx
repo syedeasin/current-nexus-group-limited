@@ -68,10 +68,10 @@ export default async function ClientTestimonials() {
           as="div"
           variant="fade"
           delay={CARD_DELAY_MS}
-          className="relative flex w-full flex-col gap-16 min-[480px]:gap-20 lg:block lg:min-h-600"
+          className="relative flex w-full flex-col gap-16 min-[480px]:gap-20 xl:block xl:min-h-600"
         >
           {/* Photo card: story sits bottom-left; on desktop it fills the whole frame. */}
-          <div className="relative flex min-h-[500px] w-full flex-col justify-end overflow-hidden rounded-16 bg-neutral-1 min-[480px]:min-h-[520px] lg:absolute lg:inset-0 lg:min-h-0">
+          <div className="relative flex min-h-[500px] w-full flex-col justify-end overflow-hidden rounded-16 bg-neutral-1 min-[480px]:min-h-[520px] xl:absolute xl:inset-0 xl:min-h-0">
             {photo && (
               <ImageReveal delay={CARD_DELAY_MS} className="absolute inset-0">
                 <Image
@@ -88,7 +88,7 @@ export default async function ClientTestimonials() {
             {/* Dark behind the copy: bottom-up on phones and tablets, left-to-right on desktop. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,13,27,0)_14.6%,rgba(10,13,27,0.74)_39.6%,rgba(10,13,27,0.9)_58.6%,rgba(10,13,27,0.95)_100%)] lg:bg-[linear-gradient(77.45deg,rgb(10,13,27)_1.4%,rgba(10,13,27,0.84)_43.7%,rgba(10,13,27,0.48)_57.8%,rgba(10,13,27,0.36)_67.2%,rgba(10,13,27,0.24)_76.6%,rgba(10,13,27,0.08)_86%,rgba(10,13,27,0)_95.4%),linear-gradient(180deg,rgba(10,13,27,0.15)_0%,rgba(10,13,27,0)_45%,rgba(10,13,27,0.6)_100%)]"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,13,27,0)_14.6%,rgba(10,13,27,0.74)_39.6%,rgba(10,13,27,0.9)_58.6%,rgba(10,13,27,0.95)_100%)] xl:bg-[linear-gradient(77.45deg,rgb(10,13,27)_1.4%,rgba(10,13,27,0.84)_43.7%,rgba(10,13,27,0.48)_57.8%,rgba(10,13,27,0.36)_67.2%,rgba(10,13,27,0.24)_76.6%,rgba(10,13,27,0.08)_86%,rgba(10,13,27,0)_95.4%),linear-gradient(180deg,rgba(10,13,27,0.15)_0%,rgba(10,13,27,0)_45%,rgba(10,13,27,0.6)_100%)]"
             />
 
             <Reveal
@@ -137,7 +137,7 @@ export default async function ClientTestimonials() {
               variant="fade"
               delay={CONTENT_BASE_DELAY_MS + CONTENT_STEP_MS}
               as="div"
-              className="flex flex-col gap-24 rounded-16 bg-neutral-1 p-20 min-[480px]:p-28 lg:absolute lg:right-64 lg:top-64 lg:w-[320px] lg:rounded-12 lg:border lg:border-white/12 lg:bg-[#0a0d1bd1] lg:p-24 lg:backdrop-blur-[12px]"
+              className="flex flex-col gap-24 rounded-16 bg-neutral-1 p-20 min-[480px]:p-28 xl:absolute xl:right-64 xl:top-64 xl:w-[320px] xl:rounded-12 xl:border xl:border-white/12 xl:bg-[#0a0d1bd1] xl:p-24 xl:backdrop-blur-[12px]"
             >
               {facts.length > 0 && (
                 <dl className="flex flex-col">
@@ -153,11 +153,11 @@ export default async function ClientTestimonials() {
                 </dl>
               )}
               {stats.length > 0 && (
-                <dl className="grid grid-cols-1 min-[480px]:grid-cols-3 min-[480px]:gap-24 min-[480px]:border-t min-[480px]:border-white/12 min-[480px]:pt-20 lg:grid-cols-1 lg:gap-0 lg:border-t-0 lg:pt-0">
+                <dl className="grid grid-cols-1 min-[480px]:grid-cols-3 min-[480px]:gap-24 min-[480px]:border-t min-[480px]:border-white/12 min-[480px]:pt-20 xl:grid-cols-1 xl:gap-0 xl:border-t-0 xl:pt-0">
                   {stats.map((stat) => (
                     <div
                       key={stat.label}
-                      className="flex flex-col gap-4 border-t border-white/12 py-16 min-[480px]:border-t-0 min-[480px]:py-0 lg:border-t lg:py-16"
+                      className="flex flex-col gap-4 border-t border-white/12 py-16 min-[480px]:border-t-0 min-[480px]:py-0 xl:border-t xl:py-16"
                     >
                       <dt className="order-2 text-p4 font-medium text-neutral-9">{stat.label}</dt>
                       <dd className="order-1 text-[24px] font-semibold leading-[32px] tracking-[-1.3px] text-secondary min-[480px]:text-[28px] min-[480px]:leading-[36px] min-[480px]:tracking-[-1.5px]">
