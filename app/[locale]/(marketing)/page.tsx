@@ -4,6 +4,7 @@ import {
   Hero,
   TrustedLogos,
   AboutCnx,
+  EnergyEcosystem,
   PremiumSolutions,
   ApplicationScenes,
   ClientTestimonials,
@@ -28,6 +29,7 @@ export default function Home() {
       <Hero />
       <TrustedLogos />
       <AboutCnx />
+      <EnergyEcosystem />
       <PremiumSolutions />
       <ApplicationScenes />
       <ClientTestimonials />
