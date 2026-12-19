@@ -39,34 +39,37 @@ export default async function LatestNews({ namespace = "home.latestNews" }: { na
   return (
     <section
       aria-label={t("heading")}
-      className="w-full bg-white pt-48 pb-40 md:pt-64 md:pb-56 xl:pt-100 xl:pb-80"
+      className="w-full bg-white pt-80 pb-64 xl:pt-120 xl:pb-80"
     >
       <Container>
-        <div className="flex w-full flex-col items-center gap-12">
+        <div className="flex w-full flex-col items-center gap-8">
           <Reveal as="div" delay={cascade(0)}>
             <SectionEyebrow label={t("eyebrow")} />
           </Reveal>
           <TextReveal delay={cascade(1)}>
-            <Heading level={2} size="h2" className="text-center">
+            <Heading
+              level={2}
+              size="h2"
+              className="text-center max-md:text-[28px] max-md:leading-[36px] max-md:tracking-[-1.5px]"
+            >
               {t("heading")}
             </Heading>
           </TextReveal>
         </div>
       </Container>
 
-      <Container className="mt-48 flex flex-col items-center gap-24">
+      <Container className="mt-32 md:mt-40 xl:mt-48 flex flex-col items-center gap-24">
         <Carousel
           ariaLabel={t("heading")}
-          progressDelay={stagger(posts.length, CONTENT_BASE_DELAY_MS)}
-          progressVariant="segments"
-          segmentCount={posts.length}
+          progressVariant="none"
+          rowClassName="gap-16 min-[481px]:gap-16 md:gap-24 lg:gap-24 xl:gap-24"
         >
           {posts.map((post, index) => (
             <Reveal
               key={post.slug}
               as="div"
               delay={stagger(index, CONTENT_BASE_DELAY_MS)}
-              className="w-[85vw] shrink-0 [scroll-snap-align:start] min-[481px]:w-[64%] lg:w-[36%] xl:w-[32.1%]"
+              className="w-[280px] max-w-[85vw] shrink-0 [scroll-snap-align:start] min-[481px]:w-[64%] md:w-[calc((100%-24px)/2)] lg:w-[36%] xl:w-[32.1%]"
             >
               <BlogCard
                 href={`/news/${post.slug}`}
@@ -82,7 +85,7 @@ export default async function LatestNews({ namespace = "home.latestNews" }: { na
                       ? tn("minRead", { count: post.readingMinutes })
                       : undefined
                 }
-                imageSizes="(min-width: 1280px) 32vw, (min-width: 1024px) 36vw, (min-width: 481px) 64vw, 85vw"
+                imageSizes="(min-width: 1280px) 424px, (min-width: 1024px) 36vw, (min-width: 768px) 308px, (min-width: 481px) 64vw, 280px"
               />
             </Reveal>
           ))}
