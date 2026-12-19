@@ -33,10 +33,22 @@
   --color-neutral-10: #e7e7e8;
   --color-neutral-11: #f3f3f4;
 
-  /* Placeholders, not from Figma yet. Confirm these with the design. */
+  /* Status colours (Figma: status/error, success, warning). */
   --color-error: #b3261e;
   --color-success: #1b6b45;
   --color-warning: #8a5a00;
+
+  /* Semantic aliases (Figma: Foundations → Colour → Theme tokens, light mode).
+     Use these in components instead of raw palette names. */
+  --color-border-divider: #cecfd1;
+  --color-border-subtle: #e7e7e8;
+  --color-bg-section: #ffffff;
+  --color-bg-section-alt: #f8f8f8;
+  --color-text-heading: #0a0d1b;
+  --color-text-body: #3b3d49;
+  --color-text-muted: #54565f;
+  --color-accent: #1b2b69;
+  --color-button-primary-bg: #d5ac5d;
 
   /* Chart-only series colors (product detail comparison charts). Not part of the core token set. */
   --color-chart-perc: #a5b3be;
@@ -162,11 +174,29 @@
 :root {
   --container-max: 1320px;
   --gutter: 20px;
+
+  /* Figma: Foundations → Layout. Section rhythm, grid gaps, header height.
+     heading-to-content steps (48 / 40 / 32) are mapped desktop / tablet / mobile;
+     confirm the breakpoint mapping against the Figma frames. */
+  --section-space-same-bg: 80px;
+  --section-space-different-bg: 96px;
+  --heading-to-content: 32px;
+  --grid-gap-columns: 24px;
+  --grid-gap-cards: 16px;
+  --header-height: 56px;
 }
 
 @media (width >= 48rem) {
   :root {
     --gutter: 64px;
+    --heading-to-content: 40px;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --heading-to-content: 48px;
+    --header-height: 88px;
   }
 }
 
