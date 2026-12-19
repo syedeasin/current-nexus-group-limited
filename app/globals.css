@@ -185,6 +185,10 @@
   /* Figma: Foundations → Layout. Section rhythm, grid gaps, header height.
      heading-to-content steps (48 / 40 / 32) are mapped desktop / tablet / mobile;
      confirm the breakpoint mapping against the Figma frames. */
+  /* Header side gutter (Figma header frames: 375→20, 768/1024→64, 1280→100, 1440→120, 1600→140).
+     The header's inner width is viewport minus 2× this gutter, so the content column matches
+     the Figma frame widths (1080 / 1200 / 1320) rather than the global 1320 container. */
+  --header-gutter: 20px;
   --section-space-same-bg: 80px;
   --section-space-different-bg: 96px;
   --heading-to-content: 32px;
@@ -197,6 +201,7 @@
   :root {
     --gutter: 64px;
     --heading-to-content: 40px;
+    --header-gutter: 64px;
   }
 }
 
@@ -204,6 +209,19 @@
   :root {
     --heading-to-content: 48px;
     --header-height: 88px;
+    --header-gutter: 100px;
+  }
+}
+
+@media (width >= 90rem) {
+  :root {
+    --header-gutter: 120px;
+  }
+}
+
+@media (width >= 100rem) {
+  :root {
+    --header-gutter: 140px;
   }
 }
 

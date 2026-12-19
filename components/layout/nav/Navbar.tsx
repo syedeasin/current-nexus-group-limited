@@ -101,7 +101,7 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
                 hidden ? "-translate-y-full" : "translate-y-0",
                 isTransparent
                     ? "bg-transparent text-white"
-                    : "bg-white text-neutral-1 border-b border-neutral-10",
+                    : "bg-white text-neutral-1 border-b border-border-divider",
                 // Subtle shadow lifts the white bar off the page. While a mega
                 // panel is open the shadow belongs to the panel, not the bar, so
                 // drop it here to avoid a second seam under the header.
@@ -117,7 +117,7 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
               So the *chrome* compresses in that band rather than the container
               widening: gaps and button padding step up at 1400/1500 instead of
               the header claiming its own wider grid. */}
-          <div className="cnx-container hidden h-full items-center justify-between gap-8 py-20 min-[1400px]:gap-16 min-[1500px]:gap-24 xl:flex">
+          <div className="mx-auto hidden h-full w-full max-w-[calc(var(--container-max)+var(--header-gutter)*2)] items-center justify-between gap-8 px-[var(--header-gutter)] py-20 min-[1400px]:gap-16 min-[1500px]:gap-24 xl:flex">
             <Link href="/" className="shrink-0">
               <Logo isTransparent={isTransparent} width={129} height={32} className="h-32 w-129" />
             </Link>
@@ -138,7 +138,7 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
                   aria-label={t("search")}
                   onClick={handleOpenSearch}
                   className={cn(
-                      "rounded-full p-10 transition-colors hover:text-secondary min-[1500px]:p-14",
+                      "rounded-full p-10 transition-colors hover:text-secondary min-[90rem]:p-14",
                       isTransparent ? "text-white" : "text-neutral-1"
                   )}
               >
@@ -147,7 +147,7 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
 
               <Link
                   href="/contact"
-                  className="flex h-48 shrink-0 items-center gap-8 rounded-full bg-secondary px-16 text-btn-sm font-semibold text-neutral-1 transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] hover:brightness-95 min-[1500px]:px-24"
+                  className="flex h-48 shrink-0 items-center gap-8 rounded-full bg-secondary px-16 text-btn-sm font-semibold text-neutral-1 transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] hover:brightness-95 min-[90rem]:px-24"
               >
                 <span className="whitespace-nowrap">{t("contact")}</span>
                 <ArrowRight size={20} />
