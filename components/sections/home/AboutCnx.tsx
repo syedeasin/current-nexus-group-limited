@@ -22,36 +22,37 @@ export default async function AboutCnx() {
 
   return (
     <section aria-label={t("heading")} className="w-full bg-surface-2">
-      <Container className="flex flex-col gap-40 py-48 md:py-64 lg:gap-60 xl:py-80">
-        <div className="flex flex-col gap-40 lg:grid lg:grid-cols-[610fr_630fr] lg:items-start lg:gap-48 xl:gap-80">
+      <Container className="flex flex-col gap-60 py-64 xl:py-80">
+        <div className="flex flex-col gap-48 lg:grid lg:grid-cols-[610fr_630fr] lg:items-start lg:gap-48 xl:gap-80">
           {/* Left column */}
           <div className="flex w-full min-w-0 flex-col gap-40">
             <div className="flex flex-col gap-16">
-              <div className="flex flex-col gap-12">
+              <div className="flex flex-col gap-8">
                 <Reveal as="div" delay={cascade(0)}>
                   <SectionEyebrow label={t("eyebrow")} />
                 </Reveal>
                 <TextReveal delay={cascade(1)}>
-                  <Heading level={2} size="h2">
+                  {/* Figma: 28px on mobile, 40px tablet, 48px desktop. */}
+                  <Heading level={2} size="h2" className="text-h3 md:text-h2">
                     {t("heading")}
                   </Heading>
                 </TextReveal>
               </div>
               <div className="flex flex-col gap-12">
                 <Reveal as="div" delay={cascade(2)}>
-                  <Text size="p3" className="text-neutral-3">
+                  <Text size="p3" weight="medium" className="max-w-[565px] text-neutral-3">
                     {t("paragraph1")}
                   </Text>
                 </Reveal>
                 <Reveal as="div" delay={cascade(3)}>
-                  <Text size="p3" className="text-neutral-3">
+                  <Text size="p3" weight="medium" className="max-w-[565px] text-neutral-3">
                     {t("paragraph2")}
                   </Text>
                 </Reveal>
               </div>
             </div>
             <Reveal as="div" delay={cascade(4)}>
-              <Button href={t("ctaHref")} size="xl" className="w-full min-[481px]:w-fit">
+              <Button href={t("ctaHref")} size="xl" className="w-fit">
                 {t("cta")}
                 <ChevronRight size={BUTTON_ICON_SIZE} boxed />
               </Button>
@@ -60,7 +61,8 @@ export default async function AboutCnx() {
 
           {/* Right column */}
           <div className="relative w-full min-w-0">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-16 lg:aspect-[630/476]">
+            {/* Figma: 300px tall on mobile, 4:3 from tablet (640x480 at 768), 630x476 on desktop. */}
+            <div className="relative h-300 w-full overflow-hidden rounded-16 md:aspect-[4/3] md:h-auto lg:aspect-[630/476]">
               <ImageReveal className="absolute inset-0">
                 <Image
                   src={t("image")}
@@ -75,7 +77,7 @@ export default async function AboutCnx() {
                 variant="fade"
                 delay={200}
                 as="div"
-                className="absolute bottom-16 left-16 flex w-[306px] max-w-[calc(100%-32px)] flex-col gap-12 min-[480px]:bottom-24 min-[480px]:left-24 lg:bottom-40 lg:left-40"
+                className="absolute bottom-20 left-20 flex w-[306px] max-w-[calc(100%-40px)] flex-col gap-12 min-[480px]:bottom-24 min-[480px]:left-24 lg:bottom-40 lg:left-40"
               >
                 <div className="flex items-center" aria-hidden="true">
                   {avatars.map((src, index) => (
@@ -85,7 +87,7 @@ export default async function AboutCnx() {
                       delay={60 * index}
                       as="div"
                       className={cn(
-                        "relative size-32 shrink-0 overflow-hidden rounded-full ring-[1.5px] ring-white min-[480px]:size-40",
+                        "relative size-40 shrink-0 overflow-hidden rounded-full ring-[1.5px] ring-white",
                         index > 0 && "-ml-12"
                       )}
                     >
@@ -93,7 +95,7 @@ export default async function AboutCnx() {
                     </Reveal>
                   ))}
                 </div>
-                <Text size="p3" className="text-white">
+                <Text size="p3" weight="medium" className="text-white">
                   {t.rich("trustCard", {
                     strong: (chunks) => <span className="font-medium">{chunks}</span>,
                   })}
