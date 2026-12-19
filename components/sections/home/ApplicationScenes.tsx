@@ -22,22 +22,26 @@ export default async function ApplicationScenes() {
   return (
     <section
       aria-label={t("heading")}
-      className="w-full bg-surface-2 pt-48 pb-40 md:pt-64 md:pb-56 xl:pt-100 xl:pb-80"
+      className="w-full bg-surface-2 pt-64 pb-64 md:pt-80 md:pb-64 xl:pt-120 xl:pb-80"
     >
       <Container>
-        <div className="flex w-full flex-col items-center gap-12">
+        <div className="flex w-full flex-col items-center gap-8">
           <Reveal as="div" delay={cascade(0)}>
             <SectionEyebrow label={t("eyebrow")} />
           </Reveal>
           <TextReveal delay={cascade(1)}>
-            <Heading level={2} size="h2" className="max-w-650 text-balance text-center">
+            <Heading
+              level={2}
+              size="h2"
+              className="max-w-650 text-center text-[28px] leading-[36px] tracking-[-1.5px] md:text-h2"
+            >
               {t("heading")}
             </Heading>
           </TextReveal>
         </div>
       </Container>
 
-      <Container className="mt-48">
+      <Container className="mt-32 md:mt-40 xl:mt-48">
         <ApplicationScenesCarousel
           cards={cards}
           ariaLabel={t("heading")}
