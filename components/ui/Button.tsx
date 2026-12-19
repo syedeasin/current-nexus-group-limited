@@ -30,6 +30,9 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
  */
 export const BUTTON_ICON_SIZE = 20;
 
+/** Figma: Button / Primary size S (44px tall, 14px Medium label) uses a 16px icon. */
+export const BUTTON_ICON_SIZE_SM = 16;
+
 const variantStyles: Record<ButtonVariant, string> = {
   /** Figma: Button / Primary. Hover #CAA358, pressed #BB9752, focus = 2px primary border. */
   primary:

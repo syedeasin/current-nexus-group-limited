@@ -4,7 +4,7 @@ import { CalendarDays, CircleCheck } from "lucide-react";
 import Container from "@/components/layout/Container";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
-import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
+import Button, { BUTTON_ICON_SIZE_SM } from "@/components/ui/Button";
 import PageBanner from "@/components/sections/shared/PageBanner";
 import LegalToc from "@/components/sections/legal/LegalToc";
 import { ArrowRight } from "@/components/icons/ArrowRight";
@@ -105,7 +105,7 @@ export default async function LegalPage({ pageKey }: { pageKey: LegalKey }) {
       </div>
       <Button href={ui("helpCtaHref")} size="sm" className="w-fit">
         {ui("helpCta")}
-        <ArrowRight size={BUTTON_ICON_SIZE} />
+        <ArrowRight size={BUTTON_ICON_SIZE_SM} />
       </Button>
     </div>
   );

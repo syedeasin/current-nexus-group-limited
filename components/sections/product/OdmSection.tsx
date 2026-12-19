@@ -6,7 +6,7 @@ import TextReveal from "@/components/motion/TextReveal";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
-import Button from "@/components/ui/Button";
+import Button, { BUTTON_ICON_SIZE_SM } from "@/components/ui/Button";
 import { ChevronRight } from "@/components/icons/ChevronRight";
 import type { OdmSection as OdmSectionData } from "@/lib/data/products/types";
 
@@ -154,10 +154,11 @@ export default function OdmSection({ data }: { data: OdmSectionData }) {
 
           <Reveal as="div">
             {/* Figma Button/Small spec here tracks 0px, not the shared --text-btn-sm
-                token's -0.09px, and its icon is 18px, not 20px. */}
+                token's -0.09px. Icon uses BUTTON_ICON_SIZE_SM (16px, Button / Primary S);
+                an older note said 18px, so confirm this icon size in Figma. */}
             <Button href={data.ctaHref} size="sm" className="h-auto px-24 py-12 tracking-[0px]!">
               {data.ctaLabel}
-              <ChevronRight size={20} boxed />
+              <ChevronRight size={BUTTON_ICON_SIZE_SM} boxed />
             </Button>
           </Reveal>
         </div>
