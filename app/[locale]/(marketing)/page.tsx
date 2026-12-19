@@ -4,12 +4,10 @@ import {
   Hero,
   TrustedLogos,
   AboutCnx,
-  EnergyEcosystem,
   PremiumSolutions,
   ApplicationScenes,
   ClientTestimonials,
   WhyChooseShowcase,
-  Awards,
   LatestNews,
   Faq,
 } from "@/components/sections/home";
@@ -30,12 +28,10 @@ export default function Home() {
       <Hero />
       <TrustedLogos />
       <AboutCnx />
-      <EnergyEcosystem />
       <PremiumSolutions />
       <ApplicationScenes />
       <ClientTestimonials />
       <WhyChooseShowcase />
-      <Awards />
       <LatestNews />
       <Faq />
       <CtaBand />
