@@ -31,7 +31,9 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink;
 export const BUTTON_ICON_SIZE = 20;
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "bg-secondary text-neutral-1 hover:bg-secondary/90",
+  /** Figma: Button / Primary. Hover #CAA358, pressed #BB9752, focus = 2px primary border. */
+  primary:
+    "border-2 border-transparent bg-secondary text-neutral-1 hover:bg-secondary-hover active:bg-secondary-pressed focus-visible:border-primary focus-visible:outline-none",
   /** Glass button for dark sections (Figma node 4031:5043/4013:9986: white 5% fill, white 10% border, 10.45px blur). */
   secondary:
     "border border-white/10 bg-white/5 text-white backdrop-blur-[10.45px] hover:bg-white/10",
@@ -47,7 +49,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 const sizeStyles: Record<ButtonSize, string> = {
   xl: "h-60 gap-8 px-32 text-btn-lg",
   lg: "h-48 gap-8 px-24 text-btn-sm",
-  sm: "h-40 gap-8 px-20 text-btn-sm",
+  sm: "h-44 gap-8 px-20 text-btn-xs font-medium",
 };
 
 // Hover is a colour shift only and press is a 2% squeeze — deliberately small,

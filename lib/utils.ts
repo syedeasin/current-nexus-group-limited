@@ -9,7 +9,7 @@ const twMerge = extendTailwindMerge({
           text: [
             "h1", "h2", "h3", "h4", "h5", "h6",
             "p1", "p2", "p3", "p4",
-            "btn-lg", "btn-sm", "badge",
+            "btn-lg", "btn-sm", "btn-xs", "badge",
           ],
         },
       ],

@@ -49,6 +49,9 @@
   --color-text-muted: #54565f;
   --color-accent: #1b2b69;
   --color-button-primary-bg: #d5ac5d;
+  /* Primary button states (Figma: Button / Primary). */
+  --color-secondary-hover: #caa358;
+  --color-secondary-pressed: #bb9752;
 
   /* Chart-only series colors (product detail comparison charts). Not part of the core token set. */
   --color-chart-perc: #a5b3be;
@@ -111,6 +114,10 @@
   --text-btn-sm: 18px;
   --text-btn-sm--line-height: 24px;
   --text-btn-sm--letter-spacing: -0.09px;
+  /* Small button (Figma: Button / Primary, size S): 14 Medium, 20 line, -0.5 tracking. */
+  --text-btn-xs: 14px;
+  --text-btn-xs--line-height: 20px;
+  --text-btn-xs--letter-spacing: -0.5px;
   --text-badge: 16px;
   --text-badge--line-height: 24px;
   --text-badge--letter-spacing: -0.08px;
