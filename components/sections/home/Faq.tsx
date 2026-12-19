@@ -41,7 +41,7 @@ export default async function Faq() {
   };
 
   return (
-    <section aria-label={t("heading")} className="w-full bg-white py-64 md:py-80 xl:py-120">
+    <section aria-label={t("heading")} className="w-full bg-white pt-64 pb-80 xl:pt-80 xl:pb-120">
       {/* JSON.stringify only (no HTML) — avoids React's default text-node escaping corrupting the JSON. "<" is escaped so admin-edited copy can never close the script tag. */}
       <script
         type="application/ld+json"
@@ -52,12 +52,16 @@ export default async function Faq() {
           {/* Heading + inquiry card share one column that stays in view on desktop,
               so a long FAQ list no longer leaves a blank left side (revision 1022). */}
           <div className="faq-aside">
-            <div className="faq-header flex flex-col gap-12">
+            <div className="faq-header mx-auto mb-24 flex flex-col items-center gap-8 text-center lg:mb-16">
               <Reveal as="div" delay={cascade(0)}>
                 <SectionEyebrow label={t("eyebrow")} />
               </Reveal>
               <TextReveal delay={HEADING_DELAY_MS}>
-                <Heading level={2} size="h2" className="whitespace-pre-line">
+                <Heading
+                  level={2}
+                  size="h2"
+                  className="whitespace-pre-line text-[28px] leading-[36px] tracking-[-1.5px] md:text-[40px] md:leading-[48px] md:tracking-[-2.2px] xl:text-[48px] xl:leading-[56px] xl:tracking-[-2.5px]"
+                >
                   {t("heading")}
                 </Heading>
               </TextReveal>
