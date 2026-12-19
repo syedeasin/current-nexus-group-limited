@@ -30,33 +30,47 @@ export default async function WhyChooseShowcase() {
     image: str(item, "image"),
   }));
 
+  // Figma sets the heading on two lines: the last two words sit on line 2
+  // ("Energy confidently"), everything before them on line 1.
+  const headingWords = t("heading").split(" ");
+  const headingTail = headingWords.length > 2 ? headingWords.slice(-2).join(" ") : "";
+  const headingHead = headingTail ? headingWords.slice(0, -2).join(" ") : t("heading");
+
   return (
     <section aria-label={t("heading")} className="w-full bg-neutral-1">
-      <Container className="flex flex-col gap-48 py-64 md:py-80 xl:py-120">
+      <Container className="flex flex-col gap-48 py-80 xl:py-120">
         {/* Row 1 */}
-        <div className="grid gap-20 lg:grid-cols-2 lg:items-end lg:gap-80 xl:gap-120">
-          <div className="flex flex-col gap-12">
+        <div className="grid gap-24 lg:grid-cols-2 lg:items-end lg:gap-80 xl:gap-120">
+          <div className="flex flex-col gap-8">
             <Reveal as="div" delay={cascade(0)}>
               <SectionEyebrow label={t("eyebrow")} tone="dark" />
             </Reveal>
             <TextReveal delay={cascade(1)}>
-              <Heading level={2} size="h2" className="text-white">
-                {t("heading")}
+              <Heading level={2} size="h2" className="text-[28px] leading-[36px] text-white md:text-h2">
+                {headingHead}
+                {headingTail && (
+                  <>
+                    <br />
+                    {headingTail}
+                  </>
+                )}
               </Heading>
             </TextReveal>
           </div>
           <Reveal as="div" delay={cascade(2)} className="flex flex-col items-start gap-24">
-            <Text size="p3" className="max-w-[520px] text-neutral-9">
+            <Text size="p3" className="max-w-[600px] text-neutral-9">
               {t("paragraph")}
             </Text>
             {t("cta") && (
-              <Link
-                href={t("ctaHref")}
-                className="group inline-flex items-center gap-8 text-p3 font-semibold text-white underline decoration-secondary decoration-2 underline-offset-8 transition-colors duration-150 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
-              >
-                {t("cta")}
-                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-2 motion-reduce:transition-none" />
-              </Link>
+              <div className="pt-16">
+                <Link
+                  href={t("ctaHref")}
+                  className="group inline-flex items-center gap-8 rounded-4 p-4 text-p3 font-semibold text-white underline decoration-secondary decoration-2 underline-offset-8 transition-colors duration-150 hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                >
+                  {t("cta")}
+                  <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-2 motion-reduce:transition-none" />
+                </Link>
+              </div>
             )}
           </Reveal>
         </div>
