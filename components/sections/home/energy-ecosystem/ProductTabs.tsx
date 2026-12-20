@@ -94,7 +94,7 @@ export default function ProductTabs({ tabs, ariaLabel }: ProductTabsProps) {
           ref={tablistRef}
           role="tablist"
           aria-label={ariaLabel}
-          className="relative flex h-52 max-w-full shrink-0 flex-nowrap items-center rounded-full border border-neutral-10 bg-white p-4"
+          className="relative flex h-54 max-w-full shrink-0 flex-nowrap items-center rounded-full border border-neutral-10 bg-white p-4"
         >
           {indicator ? (
             <span
@@ -122,7 +122,8 @@ export default function ProductTabs({ tabs, ariaLabel }: ProductTabsProps) {
               onMouseEnter={() => selectTab(index)}
               onKeyDown={handleKeyDown}
               className={cn(
-                "relative z-10 flex h-44 items-center justify-center whitespace-nowrap rounded-full px-16 text-p3 font-medium uppercase transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary min-[400px]:px-24",
+                // Figma Tab: 44px pill, 24px sides, 16/24 Medium uppercase, 1px tracking.
+                "relative z-10 flex h-44 items-center justify-center whitespace-nowrap rounded-full px-24 text-p3 font-medium uppercase tracking-[1px] transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary",
                 index === activeIndex ? "text-white" : "text-neutral-4"
               )}
             >
@@ -156,17 +157,24 @@ export default function ProductTabs({ tabs, ariaLabel }: ProductTabsProps) {
                 !reducedMotion && !isActive && "translate-y-[6px]"
               )}
             >
-              <div className="grid grid-cols-2 gap-x-12 gap-y-28 min-[480px]:gap-16 lg:grid-cols-3 xl:grid-cols-4">
+              {/* Figma Card grid: 2 columns to 1023px (15px gaps on phones, 16
+                  on tablets), 4 columns from 1024px with 16px gaps. */}
+              <div className="grid grid-cols-2 gap-15 md:gap-16 lg:grid-cols-4">
                 {tab.products.map((product, index) => {
                   const card = (
                     <ProductCard
                       href={product.href}
                       image={product.image}
                       title={product.title}
-                      // Long product names ("Commercial & Industrial – Grid Forming")
-                      // get two lines instead of an ellipsis; the whole row keeps level.
-                      reserveTwoLineTitle={tab.products.some((item) => item.title.length > 22)}
-                      insetImage
+                      imageSizes="(min-width: 1024px) 318px, 50vw"
+                      imageBorderClassName="border border-neutral-10"
+                      // Figma Media: the product shot is a 348px-tall, full-width
+                      // contained frame centred in the 318:396 box, clipped when
+                      // the box is shorter than it.
+                      imageFrameClassName="inset-x-0 top-1/2 h-348 -translate-y-1/2"
+                      infoClassName="px-20 pt-20 sm:px-20 sm:pt-20"
+                      // Figma H5 (18/26 to 1023px, 20/28 above); titles wrap, no ellipsis.
+                      titleClassName="text-h5"
                     />
                   );
 

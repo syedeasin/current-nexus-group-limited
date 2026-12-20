@@ -26,6 +26,12 @@ interface ProductCardProps {
    * inside the card with an even margin instead of running to the edges.
    */
   insetImage?: boolean;
+  /** Replaces the image frame's position/size inside the box (default: `inset-0`, or the inset margin with `insetImage`). */
+  imageFrameClassName?: string;
+  /** Merged over the caption block's spacing. */
+  infoClassName?: string;
+  /** Replaces the title's size/wrapping classes and is merged over its colour. */
+  titleClassName?: string;
   className?: string;
 }
 
@@ -40,6 +46,9 @@ export default function ProductCard({
   reserveTwoLineTitle = false,
   compactInfo = false,
   insetImage = false,
+  imageFrameClassName,
+  infoClassName,
+  titleClassName,
   className,
 }: ProductCardProps) {
   const reducedMotion = usePrefersReducedMotion();
@@ -82,7 +91,12 @@ export default function ProductCard({
           imageAspectClassName
         )}
       >
-        <div className={cn("absolute overflow-hidden", insetImage ? "inset-16 sm:inset-24" : "inset-0")}>
+        <div
+          className={cn(
+            "absolute overflow-hidden",
+            imageFrameClassName ?? (insetImage ? "inset-16 sm:inset-24" : "inset-0")
+          )}
+        >
           <Image
             ref={imgRef}
             src={image}
@@ -114,7 +128,8 @@ export default function ProductCard({
       <div
         className={cn(
           "flex w-full flex-col items-center pt-12 sm:pt-20",
-          compactInfo ? "gap-4" : "gap-8 sm:px-20"
+          compactInfo ? "gap-4" : "gap-8 sm:px-20",
+          infoClassName
         )}
       >
         {/* The whole card is the link (no separate "Learn more"). Product titles
@@ -125,7 +140,10 @@ export default function ProductCard({
         <span
           className={cn(
             "w-full text-center font-semibold text-white transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] group-hover:text-secondary group-focus-visible:text-secondary motion-reduce:transition-none",
-            reserveTwoLineTitle ? "min-h-48 text-balance text-p3 sm:min-h-56 sm:text-h6" : "truncate text-[clamp(12px,3.6vw,14px)] leading-[20px] sm:text-h6"
+            titleClassName ??
+              (reserveTwoLineTitle
+                ? "min-h-48 text-balance text-p3 sm:min-h-56 sm:text-h6"
+                : "truncate text-[clamp(12px,3.6vw,14px)] leading-[20px] sm:text-h6")
           )}
         >
           {title}

@@ -8,9 +8,9 @@ import {
   type KeyboardEvent,
 } from "react";
 import Heading from "@/components/ui/Heading";
+import Image from "@/components/ui/Picture";
 import ProductCard from "@/components/ui/ProductCard";
 import Reveal from "@/components/ui/Reveal";
-import { ArrowRight } from "@/components/icons/ArrowRight";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { cascade } from "@/lib/motion/timing";
 import { cn } from "@/lib/utils";
@@ -34,8 +34,11 @@ interface BrandTabsProps {
   railAriaLabel: string;
 }
 
-/** Matches the lg breakpoint: the rail stays a vertical column through 1024, per spec, and only collapses to a horizontal pill row below it. */
+/** Matches the lg breakpoint: the rail is a vertical column from 1024 (Figma) and a horizontal, scrollable row of tabs below it. */
 const DESKTOP_QUERY = "(min-width: 1024px)";
+
+/** Figma "Icon / chevron-right" (node 491:1281), gold, on the active desktop tab. */
+const ACTIVE_TAB_CHEVRON = "/images/home/tier-1-brands/chevron-right.svg";
 
 function prefersReducedMotion() {
   return (
@@ -51,15 +54,20 @@ export default function BrandTabs({
   const [activeIndex, setActiveIndex] = useState(0);
   const isDesktop = useMediaQuery(DESKTOP_QUERY, true);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const railRef = useRef<HTMLDivElement>(null);
   const baseId = useId();
 
+  // Below 1024 the rail scrolls sideways: keep the active tab in view without
+  // scrolling the page itself (scrollIntoView would also move the window).
   useEffect(() => {
     if (isDesktop) return;
+    const rail = railRef.current;
     const node = tabRefs.current[activeIndex];
-    node?.scrollIntoView({
+    if (!rail || !node) return;
+    const target = node.offsetLeft - (rail.clientWidth - node.offsetWidth) / 2;
+    rail.scrollTo({
+      left: Math.max(0, target),
       behavior: prefersReducedMotion() ? "auto" : "smooth",
-      inline: "center",
-      block: "nearest",
     });
   }, [activeIndex, isDesktop]);
 
@@ -88,17 +96,20 @@ export default function BrandTabs({
   };
 
   return (
-    <div className="flex w-full flex-col items-start gap-24 lg:flex-row lg:items-start lg:gap-80">
+    // Figma Row: rail beside the card from 1024 (48px apart at 1024, 64 at
+    // 1280, 80 from 1440); stacked 24px apart below.
+    <div className="flex w-full flex-col items-start gap-24 lg:flex-row lg:gap-48 xl:gap-64 min-[1440px]:gap-80">
       <Reveal
         as="div"
         delay={cascade(2)}
-        className="w-full shrink-0 lg:w-272"
+        className="w-full min-w-0 shrink-0 lg:w-240 xl:w-272"
       >
         <div
+          ref={railRef}
           role="tablist"
           aria-label={railAriaLabel}
           aria-orientation={isDesktop ? "vertical" : "horizontal"}
-          className="brand-rail-scroll flex snap-x snap-mandatory gap-8 overflow-x-auto pr-20 lg:w-272 lg:flex-col lg:overflow-visible lg:snap-none lg:pr-0"
+          className="brand-rail-scroll flex items-start overflow-x-auto lg:flex-col lg:overflow-visible"
         >
           {brands.map((brand, index) => {
             const active = index === activeIndex;
@@ -118,20 +129,27 @@ export default function BrandTabs({
                 onMouseEnter={() => selectTab(index)}
                 onKeyDown={handleKeyDown}
                 className={cn(
-                  "relative flex w-fit min-h-44 shrink-0 snap-start items-center justify-center rounded-8 border-[1.5px] px-20 py-14 text-p2 transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary motion-reduce:transition-none lg:w-full",
+                  // Figma Tab: 18/28 (-0.5) label, 16px top/bottom, 20px sides
+                  // (16px right on the desktop column), min 44px tall.
+                  "relative flex min-h-44 shrink-0 items-center justify-between whitespace-nowrap px-20 py-16 text-left text-[18px] leading-[28px] tracking-[-0.5px] transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary motion-reduce:transition-none lg:w-full lg:pr-16",
                   active
-                    ? "border-secondary bg-secondary font-medium text-neutral-1"
-                    : "border-transparent bg-white/5 font-normal text-neutral-9 hover:bg-white/10 hover:text-white"
+                    ? // Active: white fill, gold 2px rule (bottom in the row, left
+                      // in the column, where the left padding drops to 18).
+                      "border-b-2 border-secondary bg-white font-semibold text-neutral-1 lg:border-b-0 lg:border-l-2 lg:pl-18"
+                    : "border-b border-white/10 font-medium text-neutral-8 hover:text-white"
                 )}
               >
                 {brand.label}
-                <ArrowRight
-                  size={20}
-                  className={cn(
-                    "absolute right-20 top-1/2 hidden -translate-y-1/2 transition-all duration-200 ease-out lg:block",
-                    active ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-4 opacity-0"
-                  )}
-                />
+                {active ? (
+                  <Image
+                    src={ACTIVE_TAB_CHEVRON}
+                    alt=""
+                    aria-hidden="true"
+                    width={20}
+                    height={20}
+                    className="hidden size-20 shrink-0 lg:block"
+                  />
+                ) : null}
               </button>
             );
           })}
@@ -139,7 +157,9 @@ export default function BrandTabs({
       </Reveal>
 
       <Reveal as="div" delay={cascade(2)} className="w-full min-w-0 flex-1">
-        <div className="flex w-full flex-col rounded-16 bg-white/5 p-24 min-[480px]:p-32 lg:p-40">
+        {/* Figma Card: white, 16px radius, 1px white border; 20px padding on
+            phones, 40px from 768. */}
+        <div className="flex w-full flex-col rounded-16 border border-white bg-white p-20 md:p-40">
           {/* Stacked panels: every brand shares one grid cell (col/row start 1), so
               the container always sizes to the tallest panel and the height never
               jumps. Only opacity + transform animate — never height or border. */}
@@ -157,29 +177,37 @@ export default function BrandTabs({
                   tabIndex={isActive ? 0 : -1}
                   inert={!isActive}
                   className={cn(
-                    "col-start-1 row-start-1 flex w-full flex-col gap-24 transition-[opacity,transform] ease-out motion-reduce:translate-y-0 motion-reduce:transition-none",
+                    "col-start-1 row-start-1 flex w-full min-w-0 flex-col gap-24 transition-[opacity,transform] ease-out motion-reduce:translate-y-0 motion-reduce:transition-none",
                     isActive
                       ? "z-10 translate-y-0 opacity-100 duration-[250ms]"
                       : "z-0 translate-y-[6px] opacity-0 duration-[200ms] pointer-events-none"
                   )}
                 >
-                  <Heading level={3} size="h4" className="text-white">
+                  <Heading level={3} size="h3" className="text-neutral-1">
                     {brand.title}
                   </Heading>
 
-                  <div className="grid grid-cols-2 gap-x-12 gap-y-24 min-[480px]:gap-24 lg:grid-cols-3 lg:gap-24">
+                  {/* Figma Card grid: a sideways-scrolling row of 200px cards
+                      (12px apart) on phones; three columns 24px apart from 768
+                      (49px in the 1440 frame). */}
+                  {/* -my-8/py-8 give the hover lift and focus ring room inside
+                      the scroller without changing the layout. */}
+                  <div className="brand-rail-scroll -my-8 flex gap-12 overflow-x-auto py-8 md:my-0 md:grid md:py-0 md:grid-cols-3 md:gap-24 md:overflow-visible min-[1440px]:max-[1599px]:gap-49">
                     {brand.products.map((product) => (
                       <ProductCard
                         key={product.key}
                         href={product.href}
                         image={product.image}
                         title={product.title}
+                        className="w-200 shrink-0 md:w-full"
                         imageAspectClassName="aspect-[280/332]"
                         imageBgClassName="bg-neutral-2"
-                        imageBorderClassName="border-[1.5px] border-neutral-3"
-                        imageSizes="(min-width: 1024px) 280px, (min-width: 580px) 45vw, 100vw"
-                        reserveTwoLineTitle
-                        compactInfo
+                        imageBorderClassName="border border-neutral-3"
+                        imageSizes="(min-width: 768px) 280px, 200px"
+                        // Caption: 16px above the title to 1023px (block min 56),
+                        // 20px from 1024 with two title lines reserved.
+                        infoClassName="min-h-56 gap-0 px-0 pt-16 sm:px-0 sm:pt-16 lg:min-h-0 lg:pt-20"
+                        titleClassName="text-[20px] leading-[28px] tracking-[-0.5px] text-neutral-1 group-hover:text-neutral-1 group-focus-visible:text-neutral-1 lg:min-h-56"
                       />
                     ))}
                   </div>
