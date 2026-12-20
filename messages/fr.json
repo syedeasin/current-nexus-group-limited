@@ -15,24 +15,27 @@
           "body": "Using 750W+ high Bifaciality HJT solar modules reduces BOS and boosts\npower generation yield, enhancing project returns.",
           "cta": "Inquiry 750W+",
           "ctaHref": "/manufacturing/solar-panels",
-          "image": "/images/client/home/hero-1.webp",
-          "imagePosition": "50% 65%"
+          "image": "/images/home/hero/slide-1-desktop.webp",
+          "imageMobile": "/images/home/hero/slide-1-mobile.webp",
+          "overlay": "strong"
         },
         "bess488": {
           "heading": "488Kwh BESS system-Reduce your kwh cost on C&I BESS",
           "body": "More energy. Less space. Lower cost per kWh. The 488kWh BESS,\npowered by next-generation 587Ah LFP cells.",
           "cta": "Inquiry 488kwh BESS",
           "ctaHref": "/contact",
-          "image": "/images/client/home/hero-2.webp",
-          "imagePosition": "50% 25%"
+          "image": "/images/home/hero/slide-2-desktop.webp",
+          "imageMobile": "/images/home/hero/slide-2-mobile.webp",
+          "overlay": "soft"
         },
         "smartPv": {
           "heading": "Smart PV System From Generation to Optimization",
           "body": "A hardware-software platform with real-time monitoring and AI analytics to maximize energy yield and minimize downtime.",
           "cta": "Explore Smart Solutions",
           "ctaHref": "/solutions-projects/solutions/virtual-power-plant",
-          "image": "/images/client/home/hero-3.webp",
-          "imagePosition": "50% 50%"
+          "image": "/images/home/hero/slide-3-desktop.webp",
+          "imageMobile": "/images/home/hero/slide-3-mobile.webp",
+          "overlay": "soft"
         }
       }
     },
@@ -83,6 +86,7 @@
       "paragraph2": "With a smart manufacturing base in Wuxi, Jiangsu, the company integrates R&D, manufacturing and trade, and leverages its Hong Kong platform to connect global suppliers with end customers — delivering efficient, reliable solar-plus-storage solutions to C&I and overseas markets.",
       "cta": "Learn More",
       "ctaHref": "/about/why-choose-cnx",
+      "ctaIcon": "/images/home/about/icon-arrow-right.svg",
       "image": "/images/aboutCNX/aboutCNXRightImage.webp",
       "imageAlt": "Technician inspecting photovoltaic modules on the CNX manufacturing line",
       "trustCard": "Trusted by <strong>10K+</strong> clients (<strong>4.9/5</strong>)",
@@ -382,8 +386,21 @@
       "cta": "View Case Study",
       "ctaHref": "",
       "clientWordmark": "Lux&Enecore",
-      "logo": "/icons/clients/luxEnecoreLogomark.svg",
+      "logo": "/images/home/client-story/lux-enecore-logomark.svg",
       "photo": "/images/client/home/case-study.webp",
+      "gallery": {
+        "photo2": { "image": "/images/client/home/scene-utility.webp" },
+        "photo3": { "image": "/images/client/solutions/hub-hero-hd.webp" },
+        "photo4": { "image": "/images/client/why-choose/epc-financing.webp" }
+      },
+      "galleryLabel": "Project photos",
+      "photoLabel": "Show project photo {index}",
+      "quoteHighlights": "locally made tracking system | noticeably higher yield",
+      "stats": {
+        "energyYield": { "value": "+11%", "label": "Energy yield against the original design model" },
+        "bifaciality": { "value": "92%", "label": "Measured module bifaciality" },
+        "delivery": { "value": "8 weeks", "label": "From order confirmation to delivery on site" }
+      },
       "clientName": "Lux & Enecore",
       "location": "Puglia, Italy",
       "quote": "The high-bifaciality HJT modules from CNX, paired with a locally made tracking system, delivered noticeably higher yield than the standard N-type products we had compared them with.",

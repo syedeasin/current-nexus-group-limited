@@ -10,28 +10,31 @@
       "nextSlide": "Next slide",
       "slides": {
         "solar750w": {
-          "heading": "Reduce your LCOE, boost your ROI",
-          "body": "Using 750W+ high Bifaciality HJT solar modules reduces BOS and boosts\npower generation yield, enhancing project returns.",
+          "heading": "Reduce your LCOE,\nboost your ROI",
+          "body": "Using 750W+ high Bifaciality HJT solar modules reduces BOS and boosts power generation yield, enhancing project returns.",
           "cta": "Inquiry 750W+",
           "ctaHref": "/manufacturing/solar-panels",
-          "image": "/images/client/home/hero-1.webp",
-          "imagePosition": "50% 65%"
+          "image": "/images/home/hero/slide-1-desktop.webp",
+          "imageMobile": "/images/home/hero/slide-1-mobile.webp",
+          "overlay": "strong"
         },
         "bess488": {
           "heading": "488Kwh BESS system-Reduce your kwh cost on C&I BESS",
-          "body": "More energy. Less space. Lower cost per kWh. The 488kWh BESS,\npowered by next-generation 587Ah LFP cells.",
+          "body": "More energy. Less space. Lower cost per kWh. The 488kWh BESS, powered by next-generation 587Ah LFP cells.",
           "cta": "Inquiry 488kwh BESS",
           "ctaHref": "/contact",
-          "image": "/images/client/home/hero-2.webp",
-          "imagePosition": "50% 25%"
+          "image": "/images/home/hero/slide-2-desktop.webp",
+          "imageMobile": "/images/home/hero/slide-2-mobile.webp",
+          "overlay": "soft"
         },
         "smartPv": {
           "heading": "Smart PV System From Generation to Optimization",
           "body": "A hardware-software platform with real-time monitoring and AI analytics to maximize energy yield and minimize downtime.",
-          "cta": "Explore Smart Solutions",
+          "cta": "Explore smart solutions",
           "ctaHref": "/solutions-projects/solutions/virtual-power-plant",
-          "image": "/images/client/home/hero-3.webp",
-          "imagePosition": "50% 50%"
+          "image": "/images/home/hero/slide-3-desktop.webp",
+          "imageMobile": "/images/home/hero/slide-3-mobile.webp",
+          "overlay": "soft"
         }
       }
     },
@@ -80,8 +83,9 @@
       "heading": "About CNX energy",
       "paragraph1": "CurrentNexus Group Limited, a Hong Kong-registered new-energy company, develops, manufactures, and globally sells photovoltaic modules and C&I energy storage products.",
       "paragraph2": "With a smart manufacturing base in Wuxi, Jiangsu, the company integrates R&D, manufacturing and trade, and leverages its Hong Kong platform to connect global suppliers with end customers — delivering efficient, reliable solar-plus-storage solutions to C&I and overseas markets.",
-      "cta": "Learn More",
+      "cta": "Learn more",
       "ctaHref": "/about/why-choose-cnx",
+      "ctaIcon": "/images/home/about/icon-arrow-right.svg",
       "image": "/images/aboutCNX/aboutCNXRightImage.webp",
       "imageAlt": "Technician inspecting photovoltaic modules on the CNX manufacturing line",
       "trustCard": "Trusted by <strong>10K+</strong> clients (<strong>4.9/5</strong>)",
@@ -124,7 +128,7 @@
     },
     "ecosystem": {
       "eyebrow": "OUR MANUFACTURING PRODUCTS",
-      "heading": "Solar Panels & BESS: An Integrated Energy System Built for Performance",
+      "heading": "Solar Panels & BESS: An Integrated\nEnergy System Built for Performance",
       "backgroundImage": "/images/energyEcosystem/energyEcosystemSectionBackground.webp",
       "tabsAriaLabel": "Product categories",
       "learnMore": "Learn More",
@@ -183,7 +187,7 @@
     },
     "premiumSolutions": {
       "eyebrow": "TIER 1 PV & BESS BRAND PRODUCTS",
-      "heading": "Premium Energy Solutions from Global Manufacturers",
+      "heading": "Premium Energy Solutions\nfrom Global Manufacturers",
       "railAriaLabel": "Brand categories",
       "viewAll": "View all Tier 1 brands",
       "viewAllHref": "/tier-1-brands",
@@ -378,11 +382,24 @@
     "testimonials": {
       "eyebrow": "CLIENT SUCCESS STORY",
       "heading": "Trusted by industrial clients",
-      "cta": "View Case Study",
+      "cta": "View case study",
       "ctaHref": "",
-      "clientWordmark": "Lux&Enecore",
-      "logo": "/icons/clients/luxEnecoreLogomark.svg",
+      "clientWordmark": "Lux & Enecore",
+      "logo": "/images/home/client-story/lux-enecore-logomark.svg",
       "photo": "/images/client/home/case-study.webp",
+      "gallery": {
+        "photo2": { "image": "/images/client/home/scene-utility.webp" },
+        "photo3": { "image": "/images/client/solutions/hub-hero-hd.webp" },
+        "photo4": { "image": "/images/client/why-choose/epc-financing.webp" }
+      },
+      "galleryLabel": "Project photos",
+      "photoLabel": "Show project photo {index}",
+      "quoteHighlights": "locally made tracking system | noticeably higher yield",
+      "stats": {
+        "energyYield": { "value": "+11%", "label": "Energy yield against the original design model" },
+        "bifaciality": { "value": "92%", "label": "Measured module bifaciality" },
+        "delivery": { "value": "8 weeks", "label": "From order confirmation to delivery on site" }
+      },
       "clientName": "Lux & Enecore",
       "location": "Puglia, Italy",
       "quote": "The high-bifaciality HJT modules from CNX, paired with a locally made tracking system, delivered noticeably higher yield than the standard N-type products we had compared them with.",
@@ -476,7 +493,7 @@
     "latestNews": {
       "eyebrow": "NEWS ROOM",
       "heading": "Latest blog & news",
-      "viewAll": "View All"
+      "viewAll": "View all"
     },
     "faq": {
       "eyebrow": "FREQUENTLY ASKED QUESTION",
@@ -496,7 +513,7 @@
             "text": "Commercial and utility-scale project support"
           }
         },
-        "cta": "Discuss Your Project",
+        "cta": "Discuss your project",
         "ctaHref": "/contact",
         "note": "Have a product list or technical specification?\nShare it with us."
       },
@@ -528,7 +545,7 @@
       }
     },
     "cta": {
-      "heading": "Your next energy project starts with the right manufacturing partner",
+      "heading": "Your next energy project starts with\nthe right manufacturing partner",
       "primaryCta": {
         "label": "Request a quote",
         "href": "/contact"
