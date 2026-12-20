@@ -54,7 +54,7 @@ export default function LogoTicker({ logos }: LogoTickerProps) {
           const isDuplicate = index >= logos.length;
           return (
             <div key={`${logo.name}-${index}`} className="group flex shrink-0 items-center gap-[var(--ticker-gap)]">
-              {index > 0 && <span className="h-[20px] w-px shrink-0 bg-neutral-10" aria-hidden="true" />}
+              {index > 0 && <span className="h-[20px] w-px shrink-0 bg-border-divider" aria-hidden="true" />}
               <Image
                 src={logo.image}
                 alt={isDuplicate ? "" : logo.name}
