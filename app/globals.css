@@ -73,24 +73,27 @@
   /* Type scale: mobile values first, desktop overridden below */
   --text-*: initial;
 
-  --text-h1: 36px;
-  --text-h1--line-height: 44px;
-  --text-h1--letter-spacing: -0.36px;
-  --text-h2: 32px;
-  --text-h2--line-height: 40px;
-  --text-h2--letter-spacing: -0.48px;
+  /* Figma "Web/Responsive" type variables (homepage frames, Dec 2026):
+     h1 = type/display, h2-h5 = type/h2-h5. Mobile 375 values here; 768, 1024,
+     1280 and 1440 steps below. h6 = Web/18px Semi Bold 26 -0.5. */
+  --text-h1: 32px;
+  --text-h1--line-height: 40px;
+  --text-h1--letter-spacing: -1.8px;
+  --text-h2: 28px;
+  --text-h2--line-height: 36px;
+  --text-h2--letter-spacing: -1.5px;
   --text-h3: 28px;
   --text-h3--line-height: 36px;
-  --text-h3--letter-spacing: -0.28px;
-  --text-h4: 24px;
-  --text-h4--line-height: 32px;
-  --text-h4--letter-spacing: -0.24px;
-  --text-h5: 20px;
-  --text-h5--line-height: 28px;
-  --text-h5--letter-spacing: -0.2px;
+  --text-h3--letter-spacing: -1.5px;
+  --text-h4: 20px;
+  --text-h4--line-height: 28px;
+  --text-h4--letter-spacing: -0.8px;
+  --text-h5: 18px;
+  --text-h5--line-height: 26px;
+  --text-h5--letter-spacing: -0.5px;
   --text-h6: 18px;
   --text-h6--line-height: 26px;
-  --text-h6--letter-spacing: -0.09px;
+  --text-h6--letter-spacing: -0.5px;
 
   /* Body text is one fixed scale on every screen (client, 24 Oct 2026):
      p1 20 · p2 18 · p3 16 (regular body) · p4 14. No breakpoint bumps. */
@@ -123,47 +126,54 @@
   --text-badge--letter-spacing: -0.08px;
 }
 
-/* Tablet type scale: intermediate heading step, plus the h5/h6 desktop values. Body text (p1-p4) does not change by breakpoint. */
+/* Tablet 768. Body text (p1-p4) does not change by breakpoint. */
 @media (width >= 48rem) {
   :root {
     --text-h1: 48px;
     --text-h1--line-height: 56px;
-    --text-h1--letter-spacing: -0.48px;
+    --text-h1--letter-spacing: -2.5px;
     --text-h2: 40px;
     --text-h2--line-height: 48px;
-    --text-h2--letter-spacing: -0.6px;
-    --text-h3: 32px;
-    --text-h3--line-height: 40px;
-    --text-h3--letter-spacing: -0.32px;
-    --text-h4: 28px;
-    --text-h4--line-height: 36px;
-    --text-h4--letter-spacing: -0.28px;
-    --text-h5: 24px;
-    --text-h5--line-height: 32px;
-    --text-h5--letter-spacing: -0.24px;
-    --text-h6: 20px;
-    --text-h6--line-height: 28px;
-    --text-h6--letter-spacing: -0.1px;
-
+    --text-h2--letter-spacing: -2.2px;
+    --text-h4: 22px;
+    --text-h4--line-height: 30px;
+    --text-h4--letter-spacing: -1.2px;
   }
 }
 
-/* Desktop type scale. text-h1 stays one class, the values swap here. */
+/* Tablet 1024. */
+@media (width >= 64rem) {
+  :root {
+    --text-h4: 24px;
+    --text-h4--line-height: 32px;
+    --text-h4--letter-spacing: -1.3px;
+    --text-h5: 20px;
+    --text-h5--line-height: 28px;
+    --text-h5--letter-spacing: -0.8px;
+  }
+}
+
+/* Laptop 1280. text-h1 stays one class, the values swap here. */
 @media (width >= 80rem) {
+  :root {
+    --text-h1: 56px;
+    --text-h1--line-height: 64px;
+    --text-h1--letter-spacing: -3.1px;
+    --text-h2: 48px;
+    --text-h2--line-height: 56px;
+    --text-h2--letter-spacing: -2.5px;
+    --text-h3: 32px;
+    --text-h3--line-height: 40px;
+    --text-h3--letter-spacing: -1.8px;
+  }
+}
+
+/* Laptop 1440 and desktop 1600. */
+@media (width >= 90rem) {
   :root {
     --text-h1: 64px;
     --text-h1--line-height: 72px;
-    --text-h1--letter-spacing: -0.64px;
-    --text-h2: 48px;
-    --text-h2--line-height: 56px;
-    --text-h2--letter-spacing: -0.72px;
-    --text-h3: 40px;
-    --text-h3--line-height: 48px;
-    --text-h3--letter-spacing: -0.4px;
-    --text-h4: 32px;
-    --text-h4--line-height: 40px;
-    --text-h4--letter-spacing: -0.32px;
-
+    --text-h1--letter-spacing: -3.5px;
   }
 }
 
@@ -189,8 +199,8 @@
      The header's inner width is viewport minus 2× this gutter, so the content column matches
      the Figma frame widths (1080 / 1200 / 1320) rather than the global 1320 container. */
   --header-gutter: 20px;
-  --section-space-same-bg: 80px;
-  --section-space-different-bg: 96px;
+  --section-space-same-bg: 64px;
+  --section-space-different-bg: 80px;
   --heading-to-content: 32px;
   --grid-gap-columns: 24px;
   --grid-gap-cards: 16px;
@@ -205,23 +215,40 @@
   }
 }
 
+@media (width >= 64rem) {
+  :root {
+    --section-space-different-bg: 96px;
+    --grid-gap-columns: 48px;
+  }
+}
+
 @media (width >= 80rem) {
   :root {
     --heading-to-content: 48px;
     --header-height: 88px;
     --header-gutter: 100px;
+    --gutter: 100px;
+    --section-space-same-bg: 80px;
+    --section-space-different-bg: 120px;
+    --grid-gap-columns: 64px;
   }
 }
 
+/* Figma layout/gutter: 20 / 64 / 64 / 100 / 120 / 140 at 375 / 768 / 1024 /
+   1280 / 1440 / 1600, so the content column is 335 / 640 / 896 / 1080 / 1200 /
+   1320 — page sections and the header share one grid. */
 @media (width >= 90rem) {
   :root {
     --header-gutter: 120px;
+    --gutter: 120px;
+    --grid-gap-columns: 80px;
   }
 }
 
 @media (width >= 100rem) {
   :root {
     --header-gutter: 140px;
+    --gutter: 140px;
   }
 }
 
@@ -341,43 +368,26 @@ html.lenis body {
 
 /* Trusted Logos ticker: geometry driven by CSS vars so JS never touches layout.
    Figma "Section / Trusted logos": 48px gaps and 32px logos at every width;
-   padding 120 / 80 at 1600, 80 / 64 at 768 and 375. */
+   padding 80 / 64 at 375 and 768, 96 / 64 at 1024, 120 / 80 from 1280.
+   The logo row is clipped hard at the container edge (no fade). */
 .trusted-logos-section {
   --ticker-gap: 48px;
   --logo-h: 32px;
-  --ticker-fade: 266px;
+  --ticker-fade: 0px;
   padding-top: 80px;
   padding-bottom: 64px;
+}
+
+@media (width >= 64rem) {
+  .trusted-logos-section {
+    padding-top: 96px;
+  }
 }
 
 @media (width >= 80rem) {
   .trusted-logos-section {
     padding-top: 120px;
     padding-bottom: 80px;
-  }
-}
-
-@media (width < 64rem) {
-  .trusted-logos-section {
-    --ticker-fade: 200px;
-  }
-}
-
-@media (width < 48rem) {
-  .trusted-logos-section {
-    --ticker-fade: 160px;
-  }
-}
-
-@media (width < 30rem) {
-  .trusted-logos-section {
-    --ticker-fade: 100px;
-  }
-}
-
-@media (width < 23.5rem) {
-  .trusted-logos-section {
-    --ticker-fade: 64px;
   }
 }
 
@@ -556,12 +566,14 @@ html.lenis body {
   display: contents;
 }
 
+/* Figma homepage FAQ frames: inquiry card column 320px + 48px gap at 1024,
+   427px + 64px at 1280, 427px + 120px from 1440; header → row 64px. */
 @media (width >= 64rem) {
   .faq-grid {
-    grid-template-columns: 420fr 760fr;
+    grid-template-columns: 320px minmax(0, 1fr);
     grid-template-areas: "header header" "contact accordion";
-    column-gap: 80px;
-    row-gap: 48px;
+    column-gap: 48px;
+    row-gap: 64px;
     align-items: start;
   }
   .faq-header {
@@ -574,6 +586,13 @@ html.lenis body {
 }
 
 @media (width >= 80rem) {
+  .faq-grid {
+    grid-template-columns: 427px minmax(0, 1fr);
+    column-gap: 64px;
+  }
+}
+
+@media (width >= 90rem) {
   .faq-grid {
     column-gap: 120px;
   }
