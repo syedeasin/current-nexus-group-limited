@@ -4,29 +4,29 @@ type SectionEyebrowTone = "light" | "dark";
 
 interface SectionEyebrowProps {
   label: string;
-  /** Both tones resolve to the tertiary token — confirmed identical on dark backgrounds via Figma node 2283:8465. Kept as an explicit prop so a future surface that needs to diverge has a seam to do it. */
+  /** "light" sits on light surfaces (navy meter, heading text); "dark" on dark surfaces. */
   tone?: SectionEyebrowTone;
   className?: string;
 }
 
-const toneStyles: Record<SectionEyebrowTone, string> = {
-  light: "text-tertiary",
-  dark: "text-tertiary",
+// Figma "Badge / BESS level" (node 486:271): a 4-cell meter (3 on, 1 off at 30%),
+// each cell 4×10 with a 1px radius and 2px gaps, then a 14/20 semibold uppercase
+// label with 1px tracking, 10px from the meter.
+const toneStyles: Record<SectionEyebrowTone, { cell: string; text: string }> = {
+  light: { cell: "bg-accent", text: "text-text-heading" },
+  dark: { cell: "bg-secondary", text: "text-white" },
 };
 
 export default function SectionEyebrow({ label, tone = "light", className }: SectionEyebrowProps) {
+  const styles = toneStyles[tone];
   return (
-    <div className={cn("flex h-24 items-center gap-8", className)}>
-      <span className="relative inline-flex size-16 shrink-0 items-center justify-center">
-        <span
-          aria-hidden="true"
-          className="section-eyebrow-ring pointer-events-none absolute inset-0 rounded-full"
-        />
-        <span className="relative size-8 rounded-full bg-tertiary" />
+    <div className={cn("flex items-center gap-10", className)}>
+      <span aria-hidden="true" className="flex shrink-0 items-center gap-2">
+        {[0, 1, 2, 3].map((cell) => (
+          <span key={cell} className={cn("h-10 w-4 rounded-[1px]", styles.cell, cell === 3 && "opacity-30")} />
+        ))}
       </span>
-      <span
-        className={cn("text-badge font-medium uppercase", toneStyles[tone])}
-      >
+      <span className={cn("text-[14px] font-semibold uppercase leading-[20px] tracking-[1px]", styles.text)}>
         {label}
       </span>
     </div>
