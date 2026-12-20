@@ -1,13 +1,16 @@
 import { getTranslations } from "next-intl/server";
-import { CircleCheck, ClipboardList } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
-import { ArrowRight } from "@/components/icons/ArrowRight";
 import { entries, str } from "@/lib/page-content/read";
 
 /**
- * "Project Inquiry Card" beside the FAQs (client revision 1022, replaces the
- * Emma Collins contact card). Copy lives in Dashboard → Pages → Homepage → FAQ
- * and is shared by the product page FAQs.
+ * "Project Inquiry Card" beside the FAQs (Figma "Inquiry card", node 419:1206).
+ * Copy lives in Dashboard → Pages → Homepage → FAQ and is shared by the
+ * product page FAQs, the FAQ block and the case study sidebar.
+ *
+ * Figma layout: caption + title, a divided checklist, then the M button. The
+ * earlier icon tile, description and note are not part of the design; their
+ * message keys stay in place so existing content is not lost.
  */
 export default async function ProjectInquiryCard({ ctaHref }: { ctaHref?: string }) {
   const t = await getTranslations("home.faq.inquiry");
@@ -16,44 +19,36 @@ export default async function ProjectInquiryCard({ ctaHref }: { ctaHref?: string
     .filter((point) => point.text);
 
   return (
-    <div className="flex w-full flex-col gap-28 rounded-16 bg-neutral-1 p-24 text-white md:gap-32 md:p-32">
-      {/* Grouped by relation: header + description, checklist, CTA + note. */}
-      <div className="flex flex-col gap-20">
-        <div className="flex items-start gap-16">
-          <span
-            aria-hidden="true"
-            className="flex size-48 shrink-0 items-center justify-center rounded-12 bg-secondary text-neutral-1"
-          >
-            <ClipboardList size={24} strokeWidth={1.75} />
-          </span>
-          <div className="flex min-w-0 flex-col gap-4">
-            {/* A line break in the title/note (Pages editor) is kept: "…Energy / Storage Project?". */}
-            <h3 className="whitespace-pre-line text-h6 font-semibold text-white">{t("title")}</h3>
-            <span className="text-p4 text-neutral-7">{t("subtitle")}</span>
-          </div>
-        </div>
-
-        <p className="text-p3 text-neutral-9">{t("description")}</p>
+    <div className="flex w-full flex-col items-start gap-24 rounded-16 bg-neutral-1 p-32 text-white">
+      <div className="flex w-full flex-col gap-8">
+        <span className="text-[12px] font-semibold uppercase leading-[16px] tracking-[1px] text-secondary">
+          {t("subtitle")}
+        </span>
+        {/* A line break in the title (Pages editor) is kept: "…Energy / Storage Project?".
+            Figma: 20/28/-0.8 at 375 and 1024 (narrow card), 24/32/-1.3 at 768 and 1280+. */}
+        <h3 className="whitespace-pre-line text-[20px] font-semibold leading-[28px] tracking-[-0.8px] text-white md:text-[24px] md:leading-[32px] md:tracking-[-1.3px] lg:text-[20px] lg:leading-[28px] lg:tracking-[-0.8px] xl:text-[24px] xl:leading-[32px] xl:tracking-[-1.3px]">
+          {t("title")}
+        </h3>
       </div>
 
       {points.length > 0 && (
-        <ul className="flex flex-col gap-16 border-t border-white/10 pt-28 md:pt-32">
+        <ul className="flex w-full flex-col gap-14 border-t border-white/10 pt-24">
           {points.map((point) => (
-            <li key={point.id} className="flex items-start gap-12 text-p3 text-white">
+            <li
+              key={point.id}
+              className="flex items-start gap-12 text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-white"
+            >
               <CircleCheck size={20} aria-hidden="true" className="mt-2 shrink-0 text-secondary" />
-              <span>{point.text}</span>
+              <span className="min-w-0 flex-1">{point.text}</span>
             </li>
           ))}
         </ul>
       )}
 
-      <div className="flex flex-col items-center gap-16">
-        <Button href={ctaHref || t("ctaHref")} size="lg" className="w-full justify-center">
-          {t("cta")}
-          <ArrowRight size={BUTTON_ICON_SIZE} />
-        </Button>
-        {t("note") && <p className="whitespace-pre-line text-center text-p4 text-neutral-7">{t("note")}</p>}
-      </div>
+      <Button href={ctaHref || t("ctaHref")} size="lg" className="tracking-[-0.5px]!">
+        {t("cta")}
+        <ArrowRight size={BUTTON_ICON_SIZE} aria-hidden="true" />
+      </Button>
     </div>
   );
 }

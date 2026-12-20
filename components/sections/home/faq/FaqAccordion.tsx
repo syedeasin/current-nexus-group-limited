@@ -65,13 +65,11 @@ export default function FaqAccordion({
                   className="w-full"
               >
                 {/* Client revision doc point 15: hover opens it (same pattern as the
-                    other accordions), and the open item now inverts to a dark fill
-                    instead of sharing the closed items' flat light-gray card — a real
-                    colour swap, not just a tint, so the selected question reads at a
-                    glance. */}
+                    other accordions). Figma "FAQ item": open = neutral-1 fill, closed =
+                    white with the subtle border; 20/18 padding on phones, 28/24 from 768. */}
                 <div
-                    className={`w-full rounded-16 border px-20 py-20 transition-colors duration-200 ease-out min-[481px]:px-24 lg:px-28 lg:py-24 ${
-                        isOpen ? "border-neutral-1 bg-neutral-1" : "border-neutral-10 bg-white hover:border-neutral-8"
+                    className={`w-full rounded-16 border px-20 py-18 transition-colors duration-200 ease-out motion-reduce:transition-none md:px-28 md:py-24 ${
+                        isOpen ? "border-neutral-1 bg-neutral-1" : "border-border-subtle bg-white hover:border-neutral-8"
                     }`}
                 >
                   <h3 className="m-0">
@@ -84,10 +82,9 @@ export default function FaqAccordion({
                         onMouseEnter={() => setOpenId(q.id)}
                         className="flex w-full cursor-pointer items-center justify-between gap-12 text-left"
                     >
-                  {/* Figma H6 spec here tracks -0.2px, not the shared --text-h6 token's
-                      -0.1px — consistent across every H6 usage checked this pass. */}
+                  {/* Figma Web/Responsive/H5: 18/26/-0.5 up to 768, 20/28/-0.8 from 1024. */}
                   <span
-                      className={`text-h6 font-semibold tracking-[-0.2px]! transition-colors duration-200 ease-out ${
+                      className={`min-w-0 flex-1 text-h5 font-semibold transition-colors duration-200 ease-out motion-reduce:transition-none ${
                           isOpen ? "text-white" : "text-neutral-1"
                       }`}
                   >
@@ -109,7 +106,7 @@ export default function FaqAccordion({
                       }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="max-w-[600px] pt-12 pr-0 text-p3 text-neutral-8 md:pr-48">
+                      <p className="pt-12 pr-32 text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-neutral-8">
                         {answer}
                       </p>
                     </div>
@@ -122,6 +119,11 @@ export default function FaqAccordion({
   );
 }
 
+/**
+ * Figma "Icon / plus" (20px, 1.5 stroke). The design keeps the plus in both
+ * states and only swaps its colour: secondary (gold) when open, neutral-3 when
+ * closed. The open state is announced through aria-expanded on the trigger.
+ */
 function Indicator({ isOpen }: { isOpen: boolean }) {
   return (
       <svg
@@ -129,18 +131,12 @@ function Indicator({ isOpen }: { isOpen: boolean }) {
           height="20"
           viewBox="0 0 20 20"
           fill="none"
-          className={isOpen ? "text-secondary" : "text-neutral-3"}
+          className={`transition-colors duration-200 ease-out motion-reduce:transition-none ${
+              isOpen ? "text-secondary" : "text-neutral-3"
+          }`}
       >
-        <path d="M4 10h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <path
-            d="M10 4v12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            className={`origin-center transition-transform duration-300 ease-out motion-reduce:transition-none ${
-                isOpen ? "scale-y-0" : "scale-y-100"
-            }`}
-        />
+        <path d="M4.16667 10H15.8333" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10 4.16667V15.8333" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
   );
 }

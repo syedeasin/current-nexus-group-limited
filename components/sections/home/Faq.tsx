@@ -41,7 +41,8 @@ export default async function Faq() {
   };
 
   return (
-    <section aria-label={t("heading")} className="w-full bg-white pt-64 pb-80 xl:pt-80 xl:pb-120">
+    // Figma Section / FAQ: 64/80 at 375 and 768, 64/96 at 1024, 80/120 from 1280.
+    <section aria-label={t("heading").replace(/\n/g, " ")} className="w-full bg-white pt-64 pb-80 lg:pb-96 xl:pt-80 xl:pb-120">
       {/* JSON.stringify only (no HTML) — avoids React's default text-node escaping corrupting the JSON. "<" is escaped so admin-edited copy can never close the script tag. */}
       <script
         type="application/ld+json"
@@ -49,10 +50,12 @@ export default async function Faq() {
       />
       <Container>
         <div className="faq-grid w-full">
-          {/* Heading + inquiry card share one column that stays in view on desktop,
-              so a long FAQ list no longer leaves a blank left side (revision 1022). */}
+          {/* Figma: the section header is centred above the row; the inquiry card
+              (427px from 1280, 320px at 1024) sits beside the questions on desktop
+              and below them on phones/tablets. Header → content is 64px at every
+              width (grid row-gap 40 + this 24 below 1024, row-gap 64 above). */}
           <div className="faq-aside">
-            <div className="faq-header mx-auto mb-24 flex flex-col items-center gap-8 text-center lg:mb-16">
+            <div className="faq-header mx-auto mb-24 flex flex-col items-center gap-8 text-center lg:mb-0">
               <Reveal as="div" delay={cascade(0)}>
                 <SectionEyebrow label={t("eyebrow")} />
               </Reveal>
@@ -60,7 +63,7 @@ export default async function Faq() {
                 <Heading
                   level={2}
                   size="h2"
-                  className="whitespace-pre-line text-[28px] leading-[36px] tracking-[-1.5px] md:text-[40px] md:leading-[48px] md:tracking-[-2.2px] xl:text-[48px] xl:leading-[56px] xl:tracking-[-2.5px]"
+                  className="whitespace-pre-line"
                 >
                   {t("heading")}
                 </Heading>
