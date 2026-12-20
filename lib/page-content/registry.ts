@@ -30,6 +30,8 @@ export const COLLECTION_PATTERNS: CollectionDef[] = [
   { pattern: "home.premiumSolutions.brands", itemLabel: "Brand", titleKey: "label", minItems: 1 },
   { pattern: "home.premiumSolutions.brands.*.products", itemLabel: "Product", titleKey: "title" },
   { pattern: "home.applicationScenes.cards", itemLabel: "Card", titleKey: "title", minItems: 1 },
+  { pattern: "home.testimonials.gallery", itemLabel: "Photo" },
+  { pattern: "home.testimonials.stats", itemLabel: "Stat", titleKey: "label" },
   { pattern: "home.whyChoose.items", itemLabel: "Reason", titleKey: "title" },
   { pattern: "home.awards.items", itemLabel: "Award", titleKey: "caption" },
   { pattern: "home.faq.items", itemLabel: "Question", titleKey: "question" },

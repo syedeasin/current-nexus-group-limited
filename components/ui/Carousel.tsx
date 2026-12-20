@@ -79,6 +79,10 @@ interface CarouselProps {
    * a Container for the math to land on the edge.
    */
   bleedRight?: boolean;
+  /** Extra classes for the scroll track, e.g. `lg:mr-0` to stop a `bleedRight` track bleeding from a breakpoint up. */
+  trackClassName?: string;
+  /** Classes for the wrapper around the track and the progress row (default gap 32 / md 48). */
+  className?: string;
 }
 
 const SCROLL_END_EPSILON_PX = 1;
@@ -116,6 +120,8 @@ function Carousel(
     controls,
     onScrollStateChange,
     bleedRight = false,
+    trackClassName,
+    className,
   }: CarouselProps,
   ref: React.Ref<CarouselHandle>
 ) {
@@ -258,7 +264,7 @@ function Carousel(
   };
 
   return (
-    <div className="flex w-full flex-col gap-32 md:gap-48">
+    <div className={cn("flex w-full flex-col gap-32 md:gap-48", className)}>
       <div
         ref={trackRef}
         role="region"
@@ -280,7 +286,8 @@ function Carousel(
           // would stop the negative margin below from growing the box — so the
           // bleeding track relies on plain stretch (no width class) instead, and
           // only the non-bleeding case keeps the explicit w-full it always had.
-          bleedRight ? "mr-[calc(var(--gutter)*-1)]" : "w-full"
+          bleedRight ? "mr-[calc(var(--gutter)*-1)]" : "w-full",
+          trackClassName
         )}
       >
         <div

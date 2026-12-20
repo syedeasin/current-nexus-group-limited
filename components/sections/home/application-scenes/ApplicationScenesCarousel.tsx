@@ -6,7 +6,6 @@ import SceneCard from "@/components/ui/SceneCard";
 import Carousel, { type CarouselHandle, type CarouselScrollState } from "@/components/ui/Carousel";
 import { ArrowLeft } from "@/components/icons/ArrowLeft";
 import { ArrowRight } from "@/components/icons/ArrowRight";
-import { arrowButtonClass } from "@/components/ui/arrowButton";
 import { stagger, CONTENT_BASE_DELAY_MS } from "@/lib/motion/timing";
 import { cn } from "@/lib/utils";
 
@@ -25,14 +24,34 @@ interface ApplicationScenesCarouselProps {
   nextLabel: string;
 }
 
+/**
+ * Figma "Carousel / Arrow" (441:478): 48px circle, 1.5px border. Enabled =
+ * border/divider ring with an ink arrow, hover (441:462) = neutral-11 fill and
+ * neutral-8 ring; disabled = neutral-10 ring with a neutral-8 arrow.
+ */
+function arrowClass(enabled: boolean) {
+  return cn(
+    "flex size-48 shrink-0 items-center justify-center rounded-full border-[1.5px] bg-transparent outline-none",
+    "transition-[background-color,border-color,transform] duration-200 ease-out motion-reduce:transition-none",
+    "focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2",
+    enabled
+      ? "border-border-divider text-neutral-1 hover:border-neutral-8 hover:bg-neutral-11 focus-visible:border-neutral-8 focus-visible:bg-neutral-11 active:scale-95"
+      : "cursor-not-allowed border-neutral-10 text-neutral-8"
+  );
+}
 
 /**
- * Scene of Applications track (right-bled, snap-scrolling scene cards) with
- * one control row centred under the cards: previous arrow, position dots (the
- * same gold-pill dots as the homepage hero, each one clickable), next arrow.
- * The row replaces the old top-right arrows and the bottom progress line, so
- * the heading sits the standard 48px above the cards. Driven via the
- * Carousel's imperative ref and scroll state.
+ * Homepage Scene of Applications track (Figma: Section / Applications).
+ *
+ * - From 1024px three cards fill the content column exactly (24px gaps), no
+ *   bleed: 424 / 384 / 344 / 282.67px at 1600 / 1440 / 1280 / 1024.
+ * - Below 1024px the track bleeds to the right screen edge with fixed cards:
+ *   296px with 24px gaps at 768, 280px with 16px gaps at 375.
+ *
+ * One pagination row sits 40px under the cards: previous arrow, dots (active
+ * 24x8 navy pill, inactive 8x8 neutral-6, 8px apart), next arrow, 24px apart.
+ * Arrows, dots and the focusable track are all keyboard reachable; scrolling
+ * tweens are skipped under reduced motion (useCarouselScroll).
  */
 export default function ApplicationScenesCarousel({
   cards,
@@ -49,40 +68,48 @@ export default function ApplicationScenesCarousel({
   });
 
   return (
-    <div className="flex w-full flex-col gap-32 md:gap-40">
+    <div className="flex w-full flex-col gap-40">
       <Carousel
         ref={carouselRef}
         ariaLabel={ariaLabel}
         progressVariant="none"
         onScrollStateChange={setScroll}
         bleedRight
+        trackClassName="lg:mr-0 lg:w-full"
+        rowClassName="gap-16 min-[481px]:gap-16 md:gap-24 lg:gap-24 xl:gap-24"
       >
         {cards.map((card, index) => (
           <Reveal
             key={card.key}
             as="div"
             delay={stagger(index, CONTENT_BASE_DELAY_MS)}
-            className="w-[85vw] shrink-0 [scroll-snap-align:start] min-[481px]:w-[64%] lg:w-[36%] xl:w-[32.1%]"
+            className="w-280 shrink-0 [scroll-snap-align:start] md:w-296 lg:w-[calc((100%-48px)/3)]"
           >
             <SceneCard
               href={card.href}
               image={card.image}
               title={card.title}
               description={card.description}
-              imageSizes="(min-width: 1280px) 32vw, (min-width: 1024px) 36vw, (min-width: 481px) 64vw, 85vw"
+              titleClassName="text-h4"
+              descriptionClassName="min-h-56 font-medium tracking-[-0.5px] text-text-body"
+              imageSizes="(min-width: 1600px) 424px, (min-width: 1024px) 31vw, 296px"
             />
           </Reveal>
         ))}
       </Carousel>
 
       {scroll.positions > 1 && (
-        <Reveal as="div" delay={stagger(cards.length, CONTENT_BASE_DELAY_MS)} className="flex items-center justify-center gap-20">
+        <Reveal
+          as="div"
+          delay={stagger(cards.length, CONTENT_BASE_DELAY_MS)}
+          className="flex items-center justify-center gap-24"
+        >
           <button
             type="button"
             aria-label={previousLabel}
             aria-disabled={!scroll.canScrollPrev}
             onClick={() => scroll.canScrollPrev && carouselRef.current?.scrollPrev()}
-            className={arrowButtonClass(scroll.canScrollPrev)}
+            className={arrowClass(scroll.canScrollPrev)}
           >
             <ArrowLeft size={24} />
           </button>
@@ -95,12 +122,12 @@ export default function ApplicationScenesCarousel({
                 onClick={() => carouselRef.current?.scrollTo(index)}
                 aria-label={`${index + 1} / ${scroll.positions}`}
                 aria-current={index === scroll.activeIndex ? "true" : undefined}
-                className="flex h-24 items-center px-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                className="group flex h-24 items-center rounded-4 outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
               >
                 <span
                   className={cn(
-                    "block h-8 rounded-full transition-[width,background-color] duration-300",
-                    index === scroll.activeIndex ? "w-28 bg-secondary" : "w-8 bg-neutral-9 hover:bg-neutral-7"
+                    "block h-8 rounded-4 transition-[width,background-color] duration-300 motion-reduce:transition-none",
+                    index === scroll.activeIndex ? "w-24 bg-primary" : "w-8 bg-neutral-6 group-hover:bg-neutral-4"
                   )}
                 />
               </button>
@@ -112,7 +139,7 @@ export default function ApplicationScenesCarousel({
             aria-label={nextLabel}
             aria-disabled={!scroll.canScrollNext}
             onClick={() => scroll.canScrollNext && carouselRef.current?.scrollNext()}
-            className={arrowButtonClass(scroll.canScrollNext)}
+            className={arrowClass(scroll.canScrollNext)}
           >
             <ArrowRight size={24} />
           </button>

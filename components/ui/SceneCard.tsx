@@ -17,6 +17,10 @@ interface SceneCardProps {
   description: string;
   imageSizes: string;
   className?: string;
+  /** Overrides for the title (default `text-h5`); the homepage Figma uses the h4 step. */
+  titleClassName?: string;
+  /** Overrides for the description paragraph. */
+  descriptionClassName?: string;
 }
 
 export default function SceneCard({
@@ -26,6 +30,8 @@ export default function SceneCard({
   description,
   imageSizes,
   className,
+  titleClassName,
+  descriptionClassName,
 }: SceneCardProps) {
   const interactive = Boolean(href);
   const Tag = (interactive ? Link : "div") as ElementType;
@@ -66,8 +72,8 @@ export default function SceneCard({
         ) : null}
       </div>
       <div className="flex w-full flex-col gap-12 pr-24">
-        <span className="text-h5 font-semibold text-neutral-1">{title}</span>
-        <p className="min-h-48 text-p3 text-neutral-3 md:min-h-56">{description}</p>
+        <span className={cn("text-h5 font-semibold text-neutral-1", titleClassName)}>{title}</span>
+        <p className={cn("min-h-48 text-p3 text-neutral-3 md:min-h-56", descriptionClassName)}>{description}</p>
       </div>
     </Tag>
   );

@@ -22,7 +22,7 @@ export default async function ApplicationScenes() {
   return (
     <section
       aria-label={t("heading")}
-      className="w-full bg-surface-2 pt-64 pb-64 md:pt-80 md:pb-64 xl:pt-120 xl:pb-80"
+      className="w-full bg-surface-2 pt-80 pb-64 lg:pt-96 xl:pt-120 xl:pb-80"
     >
       <Container>
         <div className="flex w-full flex-col items-center gap-8">
@@ -33,7 +33,7 @@ export default async function ApplicationScenes() {
             <Heading
               level={2}
               size="h2"
-              className="max-w-650 text-center text-[28px] leading-[36px] tracking-[-1.5px] md:text-h2"
+              className="text-center md:max-w-[504px] xl:max-w-[620px]"
             >
               {t("heading")}
             </Heading>
@@ -41,7 +41,7 @@ export default async function ApplicationScenes() {
         </div>
       </Container>
 
-      <Container className="mt-32 md:mt-40 xl:mt-48">
+      <Container className="mt-[var(--heading-to-content)]">
         <ApplicationScenesCarousel
           cards={cards}
           ariaLabel={t("heading")}
