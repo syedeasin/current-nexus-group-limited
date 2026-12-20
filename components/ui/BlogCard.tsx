@@ -47,7 +47,8 @@ export default function BlogCard({
         className
       )}
     >
-      <div className="relative aspect-[424/300] w-full overflow-hidden rounded-12 bg-neutral-2">
+      {/* Figma Card / Post (501:2410): media 424×239 at every width. */}
+      <div className="relative aspect-[424/239] w-full overflow-hidden rounded-12 bg-neutral-2">
         {image && (
           <Image
             src={image}
@@ -60,7 +61,7 @@ export default function BlogCard({
         )}
       </div>
       <div className="flex w-full flex-col gap-12">
-        <div className="flex items-center gap-12 text-p3 font-medium text-neutral-4">
+        <div className="flex items-center gap-12 text-p3 font-medium tracking-[-0.5px] text-neutral-4">
           <span>{dateLabel ?? formatDate(date)}</span>
           {readTime && (
             <>
@@ -72,7 +73,7 @@ export default function BlogCard({
         <Heading
           level={headingLevel}
           size="h6"
-          className={cn("line-clamp-2 min-h-52 pr-32 text-neutral-1 md:min-h-56", CARD_TITLE_TINT)}
+          className={cn("line-clamp-2 min-h-56 pr-32 text-neutral-1", CARD_TITLE_TINT)}
         >
           {title}
         </Heading>

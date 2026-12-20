@@ -15,8 +15,8 @@ import { entries, str } from "@/lib/page-content/read";
  * Homepage → Why choose us (owner request 31 Oct).
  *
  * Row 1: eyebrow + heading on the left, intro + "Learn more" on the right.
- * Row 2: a full-height photo on the left that follows the reason hovered on
- * the right (desktop); an accordion with each reason's photo inside on phones.
+ * Row 2: a photo that follows the selected reason, left of the list from
+ * 1024px and above it on phones and tablets (Figma 419:966 … 476:6768).
  * Same content as before: Pages → Homepage → Why choose us.
  */
 export default async function WhyChooseShowcase() {
@@ -38,9 +38,9 @@ export default async function WhyChooseShowcase() {
 
   return (
     <section aria-label={t("heading")} className="w-full bg-neutral-1">
-      <Container className="flex flex-col gap-48 py-80 xl:py-120">
-        {/* Row 1 */}
-        <div className="grid gap-24 lg:grid-cols-2 lg:items-end lg:gap-80 xl:gap-120">
+      <Container className="flex flex-col gap-48 py-80 lg:py-96 xl:py-120">
+        {/* Row 1: same two columns as row 2 from 1024px (gaps 48 / 80 / 120). */}
+        <div className="grid gap-24 lg:grid-cols-2 lg:items-end lg:gap-48 xl:gap-80 min-[1440px]:gap-120">
           <div className="flex flex-col gap-8">
             <Reveal as="div" delay={cascade(0)}>
               <SectionEyebrow label={t("eyebrow")} tone="dark" />

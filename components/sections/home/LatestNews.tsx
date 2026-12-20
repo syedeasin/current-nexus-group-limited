@@ -7,7 +7,7 @@ import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import BlogCard from "@/components/ui/BlogCard";
 import Carousel from "@/components/ui/Carousel";
 import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
-import { ChevronRight } from "@/components/icons/ChevronRight";
+import { ArrowRight } from "@/components/icons/ArrowRight";
 import { getLatestPosts, type NewsPost } from "@/lib/data/news";
 import { cascade, stagger, CONTENT_BASE_DELAY_MS } from "@/lib/motion/timing";
 import { postDateLabel } from "@/lib/formatDate";
@@ -39,7 +39,7 @@ export default async function LatestNews({ namespace = "home.latestNews" }: { na
   return (
     <section
       aria-label={t("heading")}
-      className="w-full bg-white pt-80 pb-64 xl:pt-120 xl:pb-80"
+      className="w-full bg-white pt-80 pb-64 lg:pt-96 xl:pt-120 xl:pb-80"
     >
       <Container>
         <div className="flex w-full flex-col items-center gap-8">
@@ -69,7 +69,8 @@ export default async function LatestNews({ namespace = "home.latestNews" }: { na
               key={post.slug}
               as="div"
               delay={stagger(index, CONTENT_BASE_DELAY_MS)}
-              className="w-[280px] max-w-[85vw] shrink-0 [scroll-snap-align:start] min-[481px]:w-[64%] md:w-[calc((100%-24px)/2)] lg:w-[36%] xl:w-[32.1%]"
+              // Figma: 280px cards on phones, two per view at 768, three per view from 1024.
+              className="w-[280px] max-w-[85vw] shrink-0 [scroll-snap-align:start] min-[481px]:w-[64%] md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]"
             >
               <BlogCard
                 href={`/news/${post.slug}`}
@@ -85,19 +86,18 @@ export default async function LatestNews({ namespace = "home.latestNews" }: { na
                       ? tn("minRead", { count: post.readingMinutes })
                       : undefined
                 }
-                imageSizes="(min-width: 1280px) 424px, (min-width: 1024px) 36vw, (min-width: 768px) 308px, (min-width: 481px) 64vw, 280px"
+                imageSizes="(min-width: 1280px) 424px, (min-width: 1024px) 30vw, (min-width: 768px) 308px, (min-width: 481px) 64vw, 280px"
               />
             </Reveal>
           ))}
         </Carousel>
 
-        {/* Figma node 4199-9973: View All is the site's own solid/lg/secondary
-            Button component, centered under the cards — not a text link above
-            them (that was this section's first pass, before this reference). */}
+        {/* Figma 419:1168: Button / Primary M (48px) with an arrow-right icon,
+            centred 24px under the cards. */}
         <Reveal as="div">
           <Button href="/news" size="lg">
             {t("viewAll")}
-            <ChevronRight size={BUTTON_ICON_SIZE} boxed />
+            <ArrowRight size={BUTTON_ICON_SIZE} />
           </Button>
         </Reveal>
       </Container>
