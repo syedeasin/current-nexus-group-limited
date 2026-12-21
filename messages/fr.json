@@ -1252,10 +1252,11 @@
           "title": "News room",
           "description": "Latest news and industry insights from CNX Energy."
         },
+        "tabLabel": "All news",
         "bannerEyebrow": "News room",
-        "bannerHeading": "Discover the latest news & industry insights",
-        "bannerImage": "/images/client/news/banner.webp",
-        "bannerImagePosition": "87% center",
+        "bannerHeading": "Discover the latest news\n& industry insights",
+        "bannerImage": "/images/client/news/hero-news.webp",
+        "bannerImagePosition": "center",
         "highlightsHeading": "Highlights news",
         "allNewsHeading": "All News",
         "noArticles": "No articles yet."
@@ -1265,9 +1266,10 @@
           "title": "RE Analysis",
           "description": "Renewable energy market analysis, pricing trends and policy insight from CNX Energy."
         },
+        "tabLabel": "RE Analysis",
         "bannerEyebrow": "RE Analysis",
-        "bannerHeading": "Renewable energy analysis & market insights",
-        "bannerImage": "/images/news/news-tariff-outlook.webp",
+        "bannerHeading": "Renewable energy analysis\n& market insights",
+        "bannerImage": "/images/client/news/hero-analysis.webp",
         "bannerImagePosition": "center",
         "highlightsHeading": "Highlights analysis",
         "allNewsHeading": "All analysis",
@@ -1278,11 +1280,12 @@
           "title": "Knowledge Database",
           "description": "Technical guides and explainers on solar modules, BESS and project delivery from CNX Energy."
         },
+        "tabLabel": "Knowledge Database",
         "bannerEyebrow": "Knowledge Database",
-        "bannerHeading": "Guides & technical knowledge for solar and storage",
-        "bannerImage": "/images/news/news-topcon-cell.webp",
+        "bannerHeading": "Guides & technical knowledge\nfor solar and storage",
+        "bannerImage": "/images/client/news/hero-knowledge.webp",
         "bannerImagePosition": "center",
-        "highlightsHeading": "Highlights articles",
+        "highlightsHeading": "Featured guides",
         "allNewsHeading": "All articles",
         "noArticles": "No articles published yet."
       },
@@ -1291,12 +1294,13 @@
           "title": "Events",
           "description": "Trade shows, launches and industry events with CNX Energy."
         },
+        "tabLabel": "Events",
         "bannerEyebrow": "Events",
-        "bannerHeading": "Meet CNX Energy at upcoming industry events",
-        "bannerImage": "/images/news/news-solar-modules.webp",
+        "bannerHeading": "Meet CNX Energy at\nupcoming industry events",
+        "bannerImage": "/images/client/news/hero-events.webp",
         "bannerImagePosition": "center",
-        "highlightsHeading": "Highlight events",
-        "allNewsHeading": "All events",
+        "highlightsHeading": "Latest updates",
+        "allNewsHeading": "All updates",
         "noArticles": "No events published yet."
       },
       "caseStudies": {
@@ -1304,17 +1308,21 @@
           "title": "Case Studies",
           "description": "Solar and energy storage projects supplied and supported by CNX Energy."
         },
+        "tabLabel": "Case Studies",
         "bannerEyebrow": "Case Studies",
-        "bannerHeading": "Proven capabilities in real projects",
-        "bannerImage": "/images/client/home/case-study.webp",
+        "bannerHeading": "Proven capabilities\nin real projects",
+        "bannerImage": "/images/client/news/hero-cases.webp",
         "bannerImagePosition": "center",
         "highlightsHeading": "Featured cases",
         "allNewsHeading": "All case studies",
         "noArticles": "No case studies published yet."
       }
     },
-    "previousHighlight": "Previous highlight",
-    "nextHighlight": "Next highlight",
+    "tabsLabel": "Rubriques de la salle de presse",
+    "articleImage": "/images/client/news/hero-article.webp",
+    "ctaImage": "/images/client/cta/cta-3.webp",
+    "onThisPage": "On this page",
+    "relatedHeading": "Related articles",
     "minRead": "{count} min read",
     "paginationLabel": "Pagination",
     "previousPage": "Previous page",
@@ -1322,9 +1330,10 @@
     "shareLabel": "Share on social:",
     "tableLabel": "Tableau, défilement horizontal",
     "shareAriaLabel": "Share on {network}",
-    "previousPost": "Previous Post",
-    "nextPost": "Next Post",
+    "previousPost": "Previous post",
+    "nextPost": "Next post",
     "caseStudy": {
+      "room": "News Room",
       "eyebrow": "Case study",
       "facts": {
         "client": "Client",
@@ -1339,7 +1348,8 @@
       "resultsHeading": "What the project delivered",
       "moreHeading": "More case studies",
       "viewAll": "All case studies",
-      "viewAllHref": "/news/case-studies"
+      "viewAllHref": "/news/case-studies",
+      "published": "Published {date}"
     }
   },
   "contact": {

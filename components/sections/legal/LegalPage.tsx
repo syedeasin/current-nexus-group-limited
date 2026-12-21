@@ -6,7 +6,7 @@ import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import Button, { BUTTON_ICON_SIZE_SM } from "@/components/ui/Button";
 import PageBanner from "@/components/sections/shared/PageBanner";
-import LegalToc from "@/components/sections/legal/LegalToc";
+import PageToc from "@/components/sections/shared/PageToc";
 import { ArrowRight } from "@/components/icons/ArrowRight";
 import { Link } from "@/i18n/navigation";
 import { entries, str } from "@/lib/page-content/read";
@@ -147,7 +147,7 @@ export default async function LegalPage({ pageKey }: { pageKey: LegalKey }) {
             <div className="sticky top-[120px] flex max-h-[calc(100svh-160px)] flex-col gap-40">
               {toc.length > 1 && (
                 <div className="min-h-0 overflow-y-auto [scrollbar-width:thin]">
-                  <LegalToc items={toc} label={ui("toc")} />
+                  <PageToc items={toc} label={ui("toc")} />
                 </div>
               )}
               <div className="shrink-0">{helpCard}</div>

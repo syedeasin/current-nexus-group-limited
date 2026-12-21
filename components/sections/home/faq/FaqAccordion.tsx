@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import Reveal from "@/components/ui/Reveal";
+import { cn } from "@/lib/utils";
 
 interface FaqQuestion {
   id: string;
   question: string;
   answer: string;
+  /** Sanitised HTML shown instead of `answer` (article FAQs keep their links and lists). */
+  answerHtml?: string;
 }
 
 interface FaqAccordionProps {
@@ -15,6 +18,7 @@ interface FaqAccordionProps {
   baseDelay: number;
   stepDelay: number;
   staggerCapMs: number;
+  className?: string;
 }
 
 // Safety net: if a locale has not filled an answer yet, fall back to English
@@ -46,11 +50,12 @@ export default function FaqAccordion({
                                        baseDelay,
                                        stepDelay,
                                        staggerCapMs,
+                                       className,
                                      }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string>(defaultOpenId);
 
   return (
-      <div className="flex w-full flex-col gap-8">
+      <div className={cn("flex w-full flex-col gap-8", className)}>
         {questions.map((q, index) => {
           const answer = resolveAnswer(q.question, q.answer);
           const isOpen = openId === q.id;
@@ -101,14 +106,22 @@ export default function FaqAccordion({
                       role="region"
                       aria-labelledby={buttonId}
                       aria-hidden={!isOpen}
+                      inert={!isOpen}
                       className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
                           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                       }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="pt-12 pr-32 text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-neutral-8">
-                        {answer}
-                      </p>
+                      {q.answerHtml ? (
+                        <div
+                            className="flex flex-col gap-12 pt-12 pr-32 text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-neutral-8 [&_a]:text-white [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-20 [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-20"
+                            dangerouslySetInnerHTML={{ __html: q.answerHtml }}
+                        />
+                      ) : (
+                        <p className="pt-12 pr-32 text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-neutral-8">
+                          {answer}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

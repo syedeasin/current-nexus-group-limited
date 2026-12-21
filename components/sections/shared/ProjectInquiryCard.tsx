@@ -13,8 +13,9 @@ import { cn } from "@/lib/utils";
  * earlier icon tile is not part of the design. `wide` is the version under a
  * centred FAQ (Figma Template B): title left, button and note right, and no
  * checklist because the page shows those points as chips above.
+ * `detailed` (case study pages) adds the description and the note.
  */
-export default async function ProjectInquiryCard({ ctaHref, wide = false }: { ctaHref?: string; wide?: boolean }) {
+export default async function ProjectInquiryCard({ ctaHref, wide = false, detailed = false }: { ctaHref?: string; wide?: boolean; detailed?: boolean }) {
   const t = await getTranslations("home.faq.inquiry");
   const points = entries(t.raw("points" as never))
     .map(([id, point]) => ({ id, text: str(point, "text") }))
@@ -31,6 +32,7 @@ export default async function ProjectInquiryCard({ ctaHref, wide = false }: { ct
         <h3 className="whitespace-pre-line text-[20px] font-semibold leading-[28px] tracking-[-0.8px] text-white md:text-[24px] md:leading-[32px] md:tracking-[-1.3px] lg:text-[20px] lg:leading-[28px] lg:tracking-[-0.8px] xl:text-[24px] xl:leading-[32px] xl:tracking-[-1.3px]">
           {t("title")}
         </h3>
+        {detailed ? <p className="text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-neutral-8">{t("description")}</p> : null}
       </div>
 
       {!wide && points.length > 0 && (
@@ -47,11 +49,12 @@ export default async function ProjectInquiryCard({ ctaHref, wide = false }: { ct
         </ul>
       )}
 
-      <div className={cn("flex flex-col items-start gap-16", wide && "lg:w-300 lg:shrink-0")}>
-        <Button href={ctaHref || t("ctaHref")} size="lg" className="tracking-[-0.5px]!">
+      <div className={cn("flex flex-col items-start gap-16", detailed && "w-full gap-24", wide && "lg:w-300 lg:shrink-0")}>
+        <Button href={ctaHref || t("ctaHref")} size="lg" className={cn("tracking-[-0.5px]!", detailed && "max-md:w-full max-md:justify-between")}>
           {t("cta")}
           <ArrowRight size={BUTTON_ICON_SIZE} aria-hidden="true" />
         </Button>
+        {detailed && t("note") ? <p className="text-[14px] font-medium leading-[20px] tracking-[-0.3px] text-secondary">{t("note")}</p> : null}
         {wide && t("note") ? <p className="lg:max-w-240 text-[14px] font-medium leading-[20px] tracking-[-0.3px] text-neutral-8">{t("note")}</p> : null}
       </div>
     </div>

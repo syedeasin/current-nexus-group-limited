@@ -103,14 +103,13 @@ export function sanitizePostHtml(dirty: string): string {
   });
 }
 
-/**
- * Article HTML for the public page: sanitised again as defence in depth, with
- * every table in a keyboard-focusable wrapper so a wide one scrolls sideways
- * on phones instead of stretching the page.
- */
-export function renderPostHtml(html: string, tableLabel: string): string {
-  const label = tableLabel.replace(/[&<>"]/g, "");
-  return sanitizePostHtml(html)
-    .replace(/<table/g, `<div class="prose-table" role="region" aria-label="${label}" tabindex="0"><table`)
-    .replace(/<\/table>/g, "</table></div>");
+/** The same rules, returned as a DOM tree for lib/article.ts to split into page blocks. */
+export function sanitizePostDom(dirty: string): HTMLElement {
+  registerHooks();
+  return DOMPurify.sanitize(dirty, {
+    ALLOWED_TAGS,
+    ALLOWED_ATTR,
+    ALLOW_DATA_ATTR: false,
+    RETURN_DOM: true,
+  }) as HTMLElement;
 }

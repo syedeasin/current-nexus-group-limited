@@ -691,83 +691,154 @@ html.lenis body {
   color: var(--color-neutral-6);
 }
 
-/* Same typography as .prose-editor, minus the editor's own chrome (min-height,
-   border, background, placeholder pseudo) — for rendering saved post content
-   read-only on the public site so an article matches how it looked while
-   being written. Not wired into a route yet; see docs/news-audit.md. */
+/* Saved article text on the public site (Figma part 06, "Article"). The page
+   draws the H2 headings itself; see lib/article.ts for the blocks. */
 .prose-content {
-  color: var(--color-neutral-1);
-  font-size: var(--text-p3);
-  line-height: var(--text-p3--line-height);
-  letter-spacing: var(--text-p3--letter-spacing);
+  min-width: 0;
+  color: var(--color-neutral-3);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+}
+
+.prose-content--dark {
+  color: var(--color-neutral-8);
+}
+
+.prose-content > * + * {
+  margin-top: 20px;
 }
 
 .prose-content p {
-  margin: 0 0 16px;
+  text-wrap: pretty;
 }
 
-.prose-content h2 {
-  margin: 32px 0 16px;
+.prose-content strong {
+  font-weight: 600;
+  color: var(--color-neutral-1);
+}
+
+.prose-content--dark strong {
+  color: var(--color-white);
+}
+
+.prose-content h3 {
   font-size: var(--text-h5);
   line-height: var(--text-h5--line-height);
   letter-spacing: var(--text-h5--letter-spacing);
   font-weight: 600;
+  color: var(--color-neutral-1);
 }
 
-.prose-content h2:first-child {
-  margin-top: 0;
+.prose-content > * + h3 {
+  margin-top: 32px;
 }
 
-.prose-content h3 {
-  margin: 24px 0 12px;
-  font-size: var(--text-h6);
-  line-height: var(--text-h6--line-height);
-  letter-spacing: var(--text-h6--letter-spacing);
+.prose-content > h3 + * {
+  margin-top: 12px;
+}
+
+.prose-content :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prose-content li {
+  position: relative;
+  padding-left: 36px;
+}
+
+.prose-content li > * + * {
+  margin-top: 12px;
+}
+
+.prose-content ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%231b2b69' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.8 12.2 2.2 2.2 4.4-4.6'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.prose-content--dark ul > li::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23d5ac5d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.8 12.2 2.2 2.2 4.4-4.6'/%3E%3C/svg%3E");
+}
+
+.prose-content ol {
+  counter-reset: step;
+}
+
+.prose-content ol > li {
+  min-height: 32px;
+  padding-top: 4px;
+  padding-left: 48px;
+  counter-increment: step;
+}
+
+.prose-content ol > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: var(--color-surface-2);
+  color: var(--color-neutral-1);
+  font-size: 14px;
   font-weight: 600;
-}
-
-.prose-content ul,
-.prose-content ol {
-  margin: 0 0 16px;
-  padding-left: 24px;
-}
-
-.prose-content ul {
-  list-style: disc;
-}
-
-.prose-content ol {
-  list-style: decimal;
-}
-
-.prose-content li + li {
-  margin-top: 4px;
+  line-height: 32px;
+  text-align: center;
 }
 
 .prose-content blockquote {
-  margin: 0 0 16px;
-  padding-left: 16px;
-  border-left: 2px solid var(--color-neutral-10);
-  color: var(--color-neutral-5);
+  padding-left: 20px;
+  border-left: 2px solid var(--color-secondary);
+  color: var(--color-neutral-1);
 }
 
 .prose-content a {
-  color: var(--color-primary);
+  color: var(--color-accent);
   text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.prose-content a:hover {
+  color: var(--color-neutral-1);
+}
+
+.prose-content--dark a,
+.prose-content--dark a:hover {
+  color: var(--color-white);
+}
+
+.prose-content > * + figure {
+  margin-top: 32px;
 }
 
 .prose-content img {
-  max-width: 100%;
+  display: block;
+  width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
-/* Article tables and figure captions (a line of italics right after a photo). */
+.prose-content figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-neutral-4);
+}
+
+/* Article tables: grey first column, a rule under every row. */
 .prose-table {
-  margin: 0 0 24px;
+  position: relative;
   overflow-x: auto;
-  border: 1px solid var(--color-neutral-10);
-  border-radius: 12px;
 }
 
 .prose-table:focus-visible {
@@ -775,22 +846,48 @@ html.lenis body {
   outline-offset: 2px;
 }
 
-.prose-content table,
+.prose-table table,
 .prose-editor table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-p4);
-  line-height: var(--text-p4--line-height);
+  font-size: 16px;
+  line-height: 24px;
 }
 
-.prose-content table {
-  min-width: 560px;
+.prose-table table {
+  min-width: 640px;
 }
 
-.prose-content th,
-.prose-content td,
-.prose-editor th,
-.prose-editor td {
+.prose-table :is(th, td) {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-neutral-9);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-table :is(th, td):first-child {
+  background-color: var(--color-surface-2);
+}
+
+.prose-table td:first-child {
+  font-weight: 600;
+  color: var(--color-neutral-1);
+}
+
+.prose-table--stack :is(th, td):first-child {
+  width: 31%;
+}
+
+.prose-table thead th {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-neutral-1);
+}
+
+.prose-editor :is(th, td) {
   min-width: 120px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--color-neutral-10);
@@ -798,38 +895,71 @@ html.lenis body {
   vertical-align: top;
 }
 
-.prose-content tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.prose-content th,
 .prose-editor th {
   background-color: var(--color-surface-2);
   font-weight: 600;
 }
 
-.prose-content :is(th, td) p,
 .prose-editor :is(th, td) p {
   margin: 0;
 }
 
-.prose-content > img {
-  display: block;
-  width: 100%;
-  margin: 24px 0 12px;
+/* Phones: a two-column table becomes a list, name above its text. */
+@media (max-width: 767px) {
+  .prose-table--stack table {
+    min-width: 0;
+  }
+
+  .prose-table--stack :is(table, tbody, tr, td) {
+    display: block;
+    width: 100%;
+  }
+
+  .prose-table--stack td:first-child {
+    width: 100%;
+    background-color: transparent;
+  }
+
+  .prose-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .prose-table--stack tbody tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-neutral-9);
+  }
+
+  .prose-table--stack tbody tr:first-child {
+    border-top: 1px solid var(--color-neutral-9);
+  }
+
+  .prose-table--stack td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .prose-table--stack td + td {
+    margin-top: 4px;
+  }
 }
 
-.prose-content > img + p > em:only-child {
-  display: block;
-  margin-bottom: 24px;
-  font-size: var(--text-p4);
-  line-height: var(--text-p4--line-height);
-  font-style: normal;
-  color: var(--color-neutral-5);
-}
+@media (min-width: 768px) {
+  .prose-content {
+    font-size: 18px;
+    line-height: 28px;
+  }
 
-.prose-content a {
-  overflow-wrap: anywhere;
+  .prose-content ul > li::before {
+    top: 2px;
+  }
+
+  .prose-content ol > li {
+    padding-top: 2px;
+  }
 }
 
 /* Hero carousel (desktop): slow continuous "Ken Burns" zoom on the active

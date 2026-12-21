@@ -25,7 +25,7 @@ function requestQuote(series: string) {
   if (!target) return;
   // Through Lenis when it runs, so the smooth scroller doesn't fight a native jump.
   const lenis = getLenis();
-  if (lenis) lenis.scrollTo(target, { offset: -96 });
+  if (lenis) lenis.scrollTo(target);
   else target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 

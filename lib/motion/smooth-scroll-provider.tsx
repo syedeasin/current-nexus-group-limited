@@ -36,8 +36,8 @@ export default function SmoothScrollProvider({ children }: { children: ReactNode
       syncTouch: false,
       // Same-page "#section" links (e.g. "Request Quote" → #quotation). Without
       // this Lenis swallows the native hash jump and the click appears dead.
-      // Offset clears the sticky header.
-      anchors: { offset: -100 },
+      // Each target's own scroll-margin clears the sticky header.
+      anchors: true,
     });
 
     setLenis(lenis);

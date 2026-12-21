@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import Container from "@/components/layout/Container";
-import DetailsHero from "@/components/sections/news/DetailsHero";
-import PostNav from "@/components/sections/news/PostNav";
+import ArticlePage from "@/components/sections/news/ArticlePage";
 import CaseStudyDetail from "@/components/sections/news/CaseStudyDetail";
-import { getAdjacentPosts, getAllSlugs, getOtherCaseStudies, getPostBySlug } from "@/lib/data/news";
+import { getAllSlugs, getOtherCaseStudies, getPostBySlug } from "@/lib/data/news";
 import { postPublicUrl } from "@/lib/routes";
-import { renderPostHtml } from "@/lib/sanitize-html";
 import { siteConfig } from "@/site.config";
 import { pageTitle } from "@/lib/seo";
 
@@ -87,11 +83,6 @@ export default async function NewsDetailsPage({
   const post = await getPostBySlug(slug, locale);
   if (!post) notFound();
 
-  const [{ prev, next }, t] = await Promise.all([
-    getAdjacentPosts(slug, locale),
-    getTranslations("news"),
-  ]);
-
   const postUrl = postPublicUrl(locale, slug);
 
   const isEvent = post.section === "EVENTS" && Boolean(post.eventStartDate);
@@ -121,6 +112,7 @@ export default async function NewsDetailsPage({
         author: [{ "@type": "Person", name: post.authorName }],
       };
 
+  // "<" is escaped so a title containing "</script>" can never close the tag.
   const jsonLd = (
     <script
       type="application/ld+json"
@@ -130,37 +122,19 @@ export default async function NewsDetailsPage({
 
   // Case Studies get their own layout (facts, results, quote, more cases).
   if (post.section === "CASE_STUDIES" && post.caseStudy) {
-    const related = await getOtherCaseStudies(locale, slug);
+    const related = await getOtherCaseStudies(locale, slug, 2);
     return (
-      <main>
+      <>
         {jsonLd}
         <CaseStudyDetail post={post} details={post.caseStudy} postUrl={postUrl} related={related} />
-      </main>
+      </>
     );
   }
 
   return (
-    <main>
-      {/* Serialised from DB fields, JSON.stringify only — avoids React's text-node escaping corrupting the JSON.
-          "<" is escaped so a title containing "</script>" can never close the tag. */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c") }}
-      />
-      <DetailsHero post={post} postUrl={postUrl} />
-
-      <section className="w-full bg-white pt-48 pb-64 md:pt-64 md:pb-80 xl:pt-80 xl:pb-100">
-        <Container>
-          {/* Sanitised on save (D2B-3) and again on output; wide tables get a scroll wrapper. */}
-          <div
-            className="prose-content mx-auto w-full max-w-820"
-            dangerouslySetInnerHTML={{ __html: renderPostHtml(post.content, t("tableLabel")) }}
-          />
-          <div className="mx-auto mt-32 w-full max-w-820">
-            <PostNav prev={prev} next={next} previousLabel={t("previousPost")} nextLabel={t("nextPost")} />
-          </div>
-        </Container>
-      </section>
-    </main>
+    <>
+      {jsonLd}
+      <ArticlePage post={post} postUrl={postUrl} />
+    </>
   );
 }

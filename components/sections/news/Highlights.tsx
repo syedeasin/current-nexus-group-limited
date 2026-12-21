@@ -1,45 +1,105 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import Container from "@/components/layout/Container";
+import Image from "@/components/ui/Picture";
+import Heading from "@/components/ui/Heading";
 import Reveal from "@/components/ui/Reveal";
-import NewsCarousel from "@/components/sections/news/NewsCarousel";
-import HighlightCard from "@/components/sections/news/HighlightCard";
-import { getHighlightPosts } from "@/lib/data/news";
+import SectionHeader, { SECTION_GAP } from "@/components/sections/shared/SectionHeader";
+import PostGrid from "@/components/sections/news/PostGrid";
+import PostRow from "@/components/sections/news/PostRow";
+import { postDetail } from "@/components/sections/news/PostMeta";
+import { Link } from "@/i18n/navigation";
+import { getHighlightPosts, type NewsPost } from "@/lib/data/news";
+import { postDateLabel } from "@/lib/formatDate";
+import { CARD_IMAGE_ZOOM, CARD_TITLE_TINT } from "@/lib/motion/interactions";
+import { cascade, stagger } from "@/lib/motion/timing";
 import type { NewsSectionDef } from "@/lib/news-sections";
+import { cn } from "@/lib/utils";
 
-const CARD_BASE_DELAY_MS = 160;
-const CARD_STEP_MS = 80;
-const CARD_STAGGER_CAP_MS = 400;
-
+/**
+ * Highlights of a News Room section: one large post beside a list of three
+ * (Figma "Section / Highlights"). Case studies show three equal cards instead,
+ * straight under the tabs.
+ */
 export default async function Highlights({ section }: { section: NewsSectionDef }) {
-  const [t, ts, locale] = await Promise.all([
-    getTranslations("news"),
-    getTranslations(`news.sections.${section.messageKey}`),
-    getLocale(),
-  ]);
-  const posts = await getHighlightPosts(locale, section.section);
+  const isCases = section.section === "CASE_STUDIES";
+  const [t, locale] = await Promise.all([getTranslations(`news.sections.${section.messageKey}`), getLocale()]);
+  const posts = await getHighlightPosts(locale, section.section, isCases ? 3 : 4);
+  // Without highlights, keep the tabs clear of the grey section below.
+  if (posts.length === 0) return <div aria-hidden="true" className="h-32 bg-white md:h-48" />;
 
-  if (posts.length === 0) return null;
+  if (isCases) {
+    return (
+      <section aria-label={t("highlightsHeading")} className="w-full bg-white">
+        <Container className="pt-32 pb-80 md:pt-40 lg:pb-96 xl:pt-48 xl:pb-120">
+          <h2 className="sr-only">{t("highlightsHeading")}</h2>
+          <PostGrid posts={posts} />
+        </Container>
+      </section>
+    );
+  }
 
+  const [featured, ...rest] = posts;
   return (
-    <section aria-label={ts("highlightsHeading")} className="w-full bg-white py-48 md:py-64 xl:py-100">
-      <NewsCarousel
-        heading={ts("highlightsHeading")}
-        previousLabel={t("previousHighlight")}
-        nextLabel={t("nextHighlight")}
-      >
-        {posts.map((post, index) => {
-          const delay = CARD_BASE_DELAY_MS + Math.min(index * CARD_STEP_MS, CARD_STAGGER_CAP_MS);
-          return (
-            <Reveal
-              key={post.slug}
-              as="div"
-              delay={delay}
-              className="w-[85%] shrink-0 [scroll-snap-align:start] min-[600px]:w-[60%] lg:w-[calc((100%-48px)/3)]"
-            >
-              <HighlightCard post={post} readingMinutesLabel={t("minRead", { count: post.readingMinutes })} />
-            </Reveal>
-          );
-        })}
-      </NewsCarousel>
+    <section aria-label={t("highlightsHeading")} className="w-full bg-white">
+      <Container className={cn("flex flex-col pt-64 pb-80 lg:pb-96 xl:pt-80 xl:pb-120", SECTION_GAP)}>
+        <SectionHeader heading={t("highlightsHeading")} />
+        <div className={cn("grid gap-32 md:gap-40 xl:items-start xl:gap-64 min-[90rem]:gap-80", rest.length > 0 && "xl:grid-cols-[minmax(0,682fr)_minmax(0,558fr)]")}>
+          <Reveal as="div" delay={cascade(2)}>
+            <FeaturedPost post={featured} wide={rest.length === 0} />
+          </Reveal>
+          {rest.length > 0 ? (
+            <ul className="flex flex-col gap-20 md:gap-24 xl:gap-32">
+              {rest.map((post, index) => (
+                <Reveal key={post.slug} as="li" delay={stagger(index, cascade(3))}>
+                  <PostRow post={post} />
+                </Reveal>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </Container>
     </section>
+  );
+}
+
+/** `wide`: the only highlight, so from 1280 its text sits beside the photo instead of leaving half the row empty. */
+async function FeaturedPost({ post, wide }: { post: NewsPost; wide: boolean }) {
+  const detail = await postDetail(post);
+  return (
+    <Link
+      href={`/news/${post.slug}`}
+      aria-label={post.title}
+      className={cn(
+        "group flex w-full flex-col gap-24 rounded-12 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary",
+        wide && "xl:flex-row xl:items-center xl:gap-64"
+      )}
+    >
+      <div className={cn("relative aspect-[682/384] w-full overflow-hidden rounded-12 bg-neutral-2", wide && "xl:w-[52%] xl:shrink-0")}>
+        {post.coverImage ? (
+          <Image
+            src={post.coverImage}
+            alt={post.coverImageAlt}
+            aria-hidden={post.coverImageAlt ? undefined : true}
+            fill
+            sizes="(min-width: 1280px) 682px, 92vw"
+            className={cn("object-cover", CARD_IMAGE_ZOOM)}
+          />
+        ) : null}
+      </div>
+      <div className="flex flex-col gap-12">
+        <p className="flex items-center gap-12 text-p3 font-medium tracking-[-0.5px] text-neutral-4">
+          <span>{postDateLabel(post)}</span>
+          {detail ? (
+            <>
+              <span aria-hidden="true" className="h-14 w-px bg-neutral-9" />
+              <span>{detail}</span>
+            </>
+          ) : null}
+        </p>
+        <Heading level={3} size="h5" className={cn("text-pretty text-neutral-1", CARD_TITLE_TINT)}>
+          {post.title}
+        </Heading>
+      </div>
+    </Link>
   );
 }

@@ -149,7 +149,7 @@ export default function QuotationForm({ data, productName }: { data: QuotationFo
     return (
       <section
         id="quotation"
-        className="w-full bg-white pt-48 pb-48 md:pt-64 md:pb-64 xl:pt-80 xl:pb-100"
+        className="w-full scroll-mt-56 bg-white pt-48 pb-48 xl:scroll-mt-88 md:pt-64 md:pb-64 xl:pt-80 xl:pb-100"
       >
         <Container className="flex flex-col items-center gap-48">
           <div className="mx-auto flex max-w-660 flex-col items-center gap-12 text-center">
@@ -175,7 +175,7 @@ export default function QuotationForm({ data, productName }: { data: QuotationFo
   return (
     <section
       id="quotation"
-      className="w-full bg-white pt-48 pb-48 md:pt-64 md:pb-64 xl:pt-80 xl:pb-100"
+      className="w-full scroll-mt-56 bg-white pt-48 pb-48 xl:scroll-mt-88 md:pt-64 md:pb-64 xl:pt-80 xl:pb-100"
     >
       <Container className="flex flex-col gap-48">
         <div className="mx-auto flex max-w-660 flex-col items-center gap-12 text-center">

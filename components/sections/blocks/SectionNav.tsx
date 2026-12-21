@@ -30,7 +30,7 @@ export default function SectionNav({ label, links }: { label: string; links: Sec
     const target = document.getElementById(href.slice(1));
     if (!target) return;
     event.preventDefault();
-    // Keep Lenis's own anchor handler (fixed 100px offset) from also firing.
+    // Keep Lenis's own anchor handler from also firing.
     event.stopPropagation();
     const top = target.getBoundingClientRect().top + window.scrollY;
     const headerHeight = window.matchMedia("(min-width: 1280px)").matches ? 88 : 56;

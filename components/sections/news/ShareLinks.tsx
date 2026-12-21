@@ -1,59 +1,42 @@
+import { getTranslations } from "next-intl/server";
 import { Facebook, Instagram, LinkedIn, XTwitter } from "@/components/icons/SocialIcons";
+import { cn } from "@/lib/utils";
 
-interface ShareLinksProps {
-  url: string;
-  title: string;
-  label: string;
-  ariaLabelFor: (network: string) => string;
-}
-
-/** Instagram has no public web share-intent URL for an arbitrary link, unlike the other three — this opens the Instagram homepage as the closest honest equivalent. */
+/** Instagram has no web share address for a link, so its icon opens the Instagram homepage. */
 const INSTAGRAM_HOME_URL = "https://www.instagram.com/";
 
-export default function ShareLinks({ url, title, label, ariaLabelFor }: ShareLinksProps) {
-  const encodedUrl = encodeURIComponent(url);
-  const encodedTitle = encodeURIComponent(title);
-
+/** "Share on social:" with the four networks on one line. */
+export default async function ShareLinks({ url, title, dark = false }: { url: string; title: string; dark?: boolean }) {
+  const t = await getTranslations("news");
+  const link = encodeURIComponent(url);
   const networks = [
-    {
-      name: "Facebook",
-      Icon: Facebook,
-      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-    },
-    {
-      name: "Instagram",
-      Icon: Instagram,
-      href: INSTAGRAM_HOME_URL,
-    },
-    {
-      name: "X",
-      Icon: XTwitter,
-      href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
-    },
-    {
-      name: "LinkedIn",
-      Icon: LinkedIn,
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    },
-  ] as const;
+    { name: "Facebook", Icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${link}` },
+    { name: "Instagram", Icon: Instagram, href: INSTAGRAM_HOME_URL },
+    { name: "X", Icon: XTwitter, href: `https://twitter.com/intent/tweet?url=${link}&text=${encodeURIComponent(title)}` },
+    { name: "LinkedIn", Icon: LinkedIn, href: `https://www.linkedin.com/sharing/share-offsite/?url=${link}` },
+  ];
 
   return (
-    <div className="flex flex-col gap-20">
-      <span className="text-h6 font-semibold text-white">{label}</span>
-      <div className="flex items-center gap-20">
+    <div className={cn("flex flex-wrap items-center gap-16", dark ? "text-white" : "text-neutral-1")}>
+      <span className="text-[16px] font-semibold leading-[24px] tracking-[-0.5px]">{t("shareLabel")}</span>
+      <ul className="flex items-center gap-16">
         {networks.map(({ name, Icon, href }) => (
-          <a
-            key={name}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={ariaLabelFor(name)}
-            className="text-white transition-colors duration-150 hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-          >
-            <Icon size={24} />
-          </a>
+          <li key={name} className="flex">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("shareAriaLabel", { network: name })}
+              className={cn(
+                "rounded-4 transition-colors duration-[var(--dur-fast)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary motion-reduce:transition-none",
+                dark ? "hover:text-secondary" : "hover:text-accent"
+              )}
+            >
+              <Icon size={24} />
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

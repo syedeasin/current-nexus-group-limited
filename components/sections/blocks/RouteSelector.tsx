@@ -28,7 +28,7 @@ function goToForm(goal: string, targetId: string) {
   const target = document.getElementById(targetId);
   if (!target) return;
   const lenis = getLenis();
-  if (lenis) lenis.scrollTo(target, { offset: -96 });
+  if (lenis) lenis.scrollTo(target);
   else target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 

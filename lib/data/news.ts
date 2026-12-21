@@ -39,7 +39,7 @@ export interface NewsPost {
   readingMinutes: number;
   /** Which News Room listing the post belongs to. */
   section: PostSection;
-  /** Editor-picked for its section's Highlights carousel. */
+  /** Editor-picked for its section's Highlights. */
   isHighlight: boolean;
   /** Events only — ISO dates and venue entered in the dashboard; null/"" otherwise. */
   eventStartDate: string | null;
@@ -57,11 +57,6 @@ export interface NewsPost {
   ogImage: string | null;
   noIndex: boolean;
 }
-
-/** Upper bound on the Highlights carousel. */
-const HIGHLIGHT_LIMIT = 9;
-/** When no post in a section is picked as a highlight, show this many of the latest instead. */
-const HIGHLIGHT_FALLBACK_COUNT = 4;
 
 const PUBLISHED_ORDER = [
   { publishedAt: "desc" as const },
@@ -154,41 +149,29 @@ function mapDetailRow(row: DetailRow): NewsPost {
 }
 
 /**
- * Posts for a section's Highlights carousel: the ones an editor ticked
- * "Show in Highlights" on (Dashboard → Posts → edit), newest first. If none
- * are ticked yet the carousel falls back to the latest few, so it is never
- * empty on a section that has posts.
+ * Posts for a section's Highlights: the ones an editor ticked "Show in
+ * Highlights" on (Dashboard → Posts → edit) first, then the latest others (for
+ * events, the next upcoming ones) until `limit` is reached. Highlights are
+ * large photos, so a post without a cover is left to the full list below.
  */
-export async function getHighlightPosts(
-  locale: string,
-  section: PostSection = PostSection.NEWS
-): Promise<NewsPost[]> {
+export async function getHighlightPosts(locale: string, section: PostSection, limit: number): Promise<NewsPost[]> {
   const prismaLocale = toPrismaLocale(locale);
   if (!prismaLocale) return [];
 
-  const where = { status: PostStatus.PUBLISHED, locale: prismaLocale, section };
-  const picked = await prisma.post.findMany({
-    where: { ...where, isHighlight: true },
-    orderBy: PUBLISHED_ORDER,
-    take: HIGHLIGHT_LIMIT,
-    select: listSelect,
-  });
-  const isEvents = section === PostSection.EVENTS;
-  if (picked.length > 0) return isEvents ? sortEvents(picked.map(mapListRow)) : picked.map(mapListRow);
-
-  if (isEvents) {
-    // No picks: the next upcoming events (then the most recent past ones).
+  const where = { status: PostStatus.PUBLISHED, locale: prismaLocale, section, featuredImage: { not: null } };
+  if (section === PostSection.EVENTS) {
     const all = await prisma.post.findMany({ where, orderBy: PUBLISHED_ORDER, select: listSelect });
-    return sortEvents(all.map(mapListRow)).slice(0, HIGHLIGHT_FALLBACK_COUNT);
+    const events = sortEvents(all.map(mapListRow));
+    return [...events.filter((post) => post.isHighlight), ...events.filter((post) => !post.isHighlight)].slice(0, limit);
   }
 
-  const latest = await prisma.post.findMany({
+  const rows = await prisma.post.findMany({
     where,
-    orderBy: PUBLISHED_ORDER,
-    take: HIGHLIGHT_FALLBACK_COUNT,
+    orderBy: [{ isHighlight: "desc" }, ...PUBLISHED_ORDER],
+    take: limit,
     select: listSelect,
   });
-  return latest.map(mapListRow);
+  return rows.map(mapListRow);
 }
 
 /** Latest published posts across every section — the homepage "Latest news" carousel. */
@@ -262,7 +245,7 @@ export async function getPosts(
 }
 
 /** Other published case studies, newest first — the "More case studies" row. */
-export async function getOtherCaseStudies(locale: string, excludeSlug: string, take = 3): Promise<NewsPost[]> {
+export async function getOtherCaseStudies(locale: string, excludeSlug: string, take: number): Promise<NewsPost[]> {
   const prismaLocale = toPrismaLocale(locale);
   if (!prismaLocale) return [];
   const rows = await prisma.post.findMany({
@@ -272,6 +255,23 @@ export async function getOtherCaseStudies(locale: string, excludeSlug: string, t
     select: listSelect,
   });
   return rows.map(mapListRow);
+}
+
+/** "Related articles": the newest other posts of the same section, topped up from the rest of the News Room. */
+export async function getRelatedPosts(locale: string, post: NewsPost, take = 3): Promise<NewsPost[]> {
+  const prismaLocale = toPrismaLocale(locale);
+  if (!prismaLocale) return [];
+  const rows = await prisma.post.findMany({
+    where: { status: PostStatus.PUBLISHED, locale: prismaLocale, section: post.section, slug: { not: post.slug } },
+    orderBy: PUBLISHED_ORDER,
+    take,
+    select: listSelect,
+  });
+  const related = rows.map(mapListRow);
+  if (related.length >= take) return related;
+  const taken = new Set([post.slug, ...related.map((item) => item.slug)]);
+  const latest = await getLatestPosts(locale, take + taken.size);
+  return [...related, ...latest.filter((item) => !taken.has(item.slug))].slice(0, take);
 }
 
 export interface CaseStudyHighlight {
