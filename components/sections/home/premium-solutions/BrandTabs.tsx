@@ -98,7 +98,7 @@ export default function BrandTabs({
   return (
     // Figma Row: rail beside the card from 1024 (48px apart at 1024, 64 at
     // 1280, 80 from 1440); stacked 24px apart below.
-    <div className="flex w-full flex-col items-start gap-24 lg:flex-row lg:gap-48 xl:gap-64 min-[1440px]:gap-80">
+    <div className="flex w-full flex-col items-start gap-24 lg:flex-row lg:gap-48 xl:gap-64 min-[90rem]:gap-80">
       <Reveal
         as="div"
         delay={cascade(2)}
@@ -160,10 +160,9 @@ export default function BrandTabs({
         {/* Figma Card: white, 16px radius, 1px white border; 20px padding on
             phones, 40px from 768. */}
         <div className="flex w-full flex-col rounded-16 border border-white bg-white p-20 md:p-40">
-          {/* Stacked panels: every brand shares one grid cell (col/row start 1), so
-              the container always sizes to the tallest panel and the height never
-              jumps. Only opacity + transform animate — never height or border. */}
-          <div className="grid w-full">
+          {/* Stacked panels: inactive brands are lifted out of flow, so the card
+              hugs the active brand (Figma) instead of the longest product title. */}
+          <div className="relative grid w-full">
             {brands.map((brand, index) => {
               const isActive = index === activeIndex;
 
@@ -180,7 +179,7 @@ export default function BrandTabs({
                     "col-start-1 row-start-1 flex w-full min-w-0 flex-col gap-24 transition-[opacity,transform] ease-out motion-reduce:translate-y-0 motion-reduce:transition-none",
                     isActive
                       ? "z-10 translate-y-0 opacity-100 duration-[250ms]"
-                      : "z-0 translate-y-[6px] opacity-0 duration-[200ms] pointer-events-none"
+                      : "absolute inset-x-0 top-0 z-0 translate-y-[6px] opacity-0 duration-[200ms] pointer-events-none"
                   )}
                 >
                   <Heading level={3} size="h3" className="text-neutral-1">
@@ -192,7 +191,7 @@ export default function BrandTabs({
                       (49px in the 1440 frame). */}
                   {/* -my-8/py-8 give the hover lift and focus ring room inside
                       the scroller without changing the layout. */}
-                  <div className="brand-rail-scroll -my-8 flex gap-12 overflow-x-auto py-8 md:my-0 md:grid md:py-0 md:grid-cols-3 md:gap-24 md:overflow-visible min-[1440px]:max-[1599px]:gap-49">
+                  <div className="brand-rail-scroll -my-8 flex gap-12 overflow-x-auto py-8 md:my-0 md:grid md:py-0 md:grid-cols-3 md:gap-24 md:overflow-visible min-[90rem]:gap-49 min-[100rem]:gap-24">
                     {brand.products.map((product) => (
                       <ProductCard
                         key={product.key}

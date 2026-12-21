@@ -182,7 +182,7 @@ export default function ClientStoryCard({
               </div>
             )}
 
-            <div className="flex w-full flex-col gap-20 md:gap-24 xl:max-w-[568px] min-[1440px]:max-w-[500px] min-[1600px]:max-w-[550px]">
+            <div className="flex w-full flex-col gap-20 md:gap-24 xl:max-w-[568px] min-[90rem]:max-w-[500px] min-[100rem]:max-w-[550px]">
               <figure className="m-0 flex flex-col gap-20">
                 <blockquote className="m-0">
                   <p className="text-h5 font-semibold text-white md:text-h4 lg:w-[680px] xl:w-auto">

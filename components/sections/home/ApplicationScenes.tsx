@@ -25,7 +25,8 @@ export default async function ApplicationScenes() {
       className="w-full bg-surface-2 pt-80 pb-64 lg:pt-96 xl:pt-120 xl:pb-80"
     >
       <Container>
-        <div className="flex w-full flex-col items-center gap-8">
+        {/* Figma fixes this header at 148px tall from 1280 (8px more than its text). */}
+        <div className="flex w-full flex-col items-center gap-8 xl:min-h-148">
           <Reveal as="div" delay={cascade(0)}>
             <SectionEyebrow label={t("eyebrow")} />
           </Reveal>

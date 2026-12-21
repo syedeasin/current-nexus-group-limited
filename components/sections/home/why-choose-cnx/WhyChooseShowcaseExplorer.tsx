@@ -40,7 +40,7 @@ export default function WhyChooseShowcaseExplorer({
   if (reasons.length === 0) return null;
 
   return (
-    <div className="grid gap-40 lg:grid-cols-2 lg:items-stretch lg:gap-48 xl:gap-80 min-[1440px]:gap-120">
+    <div className="grid gap-40 lg:grid-cols-2 lg:items-stretch lg:gap-48 xl:gap-80 min-[90rem]:gap-120">
       {/* Media */}
       <div className="relative h-[220px] overflow-hidden rounded-16 bg-neutral-2 md:h-[360px] lg:h-auto lg:min-h-[460px]">
         {reasons.map((reason, index) => (

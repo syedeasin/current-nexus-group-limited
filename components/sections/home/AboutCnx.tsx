@@ -28,9 +28,10 @@ export default async function AboutCnx() {
       <Container className="flex flex-col gap-60 py-64 xl:py-80">
         {/* Stacked with 48px between copy and image below 1024; side by side from 1024
             with a 48 / 64 / 80px gap at 1024 / 1280 / 1440+. */}
-        <div className="flex flex-col gap-48 lg:flex-row lg:items-start lg:gap-48 xl:gap-64 min-[1440px]:gap-80">
+        <div className="flex flex-col gap-48 lg:flex-row lg:items-start lg:gap-48 xl:gap-64 min-[90rem]:gap-80">
           {/* Left column */}
-          <div className="flex w-full min-w-0 flex-col gap-40 lg:flex-1">
+          {/* The 1280 frame shows 16px between the copy and the button, 40px elsewhere. */}
+          <div className="flex w-full min-w-0 flex-col gap-40 lg:flex-1 xl:max-[90rem]:gap-16">
             <div className="flex flex-col gap-16">
               <div className="flex flex-col gap-8">
                 <Reveal as="div" delay={cascade(0)}>

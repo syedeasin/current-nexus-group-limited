@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
@@ -7,7 +6,6 @@ import Heading from "@/components/ui/Heading";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/icons/ArrowRight";
-import ResponsiveLineBreak from "@/components/sections/home/energy-ecosystem/ResponsiveLineBreak";
 import BrandTabs from "@/components/sections/home/premium-solutions/BrandTabs";
 import { cascade } from "@/lib/motion/timing";
 import { entries, str } from "@/lib/page-content/read";
@@ -15,7 +13,6 @@ import { entries, str } from "@/lib/page-content/read";
 export default async function PremiumSolutions() {
   const t = await getTranslations("home.premiumSolutions");
   const heading = t("heading");
-  const headingLines = heading.split("\n");
 
   // Brands and each brand's products are editable lists
   // (Dashboard → Pages → Homepage → Tier 1 brand products).
@@ -44,14 +41,14 @@ export default async function PremiumSolutions() {
               <SectionEyebrow label={t("eyebrow")} tone="dark" />
             </Reveal>
             <TextReveal delay={cascade(1)}>
-              {/* Breaks after "Solutions" from 768px (Figma); phones wrap naturally. */}
-              <Heading level={2} size="h2" className="text-left text-white">
-                {headingLines.map((line, index) => (
-                  <Fragment key={index}>
-                    {index > 0 ? <ResponsiveLineBreak /> : null}
-                    {line}
-                  </Fragment>
-                ))}
+              {/* Breaks after "Solutions" from 768px (Figma); on phones the <br>
+                  is hidden and a word space takes its place. */}
+              <Heading
+                level={2}
+                size="h2"
+                className="text-left text-white max-md:[&_br]:hidden max-md:[&_span:has(+br)]:mr-[0.25em]"
+              >
+                {heading}
               </Heading>
             </TextReveal>
           </div>

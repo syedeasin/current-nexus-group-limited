@@ -68,17 +68,17 @@ const BODY_TYPE =
 const SLIDE_WIDTHS: { heading: string; body: string }[] = [
   {
     heading: "max-w-[335px] md:max-w-[640px] lg:max-w-[432px] xl:max-w-none",
-    body: "w-[calc(100%+10px)] max-w-[345px] md:w-full md:max-w-[586px] lg:max-w-[432px] xl:max-w-[441px] min-[1440px]:max-w-[456px] min-[1600px]:max-w-[500px]",
+    body: "w-[calc(100%+10px)] max-w-[345px] md:w-full md:max-w-[586px] lg:max-w-[432px] xl:max-w-[441px] min-[90rem]:max-w-[456px] min-[100rem]:max-w-[500px]",
   },
   {
     heading:
-      "max-w-[335px] md:max-w-[640px] lg:max-w-[380px] xl:max-w-[508px] min-[1440px]:max-w-[568px] min-[1600px]:max-w-[628px]",
-    body: "max-w-[335px] md:max-w-[560px] lg:max-w-[400px] xl:max-w-[483px] min-[1440px]:max-w-[540px] min-[1600px]:max-w-[560px]",
+      "max-w-[335px] md:max-w-[640px] lg:max-w-[380px] xl:max-w-[508px] min-[90rem]:max-w-[568px] min-[100rem]:max-w-[628px]",
+    body: "max-w-[335px] md:max-w-[560px] lg:max-w-[400px] xl:max-w-[483px] min-[90rem]:max-w-[540px] min-[100rem]:max-w-[560px]",
   },
   {
     heading:
-      "max-w-[335px] md:max-w-[640px] lg:max-w-[560px] xl:max-w-[636px] min-[1440px]:max-w-[712px] min-[1600px]:max-w-[788px]",
-    body: "max-w-[335px] md:max-w-[560px] lg:max-w-[400px] xl:max-w-[520px] min-[1440px]:max-w-[540px] min-[1600px]:max-w-[560px]",
+      "max-w-[335px] md:max-w-[640px] lg:max-w-[560px] xl:max-w-[636px] min-[90rem]:max-w-[712px] min-[100rem]:max-w-[788px]",
+    body: "max-w-[335px] md:max-w-[560px] lg:max-w-[400px] xl:max-w-[520px] min-[90rem]:max-w-[540px] min-[100rem]:max-w-[560px]",
   },
 ];
 

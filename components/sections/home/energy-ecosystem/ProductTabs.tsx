@@ -133,10 +133,11 @@ export default function ProductTabs({ tabs, ariaLabel }: ProductTabsProps) {
         </div>
       </Reveal>
 
-      {/* Stacked panels: all tabs share one grid cell (col/row start 1), so the
-          wrapper always sizes to the tallest panel and the height never jumps.
-          Only opacity + transform animate — never height or border. */}
-      <div className="grid w-full">
+      {/* Stacked panels crossfade in one grid cell. From 1024px Figma gives the
+          panel area a fixed height (470px, 478px in the 1600 frame), taller than
+          either tab's cards. Below that the active tab sets the height, so the
+          longer BESS titles leave no gap under the solar cards. */}
+      <div className="relative grid w-full lg:min-h-470 min-[100rem]:min-h-478">
         {tabs.map((tab, tabIndex) => {
           const isActive = tabIndex === activeIndex;
 
@@ -153,7 +154,7 @@ export default function ProductTabs({ tabs, ariaLabel }: ProductTabsProps) {
                 "col-start-1 row-start-1 w-full transition-[opacity,transform] ease-out motion-reduce:transition-none",
                 isActive
                   ? "z-10 opacity-100 duration-[250ms]"
-                  : "z-0 pointer-events-none opacity-0 duration-[200ms]",
+                  : "z-0 pointer-events-none opacity-0 duration-[200ms] max-lg:absolute max-lg:inset-x-0 max-lg:top-0",
                 !reducedMotion && !isActive && "translate-y-[6px]"
               )}
             >

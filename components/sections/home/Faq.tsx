@@ -41,8 +41,9 @@ export default async function Faq() {
   };
 
   return (
-    // Figma Section / FAQ: 64/80 at 375 and 768, 64/96 at 1024, 80/120 from 1280.
-    <section aria-label={t("heading").replace(/\n/g, " ")} className="w-full bg-white pt-64 pb-80 lg:pb-96 xl:pt-80 xl:pb-120">
+    // Figma Section / FAQ: 64/80 at 375 and 768, 64/96 at 1024, 80/120 from 1440.
+    // The 1280 frame leaves 68px under the list (its row is 52px shorter than the questions).
+    <section aria-label={t("heading").replace(/\n/g, " ")} className="w-full bg-white pt-64 pb-80 lg:pb-96 xl:pt-80 xl:pb-120 xl:max-[90rem]:pb-68">
       {/* JSON.stringify only (no HTML) — avoids React's default text-node escaping corrupting the JSON. "<" is escaped so admin-edited copy can never close the script tag. */}
       <script
         type="application/ld+json"

@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Image from "@/components/ui/Picture";
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/layout/Container";
@@ -8,14 +7,12 @@ import Parallax from "@/components/motion/Parallax";
 import Heading from "@/components/ui/Heading";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import ProductTabs from "@/components/sections/home/energy-ecosystem/ProductTabs";
-import ResponsiveLineBreak from "@/components/sections/home/energy-ecosystem/ResponsiveLineBreak";
 import { cascade, PARALLAX_DISTANCE_PX } from "@/lib/motion/timing";
 import { entries, str } from "@/lib/page-content/read";
 
 export default async function EnergyEcosystem() {
   const t = await getTranslations("home.ecosystem");
   const heading = t("heading");
-  const headingLines = heading.split("\n");
 
   // Tabs are fixed (Solar Panels / BESS); each tab's products are an editable
   // list (Dashboard → Pages → Homepage → Manufacturing products).
@@ -57,15 +54,15 @@ export default async function EnergyEcosystem() {
             <SectionEyebrow label={t("eyebrow")} tone="light" />
           </Reveal>
           <TextReveal delay={cascade(1)}>
-            {/* The heading breaks after "Integrated" from 768px (Figma 768/1024/
-                1280+); phones wrap naturally. */}
-            <Heading level={2} size="h2" className="text-center text-text-heading">
-              {headingLines.map((line, index) => (
-                <Fragment key={index}>
-                  {index > 0 ? <ResponsiveLineBreak /> : null}
-                  {line}
-                </Fragment>
-              ))}
+            {/* A plain string, so TextReveal splits it the same way on the server
+                and the client. Its "\n" becomes a <br> that applies from 768px;
+                on phones the break is hidden and a word space takes its place. */}
+            <Heading
+              level={2}
+              size="h2"
+              className="text-center text-text-heading max-md:[&_br]:hidden max-md:[&_span:has(+br)]:mr-[0.25em]"
+            >
+              {heading}
             </Heading>
           </TextReveal>
         </div>

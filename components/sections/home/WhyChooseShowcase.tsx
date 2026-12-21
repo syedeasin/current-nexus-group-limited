@@ -40,13 +40,13 @@ export default async function WhyChooseShowcase() {
     <section aria-label={t("heading")} className="w-full bg-neutral-1">
       <Container className="flex flex-col gap-48 py-80 lg:py-96 xl:py-120">
         {/* Row 1: same two columns as row 2 from 1024px (gaps 48 / 80 / 120). */}
-        <div className="grid gap-24 lg:grid-cols-2 lg:items-end lg:gap-48 xl:gap-80 min-[1440px]:gap-120">
+        <div className="grid gap-24 lg:grid-cols-2 lg:items-end lg:gap-48 xl:gap-80 min-[90rem]:gap-120">
           <div className="flex flex-col gap-8">
             <Reveal as="div" delay={cascade(0)}>
               <SectionEyebrow label={t("eyebrow")} tone="dark" />
             </Reveal>
             <TextReveal delay={cascade(1)}>
-              <Heading level={2} size="h2" className="text-[28px] leading-[36px] text-white md:text-h2">
+              <Heading level={2} size="h2" className="text-white">
                 {headingHead}
                 {headingTail && (
                   <>
