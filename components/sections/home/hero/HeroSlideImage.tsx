@@ -6,14 +6,12 @@ const DESKTOP_MEDIA = "(min-width: 1024px)";
 const MOBILE_MEDIA = "(max-width: 1023.98px)";
 
 /**
- * Rendered photo widths, from the Figma frames:
- * - < 768: a 780px square, centred (Mobile 375).
- * - 768–1023: an 860px square, centred (Tablet 768).
- * - 1024–1279: 16:9 photo covering a 620px-tall banner, ~1103px wide (Tablet 1024).
- * - >= 1280: 16:9 photo filling the full width (Laptop / Desktop).
+ * Rendered photo widths. The hero is one screen tall and the photo covers it,
+ * so its width follows whichever side is longer: a square photo below 1024px,
+ * a 16:9 one from there.
  */
-const MOBILE_SIZES = "(min-width: 768px) 860px, 780px";
-const DESKTOP_SIZES = "(min-width: 1280px) 100vw, 1104px";
+const MOBILE_SIZES = "max(100vw, 100vh)";
+const DESKTOP_SIZES = "max(100vw, 178vh)";
 
 /** Full-width hero photos get the top encoding quality, like the Picture component. */
 const QUALITY = 90;
@@ -33,8 +31,8 @@ interface HeroSlideImageProps {
  * matching the screen is ever downloaded.
  *
  * Crop per width, from Figma: centred below 1024, right-aligned between 1024
- * and 1279 (the 16:9 photo is wider than the 620px banner, Figma offsets it
- * -79px so its right edge meets the frame), centred again from 1280.
+ * and 1279 (the 16:9 photo is wider than the banner and its right edge meets
+ * the frame), centred again from 1280.
  */
 export default function HeroSlideImage({ desktop, mobile, priority = false }: HeroSlideImageProps) {
   const common = { alt: "", fill: true, quality: QUALITY } as const;

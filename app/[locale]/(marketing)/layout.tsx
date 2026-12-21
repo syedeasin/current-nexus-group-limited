@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Navbar from "@/components/layout/nav/Navbar";
+import TopBar from "@/components/layout/nav/TopBar";
 import { getTranslations } from "next-intl/server";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/layout/CookieConsent";
@@ -53,7 +54,7 @@ export default async function MarketingLayout({
 
   return (
     <LinkAvailabilityProvider hidden={[...hidden]} publishedDetailPaths={publishedDetailPaths}>
-      <Navbar navItems={navItems} />
+      <Navbar navItems={navItems} topBar={<TopBar />} />
       <main className="flex-1">{children}</main>
       <Footer solutions={solutions} manufacturing={manufacturing} brands={brands} hidden={hidden} />
       <CookieConsent

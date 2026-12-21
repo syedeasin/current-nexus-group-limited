@@ -557,6 +557,14 @@
       "backgroundImage": "/images/client/cta/cta-1.webp"
     }
   },
+  "topBar": {
+    "show": "true",
+    "tag": "News",
+    "message": "CNX strengthens solar, inverter and BESS supply network",
+    "cta": "Read more",
+    "href": "/news/cnx-strengthens-solar-inverter-and-bess-supply-network",
+    "whatsapp": "WhatsApp sales"
+  },
   "nav": {
     "contact": "Contact us",
     "search": "Search",

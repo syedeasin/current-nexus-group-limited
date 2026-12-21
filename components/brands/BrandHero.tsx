@@ -58,7 +58,7 @@ export default function BrandHero({ eyebrow, heading, body, backgroundImage, pri
         style={{ background: "linear-gradient(to top, rgba(10,13,27,0) 0%, rgba(10,13,27,0.5) 96.876%)" }}
       />
 
-      <Container className="relative z-10 flex min-h-460 flex-col justify-center pt-120 pb-64 md:min-h-560 xl:h-660 xl:pt-88 xl:pb-0">
+      <Container className="relative z-10 flex min-h-460 flex-col justify-center pt-120 pb-64 md:min-h-560 xl:h-660 xl:pt-128 xl:pb-0">
         <div className="flex max-w-820 flex-col gap-32">
           <div className="flex flex-col gap-12">
             <Reveal as="div" delay={0}>

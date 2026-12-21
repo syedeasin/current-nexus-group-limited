@@ -41,7 +41,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       role="search"
       aria-hidden={!isOpen}
       className={cn(
-        "absolute left-0 right-0 top-56 z-40 xl:top-88",
+        "absolute left-0 right-0 top-full z-40",
         "border-b border-neutral-10 bg-white",
         "transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none",
         isOpen ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-8 opacity-0"

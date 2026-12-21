@@ -11,7 +11,7 @@
       "nextSlide": "Next slide",
       "slides": {
         "solar750w": {
-          "heading": "Reduce your LCOE, boost your ROI",
+          "heading": "Reduce your LCOE,\nboost your ROI",
           "body": "Using 750W+ high Bifaciality HJT solar modules reduces BOS and boosts\npower generation yield, enhancing project returns.",
           "cta": "Inquiry 750W+",
           "ctaHref": "/manufacturing/solar-panels",
@@ -557,6 +557,14 @@
       },
       "backgroundImage": "/images/client/cta/cta-1.webp"
     }
+  },
+  "topBar": {
+    "show": "true",
+    "tag": "News",
+    "message": "CNX strengthens solar, inverter and BESS supply network",
+    "cta": "Read more",
+    "href": "/news/cnx-strengthens-solar-inverter-and-bess-supply-network",
+    "whatsapp": "WhatsApp sales"
   },
   "nav": {
     "contact": "Contact us",

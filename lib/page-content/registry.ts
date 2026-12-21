@@ -312,7 +312,15 @@ export const PAGES: PageDef[] = [
     group: "Site-wide",
     href: null,
     description: "Menu labels in the header and mega menu. Page links added in Manufacturing / Solutions use their own menu labels.",
-    sections: [{ id: "nav", label: "Menu labels", path: "nav" }],
+    sections: [
+      { id: "nav", label: "Menu labels", path: "nav" },
+      {
+        id: "topBar",
+        label: "Top bar",
+        path: "topBar",
+        description: "News line above the header on desktop. Turn “Show” off to hide it. The email and WhatsApp number come from Footer → Contact info.",
+      },
+    ],
   },
   {
     key: "footer",

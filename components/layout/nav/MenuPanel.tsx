@@ -210,7 +210,7 @@ export default function MenuPanel({ item, panelId, isOpen, pathname, onClose }: 
       aria-hidden={!isOpen}
       onKeyDown={handlePanelKeyDown}
       className={cn(
-        "absolute left-0 right-0 top-88 z-40 hidden xl:block",
+        "absolute left-0 right-0 top-full z-40 hidden xl:block",
         // No top border: the header's 1px bottom border already draws the seam.
         // A soft downward shadow separates the panel from the page content below.
         "bg-white shadow-[0_20px_28px_-16px_rgba(10,13,27,0.16)]",

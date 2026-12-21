@@ -13,6 +13,8 @@ export const siteConfig = {
     email: "info@CurrentNexus.com",
     /** Hidden while empty (client, revision 1213: "the phone section is temporarily hidden"). */
     phone: "",
+    /** Sales WhatsApp in the top bar, with country code. Hidden while empty. */
+    whatsapp: "",
   },
   /**
    * Default footer social profiles — Dashboard → Pages → Footer → Social links

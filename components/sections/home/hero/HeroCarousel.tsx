@@ -240,11 +240,12 @@ export default function HeroCarousel({
       onKeyDown={handleKeyDown}
       onTouchStart={(event) => setTouchStartX(event.touches[0].clientX)}
       onTouchEnd={handleTouchEnd}
-      // Figma frame heights (header included, it floats over the photo):
-      // 780 (375) · 860 (768) · 620 (1024) · 720 / 810 / 900 (1280 / 1440 /
-      // 1600) — the last three are the 16:9 photo at full width, so 56.25vw.
+      // Exactly one screen tall, header included (it floats over the photo).
+      // `svh` is the height with the phone's browser bars showing, so the dots
+      // are never cut off. The minimum keeps the copy whole on very short
+      // screens; the maximum stops the photo towering on portrait monitors.
       className={cn(
-        "relative h-780 w-full overflow-hidden bg-neutral-1 md:h-860 lg:h-620 xl:h-[56.25vw]",
+        "relative h-svh min-h-480 w-full overflow-hidden bg-neutral-1 md:min-h-520 xl:min-h-600 xl:max-h-[75vw]",
         HERO_HEADER_OFFSET
       )}
     >
@@ -304,17 +305,19 @@ export default function HeroCarousel({
             {slides.map((slide, slideIndex) => {
               const current = slideIndex === index;
               const widths = SLIDE_WIDTHS[Math.min(slideIndex, SLIDE_WIDTHS.length - 1)];
+              // Short laptop screens (up to 700px tall) use tighter gaps so the
+              // longest slide still clears the header and the foot of the photo.
               return (
                 <div
                   key={slide.id}
                   inert={!current}
                   aria-hidden={!current}
                   className={cn(
-                    "col-start-1 row-start-1 flex w-full flex-col items-center gap-24 self-start text-center transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none md:gap-28 lg:items-start lg:gap-32 lg:self-center lg:text-left xl:gap-40",
+                    "col-start-1 row-start-1 flex w-full flex-col items-center gap-24 self-start text-center transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none md:gap-28 lg:items-start lg:gap-32 lg:self-center lg:text-left xl:gap-40 [@media(min-width:80rem)_and_(max-height:43.75rem)]:gap-24",
                     current ? "translate-y-0 opacity-100 delay-200" : "translate-y-12 opacity-0"
                   )}
                 >
-                  <div className="flex w-full flex-col items-center gap-12 md:gap-16 lg:items-start xl:gap-20">
+                  <div className="flex w-full flex-col items-center gap-12 md:gap-16 lg:items-start xl:gap-20 [@media(min-width:80rem)_and_(max-height:43.75rem)]:gap-12">
                     {/* Only the first slide is the page's h1; the others are h2 at the same size. */}
                     <Heading level={slideIndex === 0 ? 1 : 2} size="h1" className={cn(HEADING_TYPE, widths.heading)}>
                       {slide.heading}
@@ -322,7 +325,7 @@ export default function HeroCarousel({
                     <p className={cn(BODY_TYPE, widths.body)}>{slide.body}</p>
                   </div>
 
-                  <div className="flex flex-col items-center gap-32 lg:items-start">
+                  <div className="flex flex-col items-center gap-32 lg:items-start [@media(min-width:80rem)_and_(max-height:43.75rem)]:gap-24">
                     {/* Figma Button / Primary: M (48px) on mobile, L (60px) from 768. */}
                     <Button
                       href={slide.ctaHref}

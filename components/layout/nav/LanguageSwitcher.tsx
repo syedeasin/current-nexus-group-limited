@@ -12,11 +12,8 @@ const LOCALE_NAMES: Record<Locale, string> = {
   fr: "Français",
 };
 
-interface LanguageSwitcherProps {
-  isTransparent: boolean;
-}
-
-export default function LanguageSwitcher({ isTransparent }: LanguageSwitcherProps) {
+/** Language menu in the desktop top bar (Figma: Top bar → Item / Language). */
+export default function LanguageSwitcher() {
   const t = useTranslations("nav");
   const { locale, locales, selectLocale } = useLocaleSwitch();
   const menuId = useId();
@@ -53,20 +50,20 @@ export default function LanguageSwitcher({ isTransparent }: LanguageSwitcherProp
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        aria-label={t("changeLanguage")}
+        aria-label={`${LOCALE_NAMES[locale]}, ${t("changeLanguage")}`}
         aria-haspopup="true"
         aria-expanded={isOpen}
         aria-controls={menuId}
         onClick={() => setIsOpen((value) => !value)}
-        className={cn(
-          "flex items-center gap-4 rounded-full py-12 pl-14 pr-8 transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2",
-          isTransparent ? "text-white hover:text-secondary" : "text-neutral-1 hover:text-secondary"
-        )}
+        className="flex h-40 items-center gap-6 whitespace-nowrap rounded-4 text-p4 tracking-[-0.5px] text-white transition-colors duration-150 hover:text-secondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary"
       >
-        <Globe size={20} />
-        <span className="text-p3">{locale.toUpperCase()}</span>
-        <ChevronDown size={20} className={cn("transition-transform duration-200", isOpen && "rotate-180")} />
+        <Globe size={16} className="shrink-0 opacity-88" aria-hidden="true" />
+        <span>{LOCALE_NAMES[locale]}</span>
+        <ChevronDown
+          size={16}
+          aria-hidden="true"
+          className={cn("shrink-0 opacity-72 transition-transform duration-200 motion-reduce:transition-none", isOpen && "rotate-180")}
+        />
       </button>
 
       <div
@@ -88,7 +85,7 @@ export default function LanguageSwitcher({ isTransparent }: LanguageSwitcherProp
             aria-checked={locale === code}
             onClick={() => handleSelect(code)}
             className={cn(
-              "flex w-full items-center gap-8 px-16 py-8 text-p3 text-neutral-1 transition-colors hover:bg-neutral-10",
+              "flex w-full items-center gap-8 tracking-normal px-16 py-8 text-p3 text-neutral-1 transition-colors hover:bg-neutral-10",
               locale === code && "font-medium text-secondary"
             )}
           >

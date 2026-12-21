@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Search } from "lucide-react";
@@ -9,7 +9,6 @@ import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 import MobileDrawer from "./MobileDrawer";
 import MenuPanel from "./MenuPanel";
-import LanguageSwitcher from "./LanguageSwitcher";
 import SearchOverlay from "./SearchOverlay";
 import Logo from "./Logo";
 import { cn } from "@/lib/utils";
@@ -17,7 +16,13 @@ import { NAV_ITEMS, type NavItem } from "@/config/nav.config";
 import { useMenuState } from "@/src/hooks/useMenuState";
 import { useHeaderScroll } from "@/src/hooks/useHeaderScroll";
 
-export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] }) {
+interface NavbarProps {
+  navItems?: NavItem[];
+  /** 40px bar above the menu row on desktop (<TopBar>, rendered on the server). */
+  topBar?: ReactNode;
+}
+
+export default function Navbar({ navItems = NAV_ITEMS, topBar }: NavbarProps) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement | null>(null);
@@ -38,6 +43,18 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
   useEffect(() => {
     document.documentElement.dataset.header = barShown ? "shown" : "hidden";
   }, [barShown]);
+
+  // The top bar belongs to the top of the page: once the header is fixed it
+  // scrolls off with the page and only the 88px menu row stays. The offset is
+  // written straight to the element so scrolling never re-renders the header.
+  useEffect(() => {
+    function syncTopBar() {
+      headerRef.current?.style.setProperty("--page-scroll", `${-Math.max(0, Math.min(window.scrollY, 40))}px`);
+    }
+    syncTopBar();
+    window.addEventListener("scroll", syncTopBar, { passive: true });
+    return () => window.removeEventListener("scroll", syncTopBar);
+  }, [pathname]);
 
   function handleHoverItem(key: string) {
     setIsSearchOpen(false);
@@ -94,10 +111,10 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
                 : "cubic-bezier(0.33, 1, 0.68, 1), ease-out, ease-out, ease-out, ease-out",
             }}
             className={cn(
-                "inset-x-0 top-0 z-50 h-56 xl:h-88 transform-gpu will-change-transform motion-reduce:transition-none",
+                "inset-x-0 z-50 transform-gpu will-change-transform motion-reduce:transition-none",
                 // Over the hero: absolute, so it scrolls away with the section (not sticky).
                 // Past the hero: fixed, with the hide-on-down / show-on-up behavior.
-                isTransparent ? "absolute" : "fixed",
+                isTransparent ? "absolute top-0" : "fixed top-0 xl:top-[var(--page-scroll,0px)]",
                 hidden ? "-translate-y-full" : "translate-y-0",
                 isTransparent
                     ? "bg-transparent text-white"
@@ -110,13 +127,15 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
                     "shadow-[0_4px_12px_-6px_rgba(10,13,27,0.10)]"
             )}
         >
+          {topBar}
+
           {/* ডেস্কটপ রো */}
           {/* Desktop row uses the Figma header gutter (--header-gutter: 100 at 1280,
               120 at 1440, 140 at 1600), capped at the 1320 content width, so the
               content column matches the Figma header frames. Gaps step up at
               1400/1500 for the nav; the search and contact buttons step to
               48px / 24px padding at 1440 (min-[90rem]). */}
-          <div className="mx-auto hidden h-full w-full max-w-[calc(var(--container-max)+var(--header-gutter)*2)] items-center justify-between gap-8 px-[var(--header-gutter)] py-20 min-[1400px]:gap-16 min-[1500px]:gap-24 xl:flex">
+          <div className="mx-auto hidden h-88 w-full max-w-[calc(var(--container-max)+var(--header-gutter)*2)] items-center justify-between gap-8 px-[var(--header-gutter)] py-20 min-[1400px]:gap-16 min-[1500px]:gap-24 xl:flex">
             <Link href="/" className="shrink-0">
               <Logo isTransparent={isTransparent} width={129} height={32} className="h-32 w-129" />
             </Link>
@@ -151,8 +170,6 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
                 <span className="whitespace-nowrap">{t("contact")}</span>
                 <ArrowRight size={20} />
               </Link>
-
-              <LanguageSwitcher isTransparent={isTransparent} />
             </div>
           </div>
 
@@ -184,7 +201,7 @@ export default function Navbar({ navItems = NAV_ITEMS }: { navItems?: NavItem[] 
         <MobileDrawer items={navItems} isOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} triggerRef={mobileTriggerRef} />
 
         {/* স্পেসার - হেডারের উচ্চতা অনুযায়ী (হিরো পেজে HeroCarousel এর negative margin এটা ক্যান্সেল করে) */}
-        <div className="h-56 xl:h-88" />
+        <div className="h-56 xl:h-128" />
       </>
   );
 }
