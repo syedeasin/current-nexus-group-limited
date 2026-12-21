@@ -32,9 +32,21 @@ export type BlockKind =
   | "trust"
   | "inquiry"
   | "sectionNav"
-  | "formats"
   | "table"
-  | "textMedia";
+  | "textMedia"
+  // BC / HJT / TOPCon pages (Figma Template B)
+  | "productHero"
+  | "formats"
+  | "technologyDark"
+  | "technologyLight"
+  | "technologyPhotos"
+  | "applicationCarousel"
+  | "applicationList"
+  | "applicationRows"
+  | "documents"
+  | "documentsTall"
+  | "centeredFaq"
+  | "relatedCards";
 
 export interface BlockSectionDef {
   /** Message key under the page, also the section's anchor id (#inquiry). */
@@ -79,6 +91,16 @@ const SECTION_NAV: BlockSectionDef = {
   description: "Links to the sections below; each Link points at a section id (#formats, #faq, #inquiry …).",
 };
 const RELATED: BlockSectionDef = { id: "related", kind: "products", label: "Related products and services" };
+const PRODUCT_HERO: BlockSectionDef = { id: "hero", kind: "productHero", label: "Banner", description: "Words between **two stars** are shown bold, here and in the other texts of this page." };
+const FORMATS_HELP =
+  "“Module drawing” is the small drawing of the format: width x height x cell rows, for example 87x167x22. Leave it empty for no drawing.";
+const CENTERED_FAQ: BlockSectionDef = {
+  id: "faq",
+  kind: "centeredFaq",
+  label: "FAQ",
+  description: "The intro, the three check points and the inquiry card come from Homepage → FAQ.",
+};
+const RELATED_CARDS: BlockSectionDef = { id: "related", kind: "relatedCards", label: "Related products and services" };
 const productInquiry = (label: string): BlockSectionDef => ({
   id: "inquiry",
   kind: "inquiry",
@@ -94,15 +116,16 @@ const SOLAR_PANEL_PAGES: BlockPageDef[] = [
     href: "/manufacturing/solar-panels/bc",
     description: "Manufacturing → Solar Panels → Back-Contact. Sample and quote requests arrive in Dashboard → Inquiries.",
     sections: [
-      HERO,
+      PRODUCT_HERO,
       SECTION_NAV,
-      { id: "formats", kind: "formats", label: "Module formats" },
-      { id: "technology", kind: "features", label: "How back-contact cells affect module design" },
-      { id: "applications", kind: "rows", label: "Applications in Japan and Europe" },
-      { id: "documents", kind: "textMedia", label: "Technical documents and samples" },
-      FAQ,
-      RELATED,
+      { id: "formats", kind: "formats", label: "Module formats", description: FORMATS_HELP },
+      { id: "technology", kind: "technologyDark", label: "How back-contact cells affect module design" },
+      { id: "applications", kind: "applicationCarousel", label: "Applications in Japan and Europe" },
+      { id: "documents", kind: "documents", label: "Technical documents and samples" },
+      CENTERED_FAQ,
+      RELATED_CARDS,
       productInquiry("Sample / project quote form"),
+      CTA,
     ],
   },
   {
@@ -112,15 +135,16 @@ const SOLAR_PANEL_PAGES: BlockPageDef[] = [
     href: "/manufacturing/solar-panels/hjt",
     description: "Manufacturing → Solar Panels → HJT. Project review requests arrive in Dashboard → Inquiries.",
     sections: [
-      HERO,
+      PRODUCT_HERO,
       SECTION_NAV,
-      { id: "formats", kind: "formats", label: "Half-cell and multi-cut formats" },
-      { id: "technology", kind: "list", label: "How HJT performance fits the site" },
-      { id: "applications", kind: "rows", label: "Applications in Europe, Japan and Australia" },
-      { id: "documents", kind: "textMedia", label: "Technical documents and quality records" },
-      FAQ,
-      RELATED,
+      { id: "formats", kind: "formats", label: "Half-cell and multi-cut formats", description: FORMATS_HELP },
+      { id: "technology", kind: "technologyLight", label: "How HJT performance fits the site" },
+      { id: "applications", kind: "applicationList", label: "Applications in Europe, Japan and Australia" },
+      { id: "documents", kind: "documentsTall", label: "Technical documents and quality records" },
+      CENTERED_FAQ,
+      RELATED_CARDS,
       productInquiry("HJT project review form"),
+      CTA,
     ],
   },
   {
@@ -130,15 +154,16 @@ const SOLAR_PANEL_PAGES: BlockPageDef[] = [
     href: "/manufacturing/solar-panels/topcon",
     description: "Manufacturing → Solar Panels → TOPCon. Datasheet and quote requests arrive in Dashboard → Inquiries.",
     sections: [
-      HERO,
+      PRODUCT_HERO,
       SECTION_NAV,
-      { id: "formats", kind: "formats", label: "TOPCon module formats" },
-      { id: "technology", kind: "features", label: "How TOPCon technology works" },
-      { id: "applications", kind: "rows", label: "Applications by market" },
-      { id: "documents", kind: "textMedia", label: "Technical documents and project review" },
-      FAQ,
-      RELATED,
+      { id: "formats", kind: "formats", label: "TOPCon module formats", description: FORMATS_HELP },
+      { id: "technology", kind: "technologyPhotos", label: "How TOPCon technology works" },
+      { id: "applications", kind: "applicationRows", label: "Applications by market" },
+      { id: "documents", kind: "documents", label: "Technical documents and project review" },
+      CENTERED_FAQ,
+      RELATED_CARDS,
       productInquiry("Datasheet and quote form"),
+      CTA,
     ],
   },
   {

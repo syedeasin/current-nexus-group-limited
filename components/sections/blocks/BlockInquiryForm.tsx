@@ -6,10 +6,10 @@ import { CheckCircle2, CircleCheck } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
-import TextReveal from "@/components/motion/TextReveal";
-import Heading from "@/components/ui/Heading";
-import SectionEyebrow from "@/components/ui/SectionEyebrow";
-import TopHeavyText from "@/components/ui/TopHeavyText";
+import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
+import { CAPTION_TEXT } from "@/components/ui/RichText";
+import { ArrowRight } from "@/components/icons/ArrowRight";
+import SectionHeader, { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
 import { Field, FieldControl } from "@/components/sections/contact/FormFields";
 import { INQUIRY_PREFILL_EVENT } from "@/components/sections/blocks/RouteSelector";
 import { submitBlockInquiry, type ContactErrorKey, type ContactFieldError } from "@/lib/inquiries/actions";
@@ -110,27 +110,11 @@ export default function BlockInquiryForm({
 
   return (
     <section id={sectionId} aria-label={heading} className={cn("w-full scroll-mt-96", tone === "white" ? "bg-white" : "bg-surface-2")}>
-      <Container className="grid gap-40 py-64 md:py-80 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-80 xl:py-120">
+      <Container className={cn("grid gap-32 md:gap-40 lg:grid-cols-[minmax(0,588fr)_minmax(0,652fr)] lg:gap-48 xl:gap-80", SECTION_PADDING)}>
         <div className="flex flex-col gap-24 lg:sticky lg:top-120 lg:self-start">
-          <div className="flex flex-col gap-12">
-            {str(data, "eyebrow") ? (
-              <Reveal as="div" delay={cascade(0)}>
-                <SectionEyebrow label={str(data, "eyebrow")} />
-              </Reveal>
-            ) : null}
-            <TextReveal delay={cascade(1)}>
-              <Heading level={2} size="h2" className="text-balance">
-                {heading}
-              </Heading>
-            </TextReveal>
-          </div>
-          {str(data, "body") ? (
-            <Reveal as="div" delay={cascade(2)}>
-              <TopHeavyText className="text-p3 text-neutral-3">{str(data, "body")}</TopHeavyText>
-            </Reveal>
-          ) : null}
+          <SectionHeader eyebrow={str(data, "eyebrow")} heading={heading} intro={str(data, "body")} introClassName="lg:max-w-535" />
           {checklist.length > 0 ? (
-            <Reveal as="div" delay={cascade(3)} className={cn("flex flex-col gap-16 rounded-20 border border-neutral-10 p-24", tone === "white" ? "bg-surface-2" : "bg-white")}>
+            <Reveal as="div" delay={cascade(3)} className={cn("flex flex-col gap-16 rounded-16 p-24", tone === "white" ? "bg-surface-2" : "bg-white")}>
               {str(data, "checklistTitle") ? <h3 className="text-h6 font-semibold text-neutral-1">{str(data, "checklistTitle")}</h3> : null}
               <ul className="flex flex-col gap-12">
                 {checklist.map((item) => (
@@ -146,7 +130,7 @@ export default function BlockInquiryForm({
         </div>
 
         {sent ? (
-          <div role="status" className={cn("flex flex-col items-start gap-16 self-start rounded-24 border border-neutral-10 p-32 md:p-48", tone === "white" ? "bg-surface-2" : "bg-white")}>
+          <div role="status" className={cn("flex flex-col items-start gap-16 self-start rounded-16 p-24 xl:p-32", tone === "white" ? "bg-surface-2" : "bg-white")}>
             <span className="flex size-56 items-center justify-center rounded-full bg-success/10 text-success">
               <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
             </span>
@@ -161,33 +145,33 @@ export default function BlockInquiryForm({
             </button>
           </div>
         ) : (
-          <form ref={formRef} onSubmit={handleSubmit} noValidate className={cn("relative self-start rounded-24 border border-neutral-10 p-24 md:p-40 xl:p-48", tone === "white" ? "bg-surface-2" : "bg-white")}>
-            {str(data, "formTitle") ? <h3 className="mb-8 text-h5 font-semibold text-neutral-1">{str(data, "formTitle")}</h3> : null}
-            <p className="text-p4 text-neutral-5">{t("requiredNote")}</p>
+          <form ref={formRef} onSubmit={handleSubmit} noValidate className={cn("relative min-w-0 self-start rounded-16 p-20 md:p-24 xl:p-32", tone === "white" ? "bg-surface-2" : "bg-white")}>
+            {str(data, "formTitle") ? <h3 className="mb-24 text-h5 font-semibold text-neutral-1">{str(data, "formTitle")}</h3> : null}
+            <p className="sr-only">{t("requiredNote")}</p>
 
             {bannerError && (
-              <p role="alert" className="mt-20 rounded-12 border border-error/30 bg-error/5 px-16 py-12 text-p4 text-error">
+              <p role="alert" className="mb-24 rounded-8 border border-error/30 bg-error/5 px-16 py-12 text-p4 text-error">
                 {bannerError}
               </p>
             )}
 
-            <div className="mt-24 grid gap-20 md:grid-cols-2">
+            <div className="grid gap-x-16 gap-y-24 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-x-24">
               {fields.map((field) => (
                 <Field
                   key={field.id}
                   id={`${idPrefix}-${field.id}`}
                   label={field.label}
                   required={field.required}
-                  hint={field.type === "file" ? t("fileHint") : undefined}
                   error={err(field.id)}
                   className={cn(
-                    field.fullWidth || field.type === "file" ? "md:col-span-2" : "",
-                    "rounded-12 transition-shadow duration-300",
+                    field.fullWidth || field.type === "file" ? "col-span-full" : "",
+                    "min-w-0 rounded-8 [&>label]:tracking-[-0.5px] [&>label]:text-neutral-1 transition-shadow duration-300",
                     highlight === field.id && "shadow-[0_0_0_4px_rgba(213,172,93,0.4)]"
                   )}
                 >
                   <FieldControl
                     field={field}
+                    compact
                     idPrefix={idPrefix}
                     invalid={Boolean(err(field.id))}
                     describedBy={err(field.id) ? `${idPrefix}-${field.id}-error` : undefined}
@@ -203,18 +187,15 @@ export default function BlockInquiryForm({
             </div>
             <input type="hidden" name="sourcePath" value={pathname} />
 
-            <button
-              type="submit"
-              disabled={pending}
-              className="mt-32 inline-flex h-60 w-full items-center justify-center gap-8 rounded-full bg-secondary px-32 text-btn-lg font-semibold text-neutral-1 transition-colors duration-200 hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-            >
+            <Button type="submit" disabled={pending} className="mt-24 w-full px-12 whitespace-nowrap min-[481px]:w-fit min-[481px]:px-24">
               {pending ? t("sending") : str(data, "submitLabel") || t("submit")}
-            </button>
+              <ArrowRight size={BUTTON_ICON_SIZE} />
+            </Button>
             {str(data, "privacy") ? (
-              <p className="mt-16 text-p4 text-neutral-5">
+              <p className={cn(CAPTION_TEXT, "mt-24 text-neutral-1")}>
                 {str(data, "privacy")}{" "}
                 {str(data, "privacyLinkLabel") && str(data, "privacyHref") ? (
-                  <Link href={str(data, "privacyHref")} className="font-medium text-neutral-2 underline underline-offset-4 hover:text-primary">
+                  <Link href={str(data, "privacyHref")} className="underline underline-offset-4 hover:text-primary">
                     {str(data, "privacyLinkLabel")}
                   </Link>
                 ) : null}

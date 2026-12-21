@@ -389,17 +389,32 @@
       "logo": "/images/home/client-story/lux-enecore-logomark.svg",
       "photo": "/images/client/home/case-study.webp",
       "gallery": {
-        "photo2": { "image": "/images/client/home/scene-utility.webp" },
-        "photo3": { "image": "/images/client/solutions/hub-hero-hd.webp" },
-        "photo4": { "image": "/images/client/why-choose/epc-financing.webp" }
+        "photo2": {
+          "image": "/images/client/home/scene-utility.webp"
+        },
+        "photo3": {
+          "image": "/images/client/solutions/hub-hero-hd.webp"
+        },
+        "photo4": {
+          "image": "/images/client/why-choose/epc-financing.webp"
+        }
       },
       "galleryLabel": "Project photos",
       "photoLabel": "Show project photo {index}",
       "quoteHighlights": "locally made tracking system | noticeably higher yield",
       "stats": {
-        "energyYield": { "value": "+11%", "label": "Energy yield against the original design model" },
-        "bifaciality": { "value": "92%", "label": "Measured module bifaciality" },
-        "delivery": { "value": "8 weeks", "label": "From order confirmation to delivery on site" }
+        "energyYield": {
+          "value": "+11%",
+          "label": "Energy yield against the original design model"
+        },
+        "bifaciality": {
+          "value": "92%",
+          "label": "Measured module bifaciality"
+        },
+        "delivery": {
+          "value": "8 weeks",
+          "label": "From order confirmation to delivery on site"
+        }
       },
       "clientName": "Lux & Enecore",
       "location": "Puglia, Italy",
@@ -516,7 +531,7 @@
         },
         "cta": "Discuss Your Project",
         "ctaHref": "/contact",
-        "note": "Have a product list or technical specification?\nShare it with us."
+        "note": "Have a product list or technical specification? Share it with us for a quick review."
       },
       "items": {
         "productsProvided": {
@@ -645,72 +660,63 @@
         "items": {
           "bc": {
             "title": "CurrentWave BC",
-            "description": "Maximum efficiency with sleek, busbar-free BC technology for premium performance.",
+            "description": "Maximum efficiency with sleek, busbar-free BC technology for premium residential rooftop and commercial project performance.",
             "image": "/images/client/products/cutout/currentwave-bc.webp",
-            "href": "/manufacturing/solar-panels/bc",
-            "featured": "true"
+            "href": "/manufacturing/solar-panels/bc"
           },
           "hjt": {
             "title": "CurrentWave HJT",
-            "description": "Advanced HJT technology reduces degradation and maximizes lifetime energy output.",
+            "description": "Advanced HJT cell technology reduces degradation and maximizes lifetime energy output for every solar installation.",
             "image": "/images/client/products/cutout/currentwave-hjt.webp",
-            "href": "/manufacturing/solar-panels/hjt",
-            "featured": ""
+            "href": "/manufacturing/solar-panels/hjt"
           },
           "topcon": {
             "title": "CurrentWave TOPCon",
-            "description": "TOPCon technology combines efficiency, reliability, and value for commercial and utility-scale applications.",
+            "description": "TOPCon technology combines efficiency, reliability, and proven value for commercial and utility-scale solar applications.",
             "image": "/images/client/products/cutout/currentwave-topcon.webp",
-            "href": "/manufacturing/solar-panels/topcon",
-            "featured": ""
+            "href": "/manufacturing/solar-panels/topcon"
           },
           "odm": {
             "title": "ODM / Private Label Solar Modules",
-            "description": "Launch premium solar products faster with customized OEM and ODM manufacturing.",
-            "image": "/images/client/products/square/odm-product-range.webp",
-            "href": "/manufacturing/solar-panels/odm",
-            "featured": ""
+            "description": "Launch premium solar products faster with customized OEM and ODM manufacturing under your brand.",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
+            "href": "/manufacturing/solar-panels/odm"
           },
           "revamping": {
             "title": "CurrentWave Revamping",
-            "description": "Customized replacement modules for existing PV plants, built around the original module size and project requirements.",
+            "description": "Customized replacement modules for existing PV plants, built around the original module size, layout and project requirements.",
             "image": "/images/client/products/square/currentwave-revamping-full.webp",
-            "href": "/manufacturing/solar-panels/revamping",
-            "featured": ""
+            "href": "/manufacturing/solar-panels/revamping"
           }
         }
       },
       "whyChoose": {
         "show": "true",
         "eyebrow": "WHY CHOOSE CNX?",
-        "heading": "More Than Solar Modules — A Partner for Your Sourcing Needs",
-        "intro": "CNX combines a diverse solar module portfolio, customized manufacturing capabilities, and project-oriented supply support. Whether you need standard modules for solar installations, customized products for specific requirements, or replacement modules for aging PV plants, we help you identify suitable options for your business.",
+        "heading": "More Than Solar Modules, a Partner for Your Sourcing Needs",
+        "intro": "CNX combines a **diverse solar module portfolio**, **customized manufacturing capabilities**, and **project-oriented supply support**. Whether you need standard modules for solar installations, customized products for specific requirements, or replacement modules for aging PV plants, we help you identify suitable options for your business.",
         "image": "/images/client/manufacturing/solar-panels-why-choose.webp",
         "features": {
           "portfolio": {
-            "icon": "layers",
             "title": "Flexible Product Portfolio",
-            "description": "Explore solar modules across different technologies and applications, including HJT, BC, and TOPCon, to match your project requirements, performance targets, and procurement priorities."
+            "description": "Explore solar modules across different technologies and applications, including **HJT, BC, and TOPCon**, to match your project requirements, **performance targets**, and procurement priorities."
           },
           "customized": {
-            "icon": "settings",
             "title": "Customized Manufacturing Solutions",
-            "description": "From product specifications to private-label requirements, CNX supports customized solar module sourcing for customers with specific technical, dimensional, or business needs."
+            "description": "From product specifications to **private-label requirements**, CNX supports **customized solar module sourcing** for customers with specific technical, dimensional, or business needs."
           },
           "revamping": {
-            "icon": "refresh",
             "title": "PV Revamping & Repowering Expertise",
-            "description": "For aging photovoltaic plants, we offer customized solar panel replacement solutions designed around existing module dimensions and project requirements, helping address challenges that standard replacement modules may not resolve."
+            "description": "For **aging photovoltaic plants**, we offer **customized solar panel replacement solutions** designed around existing module dimensions and project requirements, helping address challenges that standard replacement modules may not resolve."
           },
           "coordination": {
-            "icon": "truck",
             "title": "Quality & Supply Coordination",
-            "description": "From product selection and technical documentation to order coordination and delivery planning, CNX helps streamline the sourcing process for distributors, EPC contractors, and project developers."
+            "description": "From product selection and **technical documentation** to order coordination and **delivery planning**, CNX helps streamline the sourcing process for **distributors, EPC contractors, and project developers**."
           }
         },
-        "primaryCta": "Explore Our Solar Panels",
+        "primaryCta": "Explore our solar panels",
         "primaryCtaHref": "/service/downloads",
-        "secondaryCta": "Discuss Your Requirements",
+        "secondaryCta": "Discuss your requirements",
         "secondaryCtaHref": "/contact"
       },
       "ctaImage": "/images/client/cta/cta-3.webp"
@@ -730,31 +736,27 @@
         "items": {
           "residential": {
             "title": "Residential BESS",
-            "description": "Compact home battery systems maximizing solar self-consumption, backup power, and energy costs.",
+            "description": "Compact home battery systems maximizing solar self-consumption, backup power, and lower long-term energy costs.",
             "image": "/images/client/products/cutout/bess-residential.webp",
-            "href": "/manufacturing/bess/residential",
-            "featured": "true"
+            "href": "/manufacturing/bess/residential"
           },
           "kwh112": {
             "title": "Commercial & Industrial – Grid Forming",
-            "description": "Efficient energy storage reducing peak demand, optimizing usage, and improving resilience.",
+            "description": "Efficient energy storage reducing peak demand, optimizing usage, and improving resilience for industrial sites.",
             "image": "/images/client/products/cutout/bess-ci-grid-forming.webp",
-            "href": "/manufacturing/bess/112kwh",
-            "featured": ""
+            "href": "/manufacturing/bess/112kwh"
           },
           "kwh261": {
             "title": "Commercial & Industrial – Grid Tied",
-            "description": "Deliver greater energy flexibility with a scalable battery solution for commercial applications.",
+            "description": "Deliver greater energy flexibility with a scalable battery solution for commercial applications of any size.",
             "image": "/images/client/products/cutout/bess-ci-grid-tied.webp",
-            "href": "/manufacturing/bess/261kwh",
-            "featured": ""
+            "href": "/manufacturing/bess/261kwh"
           },
           "kwh488": {
             "title": "Utility – Container BESS",
-            "description": "High-capacity battery systems for renewable integration, grid stability, and large-scale storage.",
+            "description": "High-capacity battery systems for renewable integration, grid stability, and large-scale storage projects worldwide.",
             "image": "/images/client/products/cutout/bess-utility-container.webp",
-            "href": "/manufacturing/bess/488kwh",
-            "featured": ""
+            "href": "/manufacturing/bess/488kwh"
           }
         }
       },
@@ -766,22 +768,18 @@
         "image": "/images/manufacturing/manufacturing-why-choose-us.webp",
         "features": {
           "applications": {
-            "icon": "building",
             "title": "Solutions for Different Applications",
             "description": "Explore energy storage options for residential, commercial and industrial (C&I), and larger-scale projects, with product selection guided by your application and requirements."
           },
           "portfolio": {
-            "icon": "battery",
             "title": "A Flexible BESS Product Portfolio",
             "description": "Compare available storage capacities and product configurations to identify options aligned with your energy needs, installation conditions, and commercial priorities."
           },
           "integrated": {
-            "icon": "plug",
             "title": "Integrated PV & BESS Sourcing",
             "description": "Coordinate battery energy storage procurement with relevant solar modules, inverters, and other system components through CNX's broader PV and BESS sourcing network."
           },
           "coordination": {
-            "icon": "clipboard-list",
             "title": "Technical & Project Coordination",
             "description": "From initial product selection and technical documentation to supply planning and after-sales communication, CNX helps coordinate key requirements throughout the procurement process."
           }
@@ -1456,7 +1454,8 @@
         "fileType": "Veuillez joindre un fichier PDF, Word, Excel, PowerPoint ou une image.",
         "fileSize": "Le fichier est trop volumineux — la limite est de 10 Mo."
       },
-      "fileHint": "PDF, Word, Excel, PowerPoint ou image, 10 Mo maximum."
+      "fileHint": "PDF, Word, Excel, PowerPoint ou image, 10 Mo maximum.",
+      "fileShort": "PDF, Word, Excel ou image (10 Mo)"
     }
   },
   "footer": {
@@ -1929,33 +1928,29 @@
     "backContact": {
       "meta": {
         "title": "Back-Contact Solar Modules and All-Black Panels",
-        "description": "Compare all-black and large-format bifacial back-contact solar modules from CNX. Request product images, model documents, a sample or a project quote."
+        "description": "Compare all-black and large-format bifacial back-contact solar modules from CNX. Request product images, model documents, a sample or a project quote.",
+        "image": "/images/client/manufacturing/banners/bc.webp"
       },
       "hero": {
         "eyebrow": "Solar Panels · Back-Contact (BC)",
         "heading": "Back-Contact Solar Modules",
-        "description": "Back-contact (BC) solar cells place both electrical contacts on the rear of the cell. The front surface is free of conventional busbars, giving the module a more uniform appearance. CurrentNexus (CNX) offers BC module options for premium residential roofs and larger commercial projects. Compare the compact all-black format for residential roofs with the large bifacial format for commercial or ground-mounted arrays.",
-        "image": "/images/client/manufacturing/banners/bc.webp",
-        "imageAlt": "All-black back-contact solar modules on a dark blue background",
-        "imagePosition": "right center",
-        "imageStyle": "product",
-        "productImage": "",
-        "productImageAlt": "",
-        "primaryLabel": "Compare Back-Contact Formats",
+        "description": "**Back-contact (BC) solar cells** place both electrical contacts on the rear of the cell. The front surface is free of conventional busbars, giving the module a **more uniform appearance**.\nCurrentNexus (CNX) offers BC module options for **premium residential roofs** and **larger commercial projects**. Compare the compact all-black format for residential roofs with the large bifacial format for commercial or ground-mounted arrays.",
+        "image": "/images/client/products/cutout/currentwave-bc.webp",
+        "imageAlt": "All-black back-contact solar module, front and side view",
+        "primaryLabel": "Compare formats",
         "primaryHref": "#formats",
-        "secondaryLabel": "Request a Sample and Quote",
-        "secondaryHref": "#inquiry",
-        "note": ""
+        "secondaryLabel": "Request a sample",
+        "secondaryHref": "#inquiry"
       },
       "nav": {
         "label": "On this page",
         "links": {
           "formats": {
-            "label": "Module Formats",
+            "label": "Module formats",
             "href": "#formats"
           },
           "technology": {
-            "label": "Back-Contact Technology",
+            "label": "Back-Contact technology",
             "href": "#technology"
           },
           "applications": {
@@ -1963,7 +1958,7 @@
             "href": "#applications"
           },
           "documents": {
-            "label": "Technical Documents",
+            "label": "Technical documents",
             "href": "#documents"
           },
           "faq": {
@@ -1979,19 +1974,18 @@
       "formats": {
         "eyebrow": "Module formats",
         "heading": "Back-contact module formats",
-        "intro": "Choose the compact format when roof geometry and finish are the first constraints. Consider the large format when the array has room for a bigger module and the mounting system and equipment can support it.",
-        "specLabel": "Module construction",
-        "useLabel": "Typical application",
+        "intro": "Choose the **compact format** when roof geometry and finish are the first constraints. Consider the **large format** when the array has room for a bigger module and the mounting system and equipment can support it.",
+        "formatLabel": "Format",
+        "specLabel": "Construction",
+        "useLabel": "Best for",
         "sheetsLabel": "Fiches techniques",
         "items": {
           "compact": {
             "tag": "Monofacial · All-black",
-            "name": "Compact all-black",
-            "spec": "Double-glass back-contact module with a uniform black front and frame. 485–495 W, up to 24.3% efficiency, 1800 × 1134 × 30 mm, 26 kg.",
+            "name": "Compact all-black format",
+            "spec": "Monofacial back-contact module with a uniform black front and frame",
             "use": "Premium residential roofs and small commercial arrays",
-            "image": "/images/client/products/formats/bc-compact.webp",
-            "imageAlt": "All-black back-contact module with a uniform dark front and frame",
-            "linkLabel": "Request a front close-up and sample",
+            "linkLabel": "Request a sample",
             "linkHref": "#inquiry",
             "datasheets": {
               "sheet1": {
@@ -2002,12 +1996,10 @@
           },
           "large": {
             "tag": "Bifacial · Glass-glass",
-            "name": "Large bifacial",
-            "spec": "Large-format glass-glass back-contact module with rear-side light collection. 645–670 W, up to 24.8% efficiency, 2382 × 1134 × 30 mm, 32.5 kg.",
+            "name": "Large bifacial format",
+            "spec": "Large-format glass-glass back-contact module with rear-side light collection",
             "use": "Commercial arrays and ground-mounted projects",
-            "image": "/images/client/products/formats/bc-large.webp",
-            "imageAlt": "Large-format bifacial back-contact module with a silver frame",
-            "linkLabel": "Share your array design for review",
+            "linkLabel": "Share your array design",
             "linkHref": "#inquiry",
             "datasheets": {
               "sheet1": {
@@ -2017,33 +2009,30 @@
             }
           }
         },
-        "note": "For the compact all-black format, request a front close-up and a module sample for finish review. For the large bifacial format, share the structure, rear clearance and inverter inputs so the module can be assessed against the full array design.",
+        "note": "For the compact all-black format, request a **front close-up** and a **module sample** for finish review before you place an order. For the large bifacial format, share the **structure, rear clearance and inverter inputs** so the module can be assessed against the full array design.",
         "asideTitle": "What to compare at a glance",
-        "asideBody": "Check module dimensions, weight and rated power together. A compact module may fit more usable roof positions around setbacks and obstructions. For large modules, account for lifting, pallet staging and rack or roof layout before comparing the installed DC capacity.",
-        "ctaLabel": "Get a Back-Contact Model Recommendation",
+        "asideBody": "Check **module dimensions, weight and rated power** together. A compact module may fit more usable roof positions around obstructions. For large modules, account for lifting, pallet staging and rack layout before comparing the **installed DC capacity**.",
+        "ctaLabel": "Get a BC recommendation",
         "ctaHref": "#inquiry"
       },
       "technology": {
         "eyebrow": "Back-contact technology",
         "heading": "How back-contact cells affect module design",
-        "intro": "With both contacts behind the cell, the design choices show up in the module’s appearance, its power per square metre and how it behaves in shade and heat.",
-        "image": "/images/client/manufacturing/technology-2.webp",
-        "ctaLabel": "",
-        "ctaHref": "",
-        "linkLabel": "Read Fraunhofer ISE’s research on back-contact cell measurement",
+        "intro": "With both contacts behind the cell, the design choices show up in the module’s **appearance**, its **power per square metre** and how it behaves in **shade and heat**.",
+        "linkLabel": "Read Fraunhofer ISE’s BC research",
         "linkHref": "https://www.ise.fraunhofer.de/en/press-media/press-releases/2025/contactless-method-for-measuring-the-performance-of-back-contact-solar-cells.html",
         "items": {
           "front": {
             "title": "Front surface and appearance",
-            "description": "Moving both contacts behind the cell removes conventional front busbars. For roofs where the array is visible from street level, compare the physical samples in daylight. Glass reflection, frame finish and installation alignment also shape the appearance of the finished roof."
+            "description": "Moving both contacts behind the cell **removes conventional front busbars**. For roofs where the array is visible from street level, compare the **physical samples in daylight**. Glass reflection, frame finish and installation alignment also shape the appearance of the finished roof."
           },
           "efficiency": {
             "title": "Efficiency and roof area",
-            "description": "Back-contact architecture leaves more of the front available to receive light. Compare finished-module efficiency and power per square metre using datasheets with the same test basis. Then calculate how many full panels fit the usable area."
+            "description": "Back-contact architecture leaves **more of the front available to receive light**. Compare finished-module **efficiency and power per square metre** using datasheets with the same test basis. Then calculate how many full panels fit the usable area."
           },
           "shade": {
             "title": "Partial shade and temperature",
-            "description": "Partial shading depends on the obstacle, the direction of the shadow and the module’s electrical layout. Model the actual roof and string configuration before estimating shade losses. Use the exact model’s power temperature coefficient to assess output under hot operating conditions."
+            "description": "Partial shading depends on the obstacle, the direction of the shadow and the module’s electrical layout. Model the **actual roof and string configuration** before estimating shade losses. Use the exact model’s **power temperature coefficient** to assess output under hot operating conditions."
           }
         }
       },
@@ -2055,38 +2044,31 @@
           "japan": {
             "image": "/images/client/solutions/residential-hero.webp",
             "imageAlt": "All-black modules on a residential roof",
-            "title": "Premium residential roofs in Japan",
-            "description": "Start with a compact all-black layout that works around roof sections, obstructions and walkways. Provide the roof drawing, local wind and snow design conditions and the document language your installation team needs.",
-            "linkHref": ""
+            "title": "Premium all-black residential roofs in Japan",
+            "description": "Start with a **compact all-black layout** that works around roof sections, obstructions and walkways. Provide the **roof drawing**, local **wind and snow design conditions** and the document language your installation team needs."
           },
           "europe": {
             "image": "/images/client/solutions/residential-why-choose.webp",
             "imageAlt": "Solar modules on a tiled residential roof in Europe",
             "title": "Residential and design-led commercial roofs in Europe",
-            "description": "Compare the proposed finish with the surrounding roof materials in daylight. Review the mounting and fire documentation applicable to the roof assembly and ask for warranty terms for the intended country and model.",
-            "linkHref": ""
+            "description": "Compare the proposed finish with the **surrounding roof materials** in daylight. Review the **mounting and fire documentation** applicable to the roof assembly and ask for **warranty terms** for the intended country and model."
           },
           "commercial": {
             "image": "/images/client/solutions/commercial-industrial-hero.webp",
             "imageAlt": "Large-format solar modules on a commercial roof",
             "title": "Large commercial arrays and ground-mounted projects",
-            "description": "Assess the load, clamp zones and lifting method for the large-format module. For bifacial layouts, estimate how much of the rear surface sees useful light. Equipment limits and row geometry should inform the module comparison.",
-            "linkHref": ""
+            "description": "Assess the **load, clamp zones and lifting method** for the large-format module. For bifacial layouts, estimate how much of the **rear surface** sees useful light. Equipment limits and **row geometry** should inform the module comparison."
           }
         }
       },
       "documents": {
         "eyebrow": "Documents and samples",
-        "heading": "Technical documents and samples",
-        "body": "Request the datasheet, mechanical drawing and installation instructions for the exact back-contact module under review. If a project needs particular conformity documents, fire classification, test evidence or warranty terms, include the destination and the governing project requirements with your request.\nFor appearance-sensitive projects, request a front close-up, rear view and sample. Identify the roof finish and viewing conditions when you share your intended design. For engineering review, attach the proposed layout and inverter or mounting specification.",
-        "image": "/images/manufacturing/bc-solar/bc-solar-product-introduction.webp",
+        "heading": "Technical documents\nand samples",
+        "body": "Request the **datasheet, mechanical drawing and installation instructions** for the exact back-contact module under review. If a project needs particular **conformity documents, fire classification, test evidence or warranty terms**, include the destination and the governing project requirements with your request.\nFor appearance-sensitive projects, request a **front close-up, rear view and sample**. Identify the roof finish and viewing conditions when you share your intended design. For engineering review, attach the **proposed layout** and inverter or mounting specification.",
+        "image": "/images/client/manufacturing/technology-4.webp",
         "imageAlt": "Glass and frame finish on an all-black back-contact module",
-        "imageSide": "right",
-        "caption": "",
-        "ctaLabel": "Request BC Documents or a Sample",
-        "ctaHref": "#inquiry",
-        "linkLabel": "",
-        "linkHref": ""
+        "ctaLabel": "Get BC documents or a sample",
+        "ctaHref": "#inquiry"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -2125,24 +2107,22 @@
         "intro": "",
         "cards": {
           "hjt": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-hjt.webp",
             "imageAlt": "Bifacial HJT solar module",
             "title": "HJT Solar Modules",
-            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
-            "specs": "Heterojunction, Bifacial",
-            "linkLabel": "View Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction (HJT) module formats for utility, commercial and premium residential rooftop projects.",
+            "specs": "Heterojunction · Bifacial",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/hjt",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "odm": {
-            "group": "",
-            "image": "/images/client/products/square/odm-product-range.webp",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
             "imageAlt": "Solar modules for a private-label programme",
             "title": "ODM and Private Label Solar Modules",
-            "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
-            "specs": "Private label, ODM",
-            "linkLabel": "Start a Brief",
+            "description": "Solar modules under your own brand, from an agreed platform to custom formats, samples and market launch documents.",
+            "specs": "Private label · ODM",
+            "linkLabel": "Start a brief",
             "href": "/manufacturing/solar-panels/odm",
             "fallbackHref": "/manufacturing/solar-panels"
           }
@@ -2151,7 +2131,7 @@
       "inquiry": {
         "eyebrow": "Project inquiry",
         "heading": "Request a BC sample or project quote",
-        "body": "Tell us which format you want to review and where it will be installed. If appearance is a deciding factor, upload a roof image or describe the finish you want to match.",
+        "body": "Tell us **which format** you want to review and where it will be installed. If appearance is a deciding factor, upload a **roof image** or describe the finish you want to match.",
         "checklistTitle": "",
         "checklistNote": "",
         "formTitle": "",
@@ -2160,7 +2140,7 @@
           "name": {
             "label": "Full name",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Your full name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2169,7 +2149,7 @@
           "email": {
             "label": "Work email",
             "type": "email",
-            "placeholder": "",
+            "placeholder": "name@company.com",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2178,7 +2158,7 @@
           "company": {
             "label": "Company",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Company name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2187,7 +2167,7 @@
           "country": {
             "label": "Destination country",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "e.g. Japan",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2196,7 +2176,7 @@
           "application": {
             "label": "Application",
             "type": "select",
-            "placeholder": "Choose an application",
+            "placeholder": "Choose one",
             "options": "Premium residential\nSmall commercial roof\nLarge commercial array\nGround-mounted PV\nDistribution or private label\nOther",
             "required": "true",
             "hidden": "",
@@ -2205,7 +2185,7 @@
           "format": {
             "label": "Format",
             "type": "select",
-            "placeholder": "Compact all-black or large bifacial",
+            "placeholder": "Choose a format",
             "options": "Compact all-black\nLarge bifacial\nNot sure yet",
             "required": "",
             "hidden": "",
@@ -2223,7 +2203,7 @@
           "quantity": {
             "label": "Quantity",
             "type": "text",
-            "placeholder": "e.g. 500 modules or 250 kW",
+            "placeholder": "e.g. 500 modules",
             "options": "",
             "required": "",
             "hidden": "",
@@ -2232,7 +2212,7 @@
           "deliveryDate": {
             "label": "Target delivery date",
             "type": "date",
-            "placeholder": "",
+            "placeholder": "Select a date",
             "options": "",
             "required": "",
             "hidden": "",
@@ -2241,7 +2221,7 @@
           "documents": {
             "label": "Required documents",
             "type": "text",
-            "placeholder": "e.g. datasheet, drawing, fire classification",
+            "placeholder": "e.g. datasheet, drawing",
             "options": "",
             "required": "",
             "hidden": "",
@@ -2250,7 +2230,7 @@
           "message": {
             "label": "Project details (optional)",
             "type": "textarea",
-            "placeholder": "",
+            "placeholder": "Roof type, array size, timeline",
             "options": "",
             "required": "",
             "hidden": "",
@@ -2266,44 +2246,49 @@
             "fullWidth": "true"
           }
         },
-        "submitLabel": "Send Back-Contact Inquiry",
+        "submitLabel": "Send back-contact Inquiry",
         "privacy": "CNX will use the details you provide to respond to this request. Read our",
         "privacyLinkLabel": "Privacy Policy",
         "privacyHref": "/privacy-policy",
         "successHeading": "Thank you.",
         "successBody": "Your back-contact inquiry has been received. We’ll review the format, finish and documents you requested."
+      },
+      "cta": {
+        "heading": "Your next energy project starts with the right manufacturing partner",
+        "subtext": "",
+        "primaryLabel": "Request a quote",
+        "primaryHref": "/contact",
+        "secondaryLabel": "Explore our solutions",
+        "secondaryHref": "/solutions-projects/solutions",
+        "image": "/images/client/cta/cta-3.webp"
       }
     },
     "hjt": {
       "meta": {
         "title": "HJT Solar Modules and Bifacial Heterojunction Panels",
-        "description": "Compare CNX half-cell and 0BB multi-cut HJT solar module formats for utility, commercial and premium rooftop projects. Request a project review."
+        "description": "Compare CNX half-cell and 0BB multi-cut HJT solar module formats for utility, commercial and premium rooftop projects. Request a project review.",
+        "image": "/images/client/manufacturing/banners/hjt.webp"
       },
       "hero": {
         "eyebrow": "Solar Panels · Heterojunction (HJT)",
         "heading": "HJT Solar Modules",
-        "description": "Heterojunction technology (HJT) combines a crystalline silicon wafer with thin amorphous silicon layers. CurrentNexus (CNX) offers HJT module options for projects where temperature response, rear-side generation or module footprint matters. Compare compact and large half-cell formats with 0BB multi-cut designs for utility arrays and appearance-sensitive rooftops.",
-        "image": "/images/client/manufacturing/banners/hjt.webp",
-        "imageAlt": "Bifacial HJT solar modules on a dark blue background",
-        "imagePosition": "right center",
-        "imageStyle": "product",
-        "productImage": "",
-        "productImageAlt": "",
-        "primaryLabel": "Compare HJT Module Formats",
+        "description": "**Heterojunction technology (HJT)** combines a crystalline silicon wafer with thin amorphous silicon layers.\nCurrentNexus (CNX) offers HJT module options for projects where **temperature response**, **rear-side generation** or **module footprint** matters. Compare compact and large half-cell formats with 0BB multi-cut designs for utility arrays and appearance-sensitive rooftops.",
+        "image": "/images/client/products/square/currentwave-hjt.webp",
+        "imageAlt": "Bifacial HJT solar module, front and rear view",
+        "primaryLabel": "Compare formats",
         "primaryHref": "#formats",
-        "secondaryLabel": "Request an HJT Project Review",
-        "secondaryHref": "#inquiry",
-        "note": ""
+        "secondaryLabel": "Request a review",
+        "secondaryHref": "#inquiry"
       },
       "nav": {
         "label": "On this page",
         "links": {
           "formats": {
-            "label": "Module Formats",
+            "label": "Module formats",
             "href": "#formats"
           },
           "technology": {
-            "label": "HJT Technology",
+            "label": "HJT technology",
             "href": "#technology"
           },
           "applications": {
@@ -2311,7 +2296,7 @@
             "href": "#applications"
           },
           "documents": {
-            "label": "Technical Documents",
+            "label": "Technical documents",
             "href": "#documents"
           },
           "faq": {
@@ -2327,20 +2312,20 @@
       "formats": {
         "eyebrow": "Module formats",
         "heading": "Half-cell and multi-cut HJT formats",
-        "intro": "Select a module by roof or rack geometry, electrical window and rear-side exposure. For roof projects, include a preferred finish and handling limit. For ground-mounted arrays, share the row geometry and mounting system.",
-        "specLabel": "Layout or appearance",
-        "useLabel": "Typical application",
+        "intro": "Select a module by **roof or rack geometry, electrical window and rear-side exposure**. For roof projects, include a **preferred finish and handling limit**. For ground-mounted arrays, share the **row geometry and mounting system**.",
+        "formatLabel": "Format",
+        "specLabel": "Construction",
+        "useLabel": "Best for",
         "sheetsLabel": "Fiches techniques",
         "items": {
           "g12rCompact": {
             "tag": "96 half-cell",
             "name": "G12R compact",
-            "spec": "96 rectangular half-cell layout. 440–465 W, up to 23.3% efficiency, 1762 × 1134 × 30 mm, 21.8 kg.",
+            "spec": "96 rectangular half-cell layout",
             "use": "Residential roofs and compact commercial arrays",
-            "image": "/images/client/products/formats/hjt-g12r-96.webp",
-            "imageAlt": "96 half-cell HJT module with a silver frame",
             "linkLabel": "",
             "linkHref": "",
+            "diagram": "76x122x16",
             "datasheets": {
               "sheet1": {
                 "label": "440–465 W · 1.6 mm glass",
@@ -2351,12 +2336,11 @@
           "g12rMid": {
             "tag": "108 half-cell",
             "name": "G12R mid format",
-            "spec": "108 rectangular half-cell layout. 500–525 W, up to 23.6% efficiency, 1960 × 1134 × 30 mm, 27.4 kg.",
+            "spec": "108 rectangular half-cell layout",
             "use": "Commercial and industrial rooftops",
-            "image": "/images/client/products/formats/hjt-g12r-108.webp",
-            "imageAlt": "108 half-cell HJT module with a silver frame",
             "linkLabel": "",
             "linkHref": "",
+            "diagram": "76x137x18",
             "datasheets": {
               "sheet1": {
                 "label": "500–525 W · 2.0 mm glass",
@@ -2367,12 +2351,11 @@
           "g12rLarge": {
             "tag": "132 half-cell",
             "name": "G12R large format",
-            "spec": "132 rectangular half-cell layout. 600–630 W, up to 23.3% efficiency, 2382 × 1134 × 30 mm, 32.3 kg.",
+            "spec": "132 rectangular half-cell layout",
             "use": "Large commercial arrays and utility projects",
-            "image": "/images/client/products/formats/hjt-g12r-132.webp",
-            "imageAlt": "132 rectangular half-cell HJT module with a silver frame",
             "linkLabel": "",
             "linkHref": "",
+            "diagram": "76x167x22",
             "datasheets": {
               "sheet1": {
                 "label": "600–630 W · 2.0 mm glass",
@@ -2383,12 +2366,11 @@
           "g12Large": {
             "tag": "132 half-cell",
             "name": "G12 large format",
-            "spec": "132 half-cell layout. 700–730 W, up to 23.5% efficiency, 2384 × 1303 × 33 mm, 37.9 kg.",
+            "spec": "132 half-cell layout",
             "use": "Ground-mounted utility and tracker projects",
-            "image": "/images/client/products/formats/hjt-g12-132.webp",
-            "imageAlt": "Wide 132 half-cell HJT module with a silver frame",
             "linkLabel": "",
             "linkHref": "",
+            "diagram": "87x167x22",
             "datasheets": {
               "sheet1": {
                 "label": "700–730 W · 2.0 mm glass",
@@ -2399,12 +2381,11 @@
           "zbbUtility": {
             "tag": "0BB multi-cut",
             "name": "0BB multi-cut utility",
-            "spec": "Large-format bifacial double glass with an alloy steel frame. 730–765 W, up to 24.63% efficiency, 2384 × 1303 × 30 mm, 40.2 kg.",
+            "spec": "Large-format bifacial double glass",
             "use": "Utility arrays with useful rear irradiance",
-            "image": "/images/client/products/formats/hjt-0bb-765.webp",
-            "imageAlt": "Large-format 0BB multi-cut HJT module with an alloy steel frame",
             "linkLabel": "",
             "linkHref": "",
+            "diagram": "76x167x46",
             "datasheets": {
               "sheet1": {
                 "label": "730–765 W · alloy steel frame",
@@ -2415,12 +2396,11 @@
           "zbbRooftop": {
             "tag": "0BB multi-cut",
             "name": "0BB multi-cut rooftop",
-            "spec": "Compact all-black double-glass format. 530–565 W, up to 24.61% efficiency, 1762 × 1303 × 30 mm, 26 kg. Ask about the white-grid option.",
+            "spec": "Compact double-glass format. Ask about all-black and white-grid options.",
             "use": "Appearance-sensitive residential and commercial roofs",
-            "image": "/images/client/products/formats/hjt-0bb-565.webp",
-            "imageAlt": "Compact all-black 0BB multi-cut HJT module",
             "linkLabel": "",
             "linkHref": "",
+            "diagram": "76x122x34",
             "datasheets": {
               "sheet1": {
                 "label": "530–565 W · all-black",
@@ -2429,40 +2409,30 @@
             }
           }
         },
-        "note": "The exact glass, cell layout, power bin and mounting limits depend on the model and configuration. Request the model-specific document set for your market.",
+        "note": "The exact glass, cell layout, power bin and mounting limits depend on the **model and configuration**. Request the **model-specific document set** for your market.",
         "asideTitle": "",
         "asideBody": "",
-        "ctaLabel": "Get an HJT Model Recommendation",
+        "ctaLabel": "Get an HJT recommendation",
         "ctaHref": "#inquiry"
       },
       "technology": {
         "eyebrow": "HJT technology",
-        "heading": "How HJT performance fits the site",
-        "intro": "Three datasheet values decide how an HJT module performs on your site: its temperature coefficient, its rear-side response and its cell interconnection.",
-        "closing": "",
-        "ctaLabel": "",
-        "ctaHref": "",
+        "heading": "How HJT performance fits your site and climate",
+        "intro": "Three datasheet values decide how an HJT module performs on your site: its **temperature coefficient**, its **rear-side response** and its **cell interconnection**.",
+        "linkLabel": "",
+        "linkHref": "",
         "items": {
           "temperature": {
-            "icon": "thermometer",
             "title": "Power at operating temperature",
-            "description": "The maximum-power temperature coefficient shows how rated output changes as cell temperature changes. A coefficient closer to zero indicates a smaller decline per degree of warming. Use the coefficient of the proposed model and the site’s expected cell temperatures to compare annual energy.",
-            "linkLabel": "",
-            "linkHref": ""
+            "description": "The maximum-power temperature coefficient shows how rated output changes as cell temperature changes. A coefficient **closer to zero** indicates a **smaller decline per degree of warming**. Use the coefficient of the proposed model and the site’s expected cell temperatures to compare annual energy."
           },
           "rear": {
-            "icon": "sun",
             "title": "Rear-side response",
-            "description": "Module bifaciality describes rear-side response relative to front-side response under comparable test conditions. Actual rear-side generation depends on reflected light, clearance and the shadows cast by the system. Use those inputs to model the full array.",
-            "linkLabel": "",
-            "linkHref": ""
+            "description": "Module bifaciality describes **rear-side response relative to front-side response** under comparable test conditions. Actual rear-side generation depends on **reflected light, clearance and the shadows** cast by the system. Use those inputs to model the full array."
           },
           "zbb": {
-            "icon": "layers",
             "title": "Zero-busbar and multi-cut layouts",
-            "description": "Zero-busbar (0BB) describes the cell interconnection design without conventional busbars. Multi-cut describes how cells are divided and arranged in the module. The two features can be combined. Check the selected module’s current, voltage, wiring and appearance when comparing those layouts with half-cell designs.",
-            "linkLabel": "",
-            "linkHref": ""
+            "description": "**Zero-busbar (0BB)** describes the cell interconnection design without conventional busbars. **Multi-cut** describes how cells are divided and arranged in the module. The two features can be combined. Check the selected module’s **current, voltage, wiring and appearance** when comparing those layouts with half-cell designs."
           }
         }
       },
@@ -2472,40 +2442,36 @@
         "intro": "",
         "rows": {
           "europe": {
+            "icon": "globe",
             "image": "/images/client/solutions/utility-hero.webp",
             "imageAlt": "Solar modules in a European utility-scale array",
             "title": "European commercial and utility projects",
-            "description": "Compare module footprints, rear-side access and the delivery plan for each project phase. Include required tender documents and installation methods in your inquiry so the model review covers procurement as well as array design.",
-            "linkHref": ""
+            "description": "Compare **module footprints, rear-side access and the delivery plan** for each project phase. Include required **tender documents and installation methods** in your inquiry so the model review covers procurement as well as array design."
           },
           "japan": {
+            "icon": "building",
             "image": "/images/client/solutions/commercial-industrial-why-choose.webp",
             "imageAlt": "Solar modules on a commercial rooftop",
             "title": "Rooftops and distributed projects in Japan",
-            "description": "Share roof dimensions, roof material and local wind and snow design inputs. For installations where the panels are prominent, request front and rear views and specify the language needed for installer documents.",
-            "linkHref": ""
+            "description": "Share **roof dimensions, roof material** and local wind and snow design inputs. For installations where the panels are prominent, request **front and rear views** and specify the language needed for installer documents."
           },
           "australia": {
+            "icon": "sun",
             "image": "/images/news/news-hjt-inline-01.webp",
             "imageAlt": "Solar modules on single-axis trackers",
             "title": "Australian commercial and utility projects",
-            "description": "Share peak site temperatures, mounting details and the documentation your project requires. Compare hot-weather performance with string design and mechanical limits. Request confirmation of any model listing required for your application.",
-            "linkHref": ""
+            "description": "Share **peak site temperatures**, mounting details and the documentation your project requires. Compare **hot-weather performance** with string design and mechanical limits. Request confirmation of any **model listing** required for your application."
           }
         }
       },
       "documents": {
         "eyebrow": "Documents and quality records",
         "heading": "HJT technical documents and quality records",
-        "body": "Request the model datasheet and drawing to compare power and efficiency at standard test conditions with weight, glass thickness, mounting zones and connector options. For bifacial models, ask for the published bifaciality and its test basis. For hot sites, use the power temperature coefficient from the same datasheet revision.\nTell us which installation instructions, conformity documents, warranty terms or inspection records your project requires. We can review the requested documents against the model, build and destination market before you finalize procurement.",
+        "body": "Request the **model datasheet and drawing** to compare power and efficiency at standard test conditions with weight, glass thickness, mounting zones and connector options. For bifacial models, ask for the **published bifaciality** and its test basis. For hot sites, use the **power temperature coefficient** from the same datasheet revision.\nTell us which **installation instructions, conformity documents, warranty terms or inspection records** your project requires. We can review the requested documents against the model, build and destination market **before you finalize procurement**.",
         "image": "/images/manufacturing/bc-solar/mechanical-parameters.webp",
         "imageAlt": "HJT module in a studio view for drawing and dimension review",
-        "imageSide": "left",
-        "caption": "",
-        "ctaLabel": "Request HJT Technical Documents",
-        "ctaHref": "#inquiry",
-        "linkLabel": "",
-        "linkHref": ""
+        "ctaLabel": "Request HJT documents",
+        "ctaHref": "#inquiry"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -2544,24 +2510,22 @@
         "intro": "",
         "cards": {
           "topcon": {
-            "group": "",
-            "image": "/images/client/products/square/currentwave-topcon.webp",
+            "image": "/images/client/products/cutout/currentwave-topcon.webp",
             "imageAlt": "N-type TOPCon glass-glass solar module",
             "title": "N-Type TOPCon Solar Modules",
-            "description": "210 and 210R TOPCon formats for utility plants, commercial roofs and residential portfolios.",
-            "specs": "N-type, Glass-glass",
-            "linkLabel": "View Modules",
+            "description": "210 and 210R n-type TOPCon solar module formats for utility plants, commercial roofs and residential installer portfolios.",
+            "specs": "N-type · Glass-glass",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/topcon",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "bc": {
-            "group": "",
-            "image": "/images/client/products/square/currentwave-bc.webp",
+            "image": "/images/client/products/cutout/currentwave-bc.webp",
             "imageAlt": "All-black back-contact solar module",
             "title": "Back-Contact Solar Modules",
-            "description": "All-black and large-format bifacial back-contact modules for premium roofs and commercial arrays.",
-            "specs": "Back contact, All-black",
-            "linkLabel": "View Modules",
+            "description": "All-black and large-format bifacial back-contact (BC) solar modules for premium residential roofs and larger commercial arrays.",
+            "specs": "Back contact · All-black",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/bc",
             "fallbackHref": "/manufacturing/solar-panels"
           }
@@ -2570,7 +2534,7 @@
       "inquiry": {
         "eyebrow": "Project inquiry",
         "heading": "Request an HJT project review",
-        "body": "Share your application and site constraints. For bifacial projects, attach the layout or provide row spacing and clearance. For rooftops, include the preferred footprint and finish.",
+        "body": "Share your application and site constraints with our team. For bifacial projects, attach the **layout** or provide **row spacing and clearance**. For rooftops, include the **preferred footprint and finish**.",
         "checklistTitle": "",
         "checklistNote": "",
         "formTitle": "",
@@ -2579,7 +2543,7 @@
           "name": {
             "label": "Full name",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Your full name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2588,7 +2552,7 @@
           "email": {
             "label": "Work email",
             "type": "email",
-            "placeholder": "",
+            "placeholder": "name@company.com",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2597,7 +2561,7 @@
           "company": {
             "label": "Company",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Company name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2606,7 +2570,7 @@
           "country": {
             "label": "Destination country",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "e.g. Japan",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2651,7 +2615,7 @@
           "documents": {
             "label": "Required documents",
             "type": "text",
-            "placeholder": "e.g. datasheet, drawing, inspection records",
+            "placeholder": "e.g. datasheet, drawing",
             "options": "",
             "required": "",
             "hidden": "",
@@ -2660,7 +2624,7 @@
           "message": {
             "label": "Site and mounting details (optional)",
             "type": "textarea",
-            "placeholder": "",
+            "placeholder": "Mounting system, tilt, site",
             "options": "",
             "required": "",
             "hidden": "",
@@ -2676,40 +2640,45 @@
             "fullWidth": "true"
           }
         },
-        "submitLabel": "Send HJT Project Inquiry",
+        "submitLabel": "Send HJT project Inquiry",
         "privacy": "CNX will use the details you provide to respond to this request. Read our",
         "privacyLinkLabel": "Privacy Policy",
         "privacyHref": "/privacy-policy",
         "successHeading": "Thank you.",
         "successBody": "Your HJT inquiry has been received. We’ll review the format, site inputs and documents you requested."
+      },
+      "cta": {
+        "heading": "Your next energy project starts with the right manufacturing partner",
+        "subtext": "",
+        "primaryLabel": "Request a quote",
+        "primaryHref": "/contact",
+        "secondaryLabel": "Explore our solutions",
+        "secondaryHref": "/solutions-projects/solutions",
+        "image": "/images/client/cta/cta-3.webp"
       }
     },
     "topcon": {
       "meta": {
         "title": "N-Type TOPCon Solar Modules for Solar Projects",
-        "description": "Compare n-type TOPCon solar module formats for utility, commercial and residential projects. Request a CNX model datasheet and project quote."
+        "description": "Compare n-type TOPCon solar module formats for utility, commercial and residential projects. Request a CNX model datasheet and project quote.",
+        "image": "/images/client/manufacturing/banners/topcon.webp"
       },
       "hero": {
         "eyebrow": "Solar Panels · N-Type TOPCon",
         "heading": "N-Type TOPCon Solar Modules",
-        "description": "CurrentNexus (CNX) supplies n-type TOPCon solar modules for utility plants, commercial rooftops and residential portfolios. Choose a large-format module for a ground-mounted array, a rectangular format for commercial projects or a compact finish for a residential roof. We can help you compare module footprints, electrical limits and the documents available for your destination market.",
-        "image": "/images/client/manufacturing/banners/topcon.webp",
-        "imageAlt": "N-type TOPCon solar modules on a dark blue background",
-        "imagePosition": "right center",
-        "imageStyle": "product",
-        "productImage": "",
-        "productImageAlt": "",
-        "primaryLabel": "Compare Module Formats",
+        "description": "CurrentNexus (CNX) supplies **n-type TOPCon solar modules** for utility plants, commercial rooftops and residential portfolios.\nChoose a **large-format module** for a ground-mounted array, a **rectangular format** for commercial projects or a **compact finish** for a residential roof. We can help you compare module footprints, electrical limits and the documents available for your destination market.",
+        "image": "/images/client/products/cutout/currentwave-topcon.webp",
+        "imageAlt": "N-type TOPCon glass-glass solar module, front and rear view",
+        "primaryLabel": "Compare formats",
         "primaryHref": "#formats",
-        "secondaryLabel": "Request a Datasheet and Quote",
-        "secondaryHref": "#inquiry",
-        "note": ""
+        "secondaryLabel": "Get a datasheet",
+        "secondaryHref": "#inquiry"
       },
       "nav": {
         "label": "On this page",
         "links": {
           "formats": {
-            "label": "Module Formats",
+            "label": "Module formats",
             "href": "#formats"
           },
           "technology": {
@@ -2721,7 +2690,7 @@
             "href": "#applications"
           },
           "documents": {
-            "label": "Technical Documents",
+            "label": "Technical documents",
             "href": "#documents"
           },
           "faq": {
@@ -2737,20 +2706,20 @@
       "formats": {
         "eyebrow": "Module formats",
         "heading": "TOPCon module formats",
-        "intro": "Start with the available installation area and the limits of your mounting system and inverter. Select a format below to discuss the matching model, finish and power class with CNX.",
-        "specLabel": "Construction to evaluate",
-        "useLabel": "Typical application",
+        "intro": "Start with the **available installation area** and the limits of your **mounting system and inverter**. Select a format below to discuss the matching **model, finish and power class** with CNX.",
+        "formatLabel": "Format",
+        "specLabel": "Construction",
+        "useLabel": "Best for",
         "sheetsLabel": "Fiches techniques",
         "items": {
           "large210": {
             "tag": "132 half-cell",
             "name": "210 large format",
-            "spec": "132 half-cell layout with bifacial double glass. 720–750 W, up to 24.1% efficiency, 2384 × 1303 × 33 mm, 38 kg.",
+            "spec": "132 half-cell layout with bifacial double glass",
             "use": "Ground-mounted utility projects and large fixed-tilt arrays",
-            "image": "/images/client/products/formats/topcon-210-132.webp",
-            "imageAlt": "Large-format 210 TOPCon module with a silver frame",
             "linkLabel": "Discuss this format",
             "linkHref": "#inquiry",
+            "diagram": "87x167x22",
             "datasheets": {
               "sheet1": {
                 "label": "720–750 W · silver frame, 2 mm glass",
@@ -2761,12 +2730,11 @@
           "large210r": {
             "tag": "132 rectangular half-cell",
             "name": "210R large format",
-            "spec": "132 rectangular half-cell layout with bifacial double glass. 610–630 W, up to 23.3% efficiency, 2382 × 1134 × 30 mm, 32.2 kg.",
+            "spec": "132 rectangular half-cell layout with bifacial double glass",
             "use": "Utility plants and large commercial arrays where layout width matters",
-            "image": "/images/client/products/formats/topcon-210r-132.webp",
-            "imageAlt": "132 half-cell 210R TOPCon module with a silver frame",
             "linkLabel": "Discuss this format",
             "linkHref": "#inquiry",
+            "diagram": "76x167x22",
             "datasheets": {
               "sheet1": {
                 "label": "610–630 W · silver frame, 2 mm glass",
@@ -2777,12 +2745,11 @@
           "mid210r": {
             "tag": "108 rectangular half-cell",
             "name": "210R mid format",
-            "spec": "108 rectangular half-cell layout with white-grid and full-black finish options. 505–525 W, up to 23.61% efficiency, 1961 × 1134 × 30 mm, 23.3 kg (1.6 mm glass) or 26.8 kg (2 mm glass).",
+            "spec": "108 rectangular half-cell layout with white-grid and full-black finish options",
             "use": "Commercial and industrial roofs",
-            "image": "/images/client/products/formats/topcon-210r-108.webp",
-            "imageAlt": "108 half-cell 210R TOPCon modules: silver frame and full black",
             "linkLabel": "Discuss this format",
             "linkHref": "#inquiry",
+            "diagram": "76x137x18",
             "datasheets": {
               "sheet1": {
                 "label": "Silver frame, 1.6 mm glass",
@@ -2805,12 +2772,11 @@
           "compact210r": {
             "tag": "96 rectangular half-cell",
             "name": "210R compact format",
-            "spec": "96 rectangular half-cell layout with white-grid and full-black finish options. 450–470 W, up to 23.52% efficiency, 1762 × 1134 × 30 mm, 21 kg (1.6 mm glass) or 23.8 kg (2 mm glass).",
+            "spec": "96 rectangular half-cell layout with white-grid and full-black finish options",
             "use": "Residential roofs and smaller commercial arrays",
-            "image": "/images/client/products/formats/topcon-210r-96.webp",
-            "imageAlt": "96 half-cell 210R TOPCon modules: silver frame and two full-black finishes",
             "linkLabel": "Discuss this format",
             "linkHref": "#inquiry",
+            "diagram": "76x122x16",
             "datasheets": {
               "sheet1": {
                 "label": "Silver frame, 1.6 mm glass",
@@ -2839,37 +2805,42 @@
             }
           }
         },
-        "note": "Typical applications are starting points for selection. Confirm the exact dimensions, electrical ratings and rear construction in the datasheet for the configuration you intend to purchase.",
+        "note": "Typical applications are starting points for selection. Confirm the **exact dimensions, electrical ratings and rear construction** in the **datasheet** for the configuration you intend to purchase.",
         "asideTitle": "",
         "asideBody": "",
-        "ctaLabel": "Get a TOPCon Model Recommendation",
+        "ctaLabel": "Find your TOPCon model",
         "ctaHref": "#inquiry"
       },
       "technology": {
         "eyebrow": "TOPCon technology",
-        "heading": "How TOPCon technology works",
-        "intro": "TOPCon stands for tunnel oxide passivated contact. In an n-type TOPCon cell, a very thin oxide and a silicon layer form a selective contact that limits charge-carrier losses at the contact. At module level, cell layout, electrical interconnection and glass construction also affect the ratings that an engineer uses to design an array.",
-        "image": "/images/client/manufacturing/technology-1.webp",
-        "ctaLabel": "",
-        "ctaHref": "",
-        "linkLabel": "Read Fraunhofer ISE’s overview of TOPCon passivated contacts",
+        "heading": "How TOPCon\ntechnology works",
+        "intro": "TOPCon stands for **tunnel oxide passivated contact**. In an n-type TOPCon cell, a very thin oxide and a silicon layer form a selective contact that **limits charge-carrier losses** at the contact. At module level, **cell layout, electrical interconnection and glass construction** also affect the ratings that an engineer uses to design an array.",
+        "linkLabel": "Read Fraunhofer ISE overview",
         "linkHref": "https://www.ise.fraunhofer.de/en/research-projects/fortes.html",
         "items": {
           "density": {
             "title": "Power density and layout",
-            "description": "Compare rated power per square metre with the number of modules that fit the roof or table. Setbacks, obstructions and row geometry can change which footprint delivers the most installed capacity."
+            "description": "Compare **rated power per square metre** with the number of modules that fit the roof or table. Setbacks, obstructions and row geometry can change which footprint delivers the **most installed capacity**.",
+            "image": "/images/client/manufacturing/topcon-technology-1.webp",
+            "imageAlt": "Close-up of TOPCon cells under glass"
           },
           "bifacial": {
             "title": "Bifacial glass-glass construction",
-            "description": "Bifacial designs can use light reaching the rear of the module. Ground reflectance, row spacing, clearance and shading from the structure determine how much rear light is available on site."
+            "description": "Bifacial designs can use **light reaching the rear of the module**. **Ground reflectance, row spacing, clearance and shading** from the structure determine how much rear light is available on site.",
+            "image": "/images/client/manufacturing/topcon-technology-2.webp",
+            "imageAlt": "Corner of a glass-glass module showing both glass layers"
           },
           "heat": {
             "title": "Performance in hot conditions",
-            "description": "Compare the maximum-power temperature coefficient of each model and use expected cell temperatures in the energy model. For hot or dusty sites, include soiling and cleaning assumptions when comparing annual yield."
+            "description": "Compare the **maximum-power temperature coefficient** of each model and use expected cell temperatures in the energy model. For hot or dusty sites, include **soiling and cleaning assumptions** when comparing annual yield.",
+            "image": "/images/client/manufacturing/topcon-technology-3.webp",
+            "imageAlt": "Solar modules in a hot desert at sunset"
           },
           "logistics": {
             "title": "Installation and logistics",
-            "description": "Frame dimensions, module weight and approved clamp zones affect handling and mounting. For large orders, compare pallet dimensions and site unloading requirements before settling on an installation sequence."
+            "description": "**Frame dimensions, module weight and approved clamp zones** affect handling and mounting. For large orders, compare **pallet dimensions and site unloading requirements** before settling on an installation sequence.",
+            "image": "/images/client/manufacturing/topcon-technology-4.webp",
+            "imageAlt": "Pallets of packed solar modules in a warehouse"
           }
         }
       },
@@ -2882,37 +2853,30 @@
             "image": "/images/client/home/scene-utility.webp",
             "imageAlt": "Ground-mounted solar array",
             "title": "Utility projects in the Middle East and beyond",
-            "description": "For tracker or fixed-tilt layouts, review module width, clamp positions and load limits alongside string voltage and maximum input current. Share site temperatures, the mounting-system model and the project's required test evidence when requesting a quote.",
-            "linkHref": ""
+            "description": "For tracker or fixed-tilt layouts, review **module width, clamp positions and load limits** alongside **string voltage and maximum input current**. Share site temperatures, the mounting-system model and the project's required test evidence when requesting a quote."
           },
           "commercial": {
             "image": "/images/client/solutions/commercial-industrial-hero.webp",
             "imageAlt": "Solar modules on an industrial roof",
             "title": "Commercial rooftops in Asia Pacific",
-            "description": "On industrial roofs, compare compact and mid-format modules using roof geometry, lifting limits and the local requirements for the roof assembly. An inverter model and roof layout help narrow the options.",
-            "linkHref": ""
+            "description": "On industrial roofs, compare **compact and mid-format modules** using roof geometry, lifting limits and the local requirements for the roof assembly. An **inverter model and roof layout** help narrow the options."
           },
           "residential": {
             "image": "/images/client/home/scene-residential.webp",
             "imageAlt": "Solar modules on a pitched residential roof",
             "title": "Residential portfolios and installer networks",
-            "description": "Choose the frame finish and visual treatment that suit the roof. Review front and rear views, cable reach and installer documents before selecting a configuration for repeat orders.",
-            "linkHref": ""
+            "description": "Choose the **frame finish and visual treatment** that suit the roof. Review **front and rear views, cable reach and installer documents** before selecting a configuration for repeat orders."
           }
         }
       },
       "documents": {
         "eyebrow": "Documents and project review",
-        "heading": "Technical documents and project review",
-        "body": "Request the datasheet for the exact model under review. Use the standard test condition (STC) table to compare rated power, efficiency, operating voltage and current. For electrical design, check cold-weather open-circuit voltage and input-current limits against the inverter. Check the installation manual for mounting method, clamp zones, mechanical loading and cable connections.\nTell us which conformity documents, warranty terms, packing information or quality records your tender requires. For inspection planning, include your requirements for electroluminescence (EL) imaging, current-voltage (I–V) records and serial traceability. CNX can confirm which documents correspond to the proposed configuration and destination.",
+        "heading": "Technical documents and project review for tenders",
+        "body": "Request the **datasheet** for the exact model under review. Use the **standard test condition (STC) table** to compare rated power, efficiency, operating voltage and current.\nFor electrical design, check **cold-weather open-circuit voltage and input-current limits** against the inverter. Check the **installation manual** for mounting method, clamp zones, mechanical loading and cable connections.\nTell us which **conformity documents, warranty terms, packing information or quality records** your tender requires. For inspection planning, include your requirements for **electroluminescence (EL) imaging, current-voltage (I–V) records and serial traceability**. CNX can confirm which documents correspond to the proposed configuration and destination.",
         "image": "/images/client/manufacturing/technology-4.webp",
         "imageAlt": "Technician inspecting a TOPCon module during quality checks",
-        "imageSide": "right",
-        "caption": "",
-        "ctaLabel": "Request TOPCon Technical Documents",
-        "ctaHref": "#inquiry",
-        "linkLabel": "",
-        "linkHref": ""
+        "ctaLabel": "Request TOPCon documents",
+        "ctaHref": "#inquiry"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -2951,24 +2915,22 @@
         "intro": "",
         "cards": {
           "hjt": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-hjt.webp",
             "imageAlt": "Bifacial HJT solar module",
             "title": "HJT Solar Modules",
-            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
-            "specs": "Heterojunction, Bifacial",
-            "linkLabel": "View Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction (HJT) module formats for utility, commercial and premium residential rooftop projects.",
+            "specs": "Heterojunction · Bifacial",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/hjt",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "odm": {
-            "group": "",
-            "image": "/images/client/products/square/odm-product-range.webp",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
             "imageAlt": "Solar modules for a private-label programme",
             "title": "ODM and Private Label Solar Modules",
-            "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
-            "specs": "Private label, ODM",
-            "linkLabel": "Start a Brief",
+            "description": "Solar modules under your own brand, from an agreed platform to custom formats, samples and market launch documents.",
+            "specs": "Private label · ODM",
+            "linkLabel": "Start a brief",
             "href": "/manufacturing/solar-panels/odm",
             "fallbackHref": "/manufacturing/solar-panels"
           }
@@ -2977,7 +2939,7 @@
       "inquiry": {
         "eyebrow": "Project inquiry",
         "heading": "Request a TOPCon datasheet and quote",
-        "body": "Tell us where the modules will be installed, which format you are considering and how many you expect to need. Include the reference model or layout if you have one.",
+        "body": "Tell us **where the modules will be installed**, **which format** you are considering and **how many** you expect to need. Include the reference model or layout if you have one.",
         "checklistTitle": "",
         "checklistNote": "",
         "formTitle": "",
@@ -2986,7 +2948,7 @@
           "name": {
             "label": "Full name",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Your full name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -2995,7 +2957,7 @@
           "email": {
             "label": "Work email",
             "type": "email",
-            "placeholder": "",
+            "placeholder": "name@company.com",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3004,7 +2966,7 @@
           "company": {
             "label": "Company",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Company name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3013,7 +2975,7 @@
           "country": {
             "label": "Destination country",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "e.g. Japan",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3031,7 +2993,7 @@
           "format": {
             "label": "Preferred format or power class",
             "type": "text",
-            "placeholder": "e.g. 210R mid format, 450 W",
+            "placeholder": "e.g. 210R, 450 W",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3058,7 +3020,7 @@
           "documents": {
             "label": "Required documents",
             "type": "text",
-            "placeholder": "e.g. datasheet, warranty terms, EL records",
+            "placeholder": "e.g. datasheet, EL records",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3067,7 +3029,7 @@
           "message": {
             "label": "Project details (optional)",
             "type": "textarea",
-            "placeholder": "",
+            "placeholder": "Roof type, array size, timeline",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3089,6 +3051,15 @@
         "privacyHref": "/privacy-policy",
         "successHeading": "Thank you.",
         "successBody": "Your TOPCon inquiry has been received. We’ll review the application and destination to identify the relevant format and documentation."
+      },
+      "cta": {
+        "heading": "Your next energy project starts with the right manufacturing partner",
+        "subtext": "",
+        "primaryLabel": "Request a quote",
+        "primaryHref": "/contact",
+        "secondaryLabel": "Explore our solutions",
+        "secondaryHref": "/solutions-projects/solutions",
+        "image": "/images/client/cta/cta-3.webp"
       }
     },
     "odm": {

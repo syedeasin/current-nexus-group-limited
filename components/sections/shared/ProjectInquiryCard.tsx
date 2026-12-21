@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
 import { entries, str } from "@/lib/page-content/read";
+import { cn } from "@/lib/utils";
 
 /**
  * "Project Inquiry Card" beside the FAQs (Figma "Inquiry card", node 419:1206).
@@ -9,18 +10,19 @@ import { entries, str } from "@/lib/page-content/read";
  * product page FAQs, the FAQ block and the case study sidebar.
  *
  * Figma layout: caption + title, a divided checklist, then the M button. The
- * earlier icon tile, description and note are not part of the design; their
- * message keys stay in place so existing content is not lost.
+ * earlier icon tile is not part of the design. `wide` is the version under a
+ * centred FAQ (Figma Template B): title left, button and note right, and no
+ * checklist because the page shows those points as chips above.
  */
-export default async function ProjectInquiryCard({ ctaHref }: { ctaHref?: string }) {
+export default async function ProjectInquiryCard({ ctaHref, wide = false }: { ctaHref?: string; wide?: boolean }) {
   const t = await getTranslations("home.faq.inquiry");
   const points = entries(t.raw("points" as never))
     .map(([id, point]) => ({ id, text: str(point, "text") }))
     .filter((point) => point.text);
 
   return (
-    <div className="flex w-full flex-col items-start gap-24 rounded-16 bg-neutral-1 p-32 text-white">
-      <div className="flex w-full flex-col gap-8">
+    <div className={cn("flex w-full flex-col items-start gap-24 rounded-16 bg-neutral-1 p-32 text-white", wide && "lg:flex-row lg:items-center lg:gap-40")}>
+      <div className={cn("flex w-full flex-col gap-8", wide && "lg:w-auto lg:flex-1")}>
         <span className="text-[12px] font-semibold uppercase leading-[16px] tracking-[1px] text-secondary">
           {t("subtitle")}
         </span>
@@ -31,7 +33,7 @@ export default async function ProjectInquiryCard({ ctaHref }: { ctaHref?: string
         </h3>
       </div>
 
-      {points.length > 0 && (
+      {!wide && points.length > 0 && (
         <ul className="flex w-full flex-col gap-14 border-t border-white/10 pt-24">
           {points.map((point) => (
             <li
@@ -45,10 +47,13 @@ export default async function ProjectInquiryCard({ ctaHref }: { ctaHref?: string
         </ul>
       )}
 
-      <Button href={ctaHref || t("ctaHref")} size="lg" className="tracking-[-0.5px]!">
-        {t("cta")}
-        <ArrowRight size={BUTTON_ICON_SIZE} aria-hidden="true" />
-      </Button>
+      <div className={cn("flex flex-col items-start gap-16", wide && "lg:w-300 lg:shrink-0")}>
+        <Button href={ctaHref || t("ctaHref")} size="lg" className="tracking-[-0.5px]!">
+          {t("cta")}
+          <ArrowRight size={BUTTON_ICON_SIZE} aria-hidden="true" />
+        </Button>
+        {wide && t("note") ? <p className="lg:max-w-240 text-[14px] font-medium leading-[20px] tracking-[-0.3px] text-neutral-8">{t("note")}</p> : null}
+      </div>
     </div>
   );
 }

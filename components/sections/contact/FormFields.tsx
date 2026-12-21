@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import DatePicker from "@/components/sections/contact/DatePicker";
+import FilePicker from "@/components/sections/contact/FilePicker";
+import { cn } from "@/lib/utils";
 import { FIELD_MAX_LENGTH, INQUIRY_FILE_ACCEPT, type ContactField } from "@/lib/inquiries/form-fields";
 
 /**
@@ -17,22 +20,29 @@ const AUTOCOMPLETE: Record<string, string> = {
   country: "country-name",
 };
 
-export const INPUT_CLASS =
+const INPUT_CLASS =
   "w-full rounded-12 border border-neutral-10 bg-white px-16 py-14 text-p3 text-neutral-1 outline-none transition-colors duration-200 placeholder:text-neutral-7 focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[invalid=true]:border-error";
+
+const COMPACT_INPUT_CLASS =
+  "min-h-48 w-full rounded-8 border border-neutral-10 bg-white px-16 py-11 text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-neutral-1 outline-none transition-colors duration-200 placeholder:text-neutral-4 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[invalid=true]:border-error";
 
 export function FieldControl({
   field,
+  compact = false,
   idPrefix,
   describedBy,
   invalid,
   defaultValue,
 }: {
   field: ContactField;
+  /** Figma "Form field": 48px controls with an 8px radius, one-line message box, designed file picker. */
+  compact?: boolean;
   idPrefix: string;
   describedBy?: string;
   invalid: boolean;
   defaultValue?: string;
 }) {
+  const inputClass = compact ? COMPACT_INPUT_CLASS : INPUT_CLASS;
   const common = {
     id: `${idPrefix}-${field.id}`,
     name: field.id,
@@ -41,6 +51,7 @@ export function FieldControl({
     "aria-describedby": describedBy,
   };
   if (field.type === "file") {
+    if (compact) return <FilePicker {...common} accept={INQUIRY_FILE_ACCEPT} className={inputClass} />;
     return (
       <input
         {...common}
@@ -56,7 +67,7 @@ export function FieldControl({
         {...common}
         defaultValue={defaultValue}
         placeholder={field.placeholder || undefined}
-        className={INPUT_CLASS}
+        className={inputClass}
       />
     );
   }
@@ -65,16 +76,16 @@ export function FieldControl({
       <textarea
         {...common}
         maxLength={FIELD_MAX_LENGTH.textarea}
-        rows={6}
+        rows={compact ? 1 : 6}
         defaultValue={defaultValue}
         placeholder={field.placeholder || undefined}
-        className={`${INPUT_CLASS} resize-y`}
+        className={`block ${inputClass} resize-y ${compact ? "min-h-48 [field-sizing:content]" : ""}`}
       />
     );
   }
   if (field.type === "select") {
-    return (
-      <select {...common} defaultValue={defaultValue ?? ""} className={INPUT_CLASS}>
+    const select = (
+      <select {...common} defaultValue={defaultValue ?? ""} className={compact ? cn(inputClass, "cursor-pointer appearance-none truncate pr-44 has-[option[value='']:checked]:text-neutral-4") : inputClass}>
         <option value="" disabled={field.required}>
           {field.placeholder || "—"}
         </option>
@@ -84,6 +95,13 @@ export function FieldControl({
           </option>
         ))}
       </select>
+    );
+    if (!compact) return select;
+    return (
+      <span className="relative block">
+        {select}
+        <ChevronDown size={20} aria-hidden="true" className="pointer-events-none absolute top-14 right-16 text-neutral-5" />
+      </span>
     );
   }
   return (
@@ -95,7 +113,7 @@ export function FieldControl({
       autoComplete={AUTOCOMPLETE[field.id]}
       defaultValue={defaultValue}
       placeholder={field.placeholder || undefined}
-      className={INPUT_CLASS}
+      className={inputClass}
     />
   );
 }

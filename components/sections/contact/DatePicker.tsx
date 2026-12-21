@@ -151,7 +151,7 @@ export default function DatePicker({ id, name, defaultValue, placeholder, requir
         aria-expanded={open}
         aria-controls={dialogId}
         onClick={() => (open ? setOpen(false) : openPicker())}
-        className={cn(className, "flex items-center justify-between gap-12 text-left", !value && "text-neutral-7")}
+        className={cn(className, "flex items-center justify-between gap-12 text-left", !value && "text-neutral-4")}
         {...aria}
       >
         <span className="truncate">{label}</span>

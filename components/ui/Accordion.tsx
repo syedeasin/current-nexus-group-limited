@@ -24,6 +24,9 @@ export interface AccordionItem {
 interface AccordionProps {
   items: AccordionItem[];
   defaultOpenId?: string;
+  /** Controlled open item (null = all closed). Pass together with `onOpenChange`. */
+  openId?: string | null;
+  onOpenChange?: (id: string | null) => void;
   /** Heading level wrapping each trigger button. Defaults to h3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   className?: string;
@@ -41,6 +44,8 @@ interface AccordionProps {
 export default function Accordion({
   items,
   defaultOpenId,
+  openId: controlledOpenId,
+  onOpenChange,
   headingLevel = 3,
   className,
   itemClassName,
@@ -51,7 +56,9 @@ export default function Accordion({
   renderItem,
   indicator,
 }: AccordionProps) {
-  const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? null);
+  const [ownOpenId, setOwnOpenId] = useState<string | null>(defaultOpenId ?? null);
+  const openId = controlledOpenId === undefined ? ownOpenId : controlledOpenId;
+  const setOpenId = onOpenChange ?? setOwnOpenId;
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const baseId = useId();
   const HeadingTag = `h${headingLevel}` as ElementType;

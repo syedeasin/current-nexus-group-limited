@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import PageBanner from "@/components/sections/shared/PageBanner";
+import CollectionHero from "@/components/sections/manufacturing/CollectionHero";
 import ProductGrid from "@/components/sections/manufacturing/ProductGrid";
 import WhyChooseCategory from "@/components/sections/manufacturing/WhyChooseCategory";
 import CtaBand from "@/components/sections/shared/CtaBand";
@@ -17,11 +17,7 @@ export default async function CategoryPage({ category }: { category: ProductCate
 
   return (
     <>
-      <PageBanner
-        eyebrowLabel={t("banner.eyebrow")}
-        heading={t("banner.heading")}
-        image={{ src: t("banner.image") }}
-      />
+      <CollectionHero eyebrow={t("banner.eyebrow")} heading={t("banner.heading")} image={t("banner.image")} />
       <ProductGrid category={category} />
       <WhyChooseCategory category={category} />
       <CtaBand image={{ src: t("ctaImage") }} />

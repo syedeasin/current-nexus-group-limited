@@ -98,7 +98,6 @@ export default function RelatedProducts({
                   title={item.title}
                   description={item.body}
                   learnMoreLabel={learnMoreLabel}
-                  featured={item.featured}
                 />
               </Reveal>
             );

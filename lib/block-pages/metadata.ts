@@ -17,7 +17,8 @@ export async function blockPageMetadata(page: BlockPageDef, locale: string, path
   const hero = getAt(tree, "hero");
   const title = str(meta, "title") || page.label;
   const description = str(meta, "description") || undefined;
-  const image = str(hero, "image");
+  // Pages whose banner shows a cut-out product set their own share image.
+  const image = str(meta, "image") || str(hero, "image");
   const url = toAbsolute(`/${locale}${path}`);
   return {
     title: pageTitle(title),

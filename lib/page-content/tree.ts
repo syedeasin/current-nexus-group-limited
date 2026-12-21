@@ -240,7 +240,7 @@ export const OPTIONAL_LINK_KEYS = new Set<string>(["linkHref", "datasheetHref", 
  * Text that may be left empty even when the default has some — the page then
  * leaves it out. Brand-page keys only, so no existing page loses a required field.
  */
-export const OPTIONAL_TEXT_KEYS = new Set<string>(["linkLabel", "results", "summary", "placeholder"]);
+export const OPTIONAL_TEXT_KEYS = new Set<string>(["linkLabel", "results", "summary", "placeholder", "diagram"]);
 
 export function fieldKind(key: string, defaultValue: string): FieldKind {
   if (key in CHOICE_FIELDS) return "choice";

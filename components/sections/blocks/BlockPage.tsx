@@ -17,7 +17,16 @@ import {
   type BlockTone,
 } from "@/components/sections/blocks/ContentBlocks";
 import { Buyers, CaseExample, Comparison, Routes, TrustStrip } from "@/components/sections/blocks/RevampingBlocks";
-import { FormatCards, SectionMenu, SpecTable, TextMedia } from "@/components/sections/blocks/ProductBlocks";
+import { SectionMenu, SpecTable, TextMedia } from "@/components/sections/blocks/ProductBlocks";
+import ApplicationCarousel from "@/components/sections/technology/ApplicationCarousel";
+import ApplicationList from "@/components/sections/technology/ApplicationList";
+import ApplicationRows from "@/components/sections/technology/ApplicationRows";
+import CenteredFaq from "@/components/sections/technology/CenteredFaq";
+import Documents from "@/components/sections/technology/Documents";
+import Formats from "@/components/sections/technology/Formats";
+import ProductHero from "@/components/sections/technology/ProductHero";
+import RelatedCards from "@/components/sections/technology/RelatedCards";
+import { TechnologyPhotos, TechnologySplit } from "@/components/sections/technology/Technology";
 import { BLOCK_PAGES_NAMESPACE, getBlockPage, type BlockKind, type BlockSectionDef } from "@/lib/block-pages/config";
 import { bool, str } from "@/lib/page-content/read";
 import { getAt, isTree, type MessageTree } from "@/lib/page-content/tree";
@@ -36,16 +45,31 @@ const TONED: Partial<Record<BlockKind, (props: BlockProps) => React.ReactNode | 
   buyers: Buyers,
   caseExample: CaseExample,
   trust: TrustStrip,
-  formats: FormatCards,
   table: SpecTable,
   textMedia: TextMedia,
 };
 
+/** Sections of the BC / HJT / TOPCon pages (Figma Template B); each draws its own background. */
+const TECHNOLOGY: Partial<Record<BlockKind, (data: MessageTree) => React.ReactNode>> = {
+  productHero: (data) => <ProductHero data={data} />,
+  formats: (data) => <Formats data={data} />,
+  technologyDark: (data) => <TechnologySplit data={data} dark />,
+  technologyLight: (data) => <TechnologySplit data={data} dark={false} />,
+  technologyPhotos: (data) => <TechnologyPhotos data={data} />,
+  applicationCarousel: (data) => <ApplicationCarousel data={data} />,
+  applicationList: (data) => <ApplicationList data={data} />,
+  applicationRows: (data) => <ApplicationRows data={data} />,
+  documents: (data) => <Documents data={data} />,
+  documentsTall: (data) => <Documents data={data} tall />,
+  centeredFaq: (data) => <CenteredFaq data={data} />,
+  relatedCards: (data) => <RelatedCards data={data} />,
+};
+
 /** Kinds that need no anchor wrapper: the banner, the sticky menu (a wrapper would end its sticky run) and the form (sets its own id). */
-const ANCHORLESS = new Set<BlockKind>(["hero", "sectionNav", "inquiry"]);
+const ANCHORLESS = new Set<BlockKind>(["hero", "productHero", "sectionNav", "inquiry"]);
 
 /** Kinds that draw their own fixed background, so the white / grey rhythm skips them. */
-const OWN_BACKGROUND = new Set<BlockKind>(["hero", "cta", "features", "sectionNav"]);
+const OWN_BACKGROUND = new Set<BlockKind>(["hero", "cta", "features", "sectionNav", ...(Object.keys(TECHNOLOGY) as BlockKind[])]);
 
 function renderSection(pageKey: string, section: BlockSectionDef, data: MessageTree, tone: BlockTone) {
   switch (section.kind) {
@@ -71,6 +95,8 @@ function renderSection(pageKey: string, section: BlockSectionDef, data: MessageT
       );
     }
     default: {
+      const technology = TECHNOLOGY[section.kind];
+      if (technology) return technology(data);
       const Block = TONED[section.kind];
       return Block ? <Block data={data} tone={tone} /> : null;
     }

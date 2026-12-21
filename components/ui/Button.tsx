@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "outline" | "light" | "ghost";
 type ButtonSize = "lg" | "sm" | "xl";
 
 interface ButtonSharedProps {
@@ -42,6 +42,8 @@ const variantStyles: Record<ButtonVariant, string> = {
     "border border-white/10 bg-white/5 text-white backdrop-blur-[10.45px] hover:bg-white/10",
   outline:
     "border border-secondary bg-transparent text-secondary hover:bg-secondary hover:text-neutral-1",
+  /** Figma: Button / Outline on light sections. White fill, light grey border. */
+  light: "border border-neutral-10 bg-white text-neutral-1 hover:border-neutral-1 active:bg-surface-2",
   ghost: "bg-transparent text-neutral-1 hover:text-secondary",
 };
 

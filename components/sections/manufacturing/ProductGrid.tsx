@@ -2,44 +2,39 @@ import { getTranslations } from "next-intl/server";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import ManufacturingProductCard from "@/components/sections/manufacturing/ProductCard";
+import { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
 import type { ProductCategory } from "@/lib/data/manufacturing";
-import { bool, entries, str } from "@/lib/page-content/read";
+import { stagger } from "@/lib/motion/timing";
+import { entries, str } from "@/lib/page-content/read";
+import { cn } from "@/lib/utils";
 
-const CARD_STEP_MS = 80;
-const CARD_STAGGER_CAP_MS = 400;
-
+/** Product cards of a collection page, an editable list (Dashboard → Pages → Manufacturing → Product cards). */
 export default async function ProductGrid({ category }: { category: ProductCategory }) {
   const t = await getTranslations(`${category.namespace}.products`);
-  // Cards are an editable list (Dashboard → Pages → Manufacturing → <category> → Product cards).
   const products = entries(t.raw("items" as never));
 
   return (
-    <section id="products" className="w-full scroll-mt-96 bg-white pt-48 pb-64 md:pt-80 md:pb-100">
-      <Container>
-        <div className="grid grid-cols-1 gap-24 md:grid-cols-2">
-          {products.map(([id, product], index) => {
-            const delay = Math.min(index * CARD_STEP_MS, CARD_STAGGER_CAP_MS);
-            // An odd last card (five panel lines, revision 1213) sits centred under the pairs.
-            const loneLast = products.length % 2 === 1 && index === products.length - 1;
-            return (
-              <Reveal
-                key={id}
-                as="div"
-                delay={delay}
-                className={loneLast ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : undefined}
-              >
-                <ManufacturingProductCard
-                  href={str(product, "href") || `/manufacturing/${category.slug}`}
-                  image={str(product, "image")}
-                  title={str(product, "title")}
-                  description={str(product, "description")}
-                  learnMoreLabel={t("learnMoreLabel")}
-                  featured={bool(product, "featured")}
-                />
-              </Reveal>
-            );
-          })}
-        </div>
+    <section id="products" className="w-full scroll-mt-96 bg-white">
+      <Container className={SECTION_PADDING}>
+        {/* Four half-columns, so an odd last card can sit centred at one card's width. */}
+        <ul className="grid grid-cols-1 gap-16 md:grid-cols-4 lg:gap-20 xl:gap-24">
+          {products.map(([id, product], index) => (
+            <Reveal
+              key={id}
+              as="li"
+              delay={stagger(index % 2)}
+              className={cn("md:col-span-2", products.length % 2 === 1 && index === products.length - 1 && "md:col-start-2")}
+            >
+              <ManufacturingProductCard
+                href={str(product, "href") || `/manufacturing/${category.slug}`}
+                image={str(product, "image")}
+                title={str(product, "title")}
+                description={str(product, "description")}
+                learnMoreLabel={t("learnMoreLabel")}
+              />
+            </Reveal>
+          ))}
+        </ul>
       </Container>
     </section>
   );

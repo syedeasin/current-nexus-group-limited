@@ -3,6 +3,7 @@ import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/motion/TextReveal";
 import Heading from "@/components/ui/Heading";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import FaqJsonLd from "@/components/sections/blocks/FaqJsonLd";
 import FaqAccordion from "@/components/sections/home/faq/FaqAccordion";
 import ProjectInquiryCard from "@/components/sections/shared/ProjectInquiryCard";
 import { entries, str } from "@/lib/page-content/read";
@@ -21,19 +22,9 @@ export default function BlockFaq({ data, tone }: { data: MessageTree; tone: Bloc
     .filter((item) => item.question && item.answer);
   if (questions.length === 0) return null;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: questions.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
-
   return (
     <section aria-label={str(data, "heading")} className={cn("w-full py-64 md:py-80 xl:py-120", tone === "muted" ? "bg-surface-2" : "bg-white")}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <FaqJsonLd questions={questions} />
       <Container>
         <div className="faq-grid w-full">
           <div className="faq-aside">

@@ -14,12 +14,13 @@ export interface SectionNavLink {
 /**
  * In-page section menu under a product page's banner (Module Formats ·
  * Technology · … · Project Inquiry). It sticks to the top of the window while
- * the page scrolls and marks the section currently in view; on phones the
- * row scrolls sideways.
+ * the page scrolls and underlines the section currently in view (Figma "Page
+ * nav"); on phones the row scrolls sideways.
  */
 export default function SectionNav({ label, links }: { label: string; links: SectionNavLink[] }) {
-  const [current, setCurrent] = useState<string | null>(null);
+  const [current, setCurrent] = useState<string | null>(links[0]?.href ?? null);
   const navRef = useRef<HTMLElement | null>(null);
+  const listRef = useRef<HTMLUListElement | null>(null);
 
   // Jumping up brings the site header back over the page, so the section has
   // to land below both bars; jumping down hides the header, so only this menu
@@ -49,22 +50,39 @@ export default function SectionNav({ label, links }: { label: string; links: Sec
       .filter((node): node is HTMLElement => Boolean(node));
     if (targets.length === 0) return;
 
-    // A section counts as current once its top passes the upper third of the window.
-    const observer = new IntersectionObserver(
-      (records) => {
-        const visible = records.filter((record) => record.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setCurrent(`#${visible[0].target.id}`);
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-    targets.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    // The current section is the last one whose top has passed 40% of the window;
+    // over the banner, before any has, it is the first.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const passed = targets.filter((node) => node.getBoundingClientRect().top <= line);
+      setCurrent(`#${(passed.at(-1) ?? targets[0]).id}`);
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [links]);
 
+  // On small screens, keep the marked tab in view as the page scrolls.
+  useEffect(() => {
+    const list = listRef.current;
+    const tab = list?.querySelector<HTMLElement>("[aria-current]");
+    if (list && tab) list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+  }, [current]);
+
   return (
-    <nav ref={navRef} aria-label={label} className="sticky top-0 z-30 w-full border-b border-neutral-10 bg-white/95 backdrop-blur-md transition-[top] duration-300 ease-out motion-reduce:transition-none [html[data-header=shown]_&]:top-56 xl:[html[data-header=shown]_&]:top-88">
+    <nav ref={navRef} aria-label={label} className="sticky top-0 z-30 w-full border-b border-neutral-9 bg-white transition-[top] duration-300 ease-out motion-reduce:transition-none [html[data-header=shown]_&]:top-56 xl:[html[data-header=shown]_&]:top-88">
       <Container>
-        <ul className="-mx-4 flex gap-4 overflow-x-auto py-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul ref={listRef} className="relative -mx-[var(--gutter)] flex gap-24 overflow-x-auto px-[var(--gutter)] lg:gap-32 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {links.map((link) => {
             const active = current === link.href;
             return (
@@ -74,8 +92,8 @@ export default function SectionNav({ label, links }: { label: string; links: Sec
                   onClick={(event) => handleJump(event, link.href)}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "inline-flex h-40 items-center whitespace-nowrap rounded-full px-16 text-p4 font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary",
-                    active ? "bg-neutral-1 text-white" : "text-neutral-3 hover:bg-surface-2 hover:text-neutral-1"
+                    "inline-flex h-58 items-center whitespace-nowrap border-b-2 text-[15px] leading-[24px] transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary",
+                    active ? "border-neutral-1 font-semibold text-neutral-1" : "border-transparent font-medium text-neutral-3 hover:text-neutral-1"
                   )}
                 >
                   {link.label}
