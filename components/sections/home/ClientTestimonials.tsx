@@ -17,10 +17,10 @@ const CONTENT_STEP_MS = 80;
 /**
  * Homepage → Client success story (Figma: Section / Client story). Shows a real
  * case study from News → Case Studies (the slug set in Pages → Homepage, else
- * the newest one): its quote, facts and results, with "View case study" opening
- * that case. The Pages copy (logo, quote, client, location, capacity, results,
- * project photos, highlighted phrases) fills in what the case does not have;
- * with no case the link is left out. Layout per width: see ClientStoryCard.
+ * the newest one): its facts and results, with "View case study" opening that
+ * case. The quote comes from the Pages copy, else from the case. The other Pages
+ * copy (logo, client, location, capacity, results, project photos) fills in what
+ * the case does not have; with no case the link is left out. Layout per width: see ClientStoryCard.
  */
 export default async function ClientTestimonials() {
   const t = await getTranslations("home.testimonials");
@@ -34,7 +34,11 @@ export default async function ClientTestimonials() {
   const setHref = t("ctaHref").trim();
   const href = (setHref && setHref !== "/projects" ? setHref : "") || highlight?.href || "";
 
-  const quote = details?.quote || t("quote").replace(/^"|"$/g, "");
+  // The Pages quote is the edited homepage version, with highlighted phrases. The
+  // case's own quote and its author are used together, only when that is empty.
+  const pageQuote = t("quote").replace(/^"|"$/g, "").trim();
+  const quote = pageQuote || details?.quote || "";
+  const attribution = pageQuote ? null : details;
   const clientName = details?.client || t("clientName");
   const location = details?.location || t("location");
   const facts = [
@@ -79,8 +83,8 @@ export default async function ClientTestimonials() {
           caption={[details?.client || t("clientWordmark"), location].filter(Boolean).join(", ")}
           quote={quote}
           highlights={highlights}
-          author={details?.quoteAuthor ?? ""}
-          role={details?.quoteRole ?? ""}
+          author={attribution?.quoteAuthor ?? ""}
+          role={attribution?.quoteRole ?? ""}
           clientName={details?.client || t("clientWordmark")}
           logo={t("logo")}
           href={href}

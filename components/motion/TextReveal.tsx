@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { use, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks/useMediaQuery";
 import { observeOnce } from "@/lib/motion/observer";
@@ -90,6 +90,22 @@ interface Counter {
   index: number;
 }
 
+const REACT_LAZY_TYPE = Symbol.for("react.lazy");
+
+/**
+ * Children that come from a server component can reach us as a lazy reference
+ * during SSR and as a plain element in the browser. Left unresolved, the server
+ * would skip splitting text the client splits, which breaks hydration.
+ */
+function lazyPayload(node: ReactNode): PromiseLike<ReactNode> | null {
+  if (typeof node !== "object" || node === null) return null;
+
+  const { $$typeof, _payload } = node as { $$typeof?: symbol; _payload?: unknown };
+  if ($$typeof !== REACT_LAZY_TYPE || typeof _payload !== "object" || _payload === null) return null;
+
+  return "then" in _payload ? (_payload as PromiseLike<ReactNode>) : null;
+}
+
 /**
  * Walks the rendered child tree and replaces bare text with masked word spans,
  * leaving every element (and its props) untouched.
@@ -102,6 +118,13 @@ function splitWords(
   staggerMs: number
 ): ReactNode {
   if (node === null || node === undefined || typeof node === "boolean") return null;
+
+  const payload = lazyPayload(node);
+  if (payload) {
+    // `use` is the one hook React allows inside conditions and loops.
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    return splitWords(use(payload as Promise<ReactNode>), counter, hidden, delay, staggerMs);
+  }
 
   if (typeof node === "number") {
     return wrapWord(String(node), counter, hidden, delay, staggerMs);
