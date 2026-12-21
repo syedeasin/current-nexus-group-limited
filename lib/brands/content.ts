@@ -2,6 +2,7 @@ import type { BrandCategory } from "@prisma/client";
 import { bool, entries, str } from "@/lib/page-content/read";
 import { getAt, mergeNode, type MessageTree } from "@/lib/page-content/tree";
 import { readContactFields, type ContactField } from "@/lib/inquiries/form-fields";
+import { productImage } from "@/lib/brands/images";
 import { brandTemplate } from "@/lib/brands/template";
 
 /**
@@ -15,6 +16,7 @@ export interface BrandTextItem {
   icon: string;
   title: string;
   body: string;
+  image: string;
 }
 
 export interface BrandSpec {
@@ -32,29 +34,15 @@ export interface BrandProduct {
   datasheetHref: string;
 }
 
-export interface BrandScenario {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-}
-
-export interface BrandCase {
-  id: string;
-  image: string;
-  title: string;
-  location: string;
-  application: string;
-  products: string;
-  role: string;
-  results: string;
-  caseHref: string;
-}
-
 export interface BrandFaqItem {
   id: string;
   question: string;
   answer: string;
+}
+
+interface Photo {
+  image: string;
+  imageAlt: string;
 }
 
 interface Section {
@@ -75,28 +63,19 @@ export interface BrandContent {
     secondaryHref: string;
     backgroundImage: string;
   };
-  overview: Section & { paragraphs: string[] };
+  overview: Section & Photo & { paragraphs: string[] };
   products: Section & {
-    allLabel: string;
+    specificationLabel: string;
+    nextStepLabel: string;
     viewSpecsLabel: string;
     datasheetLabel: string;
     quoteLabel: string;
     closeLabel: string;
     items: BrandProduct[];
   };
-  advantages: Section & { items: BrandTextItem[] };
-  buyers: Section & { items: BrandTextItem[] };
+  advantages: Section & Photo & { items: BrandTextItem[] };
+  buyers: Section & Photo & { items: BrandTextItem[] };
   documents: Section & { paragraphs: string[]; ctaLabel: string; ctaHref: string; items: BrandTextItem[] };
-  applications: Section & { previousLabel: string; nextLabel: string; items: BrandScenario[] };
-  cases: Section & {
-    locationLabel: string;
-    applicationLabel: string;
-    productsLabel: string;
-    roleLabel: string;
-    resultsLabel: string;
-    readLabel: string;
-    items: BrandCase[];
-  };
   procurement: Section & { paragraphs: string[]; ctaLabel: string; ctaHref: string; steps: BrandTextItem[] };
   faq: Section & { items: BrandFaqItem[] };
   inquiry: { eyebrow: string; heading: string; body: string; submitLabel: string; fields: ContactField[] };
@@ -114,12 +93,17 @@ function section(tree: unknown): Section {
   return { hidden: bool(tree, "hideSection"), eyebrow: str(tree, "eyebrow"), heading: str(tree, "heading") };
 }
 
+function photo(tree: unknown): Photo {
+  return { image: str(tree, "image"), imageAlt: str(tree, "imageAlt") };
+}
+
 function textItems(raw: unknown): BrandTextItem[] {
   return entries(raw).map(([id, item]) => ({
     id,
     icon: str(item, "icon"),
     title: str(item, "title"),
     body: str(item, "body"),
+    image: str(item, "image"),
   }));
 }
 
@@ -137,8 +121,8 @@ export function readBrandContent(name: string, category: BrandCategory, stored: 
   const overview = at("overview");
   const products = at("products");
   const documents = at("documents");
-  const applications = at("applications");
-  const cases = at("cases");
+  const advantages = at("advantages");
+  const buyers = at("buyers");
   const procurement = at("procurement");
   const faq = at("faq");
   const inquiry = at("inquiry");
@@ -156,17 +140,18 @@ export function readBrandContent(name: string, category: BrandCategory, stored: 
       secondaryHref: str(hero, "secondaryHref"),
       backgroundImage: str(hero, "backgroundImage"),
     },
-    overview: { ...section(overview), paragraphs: paragraphs(str(overview, "body")) },
+    overview: { ...section(overview), ...photo(overview), paragraphs: paragraphs(str(overview, "body")) },
     products: {
       ...section(products),
-      allLabel: str(products, "allLabel"),
+      specificationLabel: str(products, "specificationLabel"),
+      nextStepLabel: str(products, "nextStepLabel"),
       viewSpecsLabel: str(products, "viewSpecsLabel"),
       datasheetLabel: str(products, "datasheetLabel"),
       quoteLabel: str(products, "quoteLabel"),
       closeLabel: str(products, "closeLabel"),
       items: entries(getAt(products, "items")).map(([id, item]) => ({
         id,
-        image: str(item, "image"),
+        image: productImage(str(item, "series"), str(item, "image")),
         series: str(item, "series"),
         category: str(item, "category"),
         specs: entries(item.specs)
@@ -176,45 +161,14 @@ export function readBrandContent(name: string, category: BrandCategory, stored: 
         datasheetHref: str(item, "datasheetHref"),
       })),
     },
-    advantages: { ...section(at("advantages")), items: textItems(getAt(at("advantages"), "items")) },
-    buyers: { ...section(at("buyers")), items: textItems(getAt(at("buyers"), "items")) },
+    advantages: { ...section(advantages), ...photo(advantages), items: textItems(getAt(advantages, "items")) },
+    buyers: { ...section(buyers), ...photo(buyers), items: textItems(getAt(buyers, "items")) },
     documents: {
       ...section(documents),
       paragraphs: paragraphs(str(documents, "body")),
       ctaLabel: str(documents, "ctaLabel"),
       ctaHref: str(documents, "ctaHref"),
       items: textItems(getAt(documents, "items")),
-    },
-    applications: {
-      ...section(applications),
-      previousLabel: str(applications, "previousLabel"),
-      nextLabel: str(applications, "nextLabel"),
-      items: entries(getAt(applications, "items")).map(([id, item]) => ({
-        id,
-        title: str(item, "title"),
-        description: str(item, "description"),
-        image: str(item, "image"),
-      })),
-    },
-    cases: {
-      ...section(cases),
-      locationLabel: str(cases, "locationLabel"),
-      applicationLabel: str(cases, "applicationLabel"),
-      productsLabel: str(cases, "productsLabel"),
-      roleLabel: str(cases, "roleLabel"),
-      resultsLabel: str(cases, "resultsLabel"),
-      readLabel: str(cases, "readLabel"),
-      items: entries(getAt(cases, "items")).map(([id, item]) => ({
-        id,
-        image: str(item, "image"),
-        title: str(item, "title"),
-        location: str(item, "location"),
-        application: str(item, "application"),
-        products: str(item, "products"),
-        role: str(item, "role"),
-        results: str(item, "results"),
-        caseHref: str(item, "caseHref"),
-      })),
     },
     procurement: {
       ...section(procurement),

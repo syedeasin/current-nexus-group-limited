@@ -96,7 +96,6 @@ export default function ContactForm() {
             id={`contact-${field.id}`}
             label={field.label}
             required={field.required}
-            hint={field.type === "file" ? t("fileHint") : undefined}
             error={err(field.id)}
             className={field.fullWidth ? "md:col-span-2" : ""}
           >

@@ -26,25 +26,18 @@ export const BRAND_CONTENT_SECTIONS: BrandEditorSection[] = [
     id: "products",
     label: "Product display",
     path: "brand.products",
-    description: "Each product: photo, series, category and 3 to 5 key parameters. Filter tabs appear when products have two or more categories. A product without a photo shows the brand logo.",
+    description: "Each product: photo, series, category and 3 to 5 key parameters. They are compared side by side, three to a table; a parameter a product does not have shows “—”. A product without a photo shows the brand logo.",
   },
   { id: "advantages", label: "Product advantages", path: "brand.advantages" },
   { id: "buyers", label: "For the buyers", path: "brand.buyers", description: "Numbered 01, 02… in this order." },
   { id: "documents", label: "Technical documents & certifications", path: "brand.documents", description: "Leave a blank line between paragraphs." },
-  { id: "applications", label: "Application scenarios", path: "brand.applications" },
-  {
-    id: "cases",
-    label: "Case studies",
-    path: "brand.cases",
-    description: "Hidden until you add verified projects — untick “Hide this section” when they are ready.",
-  },
-  { id: "procurement", label: "Procurement & delivery support", path: "brand.procurement", description: "Leave a blank line between paragraphs." },
+  { id: "procurement", label: "Procurement & delivery support", path: "brand.procurement", description: "Each step has its own photo, shown while that step is selected." },
   { id: "faq", label: "FAQ", path: "brand.faq" },
   {
     id: "inquiry",
     label: "Final inquiry form",
     path: "brand.inquiry",
     description:
-      "Add, remove, reorder or hide fields and choose which are required. The Email field is always shown. The “Product Series / Model” field is filled in when a visitor clicks a product's “Request a Quote”. Requests arrive in Dashboard → Inquiries.",
+      "Add, remove, reorder or hide fields and choose which are required. The Email field is always shown. The “Product Series / Model” field is filled in when a visitor clicks a product's “Request a quote”. Requests arrive in Dashboard → Inquiries.",
   },
 ];

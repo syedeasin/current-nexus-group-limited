@@ -7,11 +7,13 @@ import { cn } from "@/lib/utils";
 interface CountUpProps {
   value: number;
   suffix?: string;
+  /** Pads with zeros, e.g. "06". */
+  minDigits?: number;
   duration?: number;
   className?: string;
 }
 
-export default function CountUp({ value, suffix = "", duration = 1600, className }: CountUpProps) {
+export default function CountUp({ value, suffix = "", minDigits = 1, duration = 1600, className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
   const [display, setDisplay] = useState(0);
@@ -53,9 +55,9 @@ export default function CountUp({ value, suffix = "", duration = 1600, className
     <span
       ref={ref}
       className={cn("inline-block tabular-nums", className)}
-      style={{ minWidth: `${String(value).length + suffix.length}ch` }}
+      style={{ minWidth: `${Math.max(String(value).length, minDigits) + suffix.length}ch` }}
     >
-      {reducedMotion ? value : display}
+      {String(reducedMotion ? value : display).padStart(minDigits, "0")}
       {suffix}
     </span>
   );

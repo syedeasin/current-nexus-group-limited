@@ -1,22 +1,15 @@
 import { getTranslations } from "next-intl/server";
 import Container from "@/components/layout/Container";
-import FaqSection from "@/components/sections/product/FaqSection";
+import CenteredFaq from "@/components/sections/technology/CenteredFaq";
+import SectionHeader, { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
 import CtaBand from "@/components/sections/shared/CtaBand";
 import BrandHero from "@/components/brands/BrandHero";
 import BrandProducts from "@/components/brands/BrandProducts";
 import BrandInquiryForm from "@/components/brands/BrandInquiryForm";
-import {
-  BrandAdvantages,
-  BrandApplications,
-  BrandCaseStudies,
-  BrandDocuments,
-  BrandNumberedGrid,
-  BrandOverview,
-  BrandProcurement,
-  SectionHeader,
-} from "@/components/brands/BrandSections";
+import { BrandAdvantages, BrandBuyers, BrandDocuments, BrandOverview, BrandProcurement } from "@/components/brands/BrandSections";
 import { brandEntryHref } from "@/config/nav.config";
 import { toAbsolute } from "@/lib/manufacturing/metadata";
+import { cn } from "@/lib/utils";
 import type { BrandContent } from "@/lib/brands/content";
 
 interface BrandPageTemplateProps {
@@ -28,14 +21,14 @@ interface BrandPageTemplateProps {
 }
 
 /**
- * One Tier 1 brand landing page, in the order of the client brief: hero,
- * overview, products, advantages, for the buyers, documents, applications,
- * case studies, procurement support, FAQ, final inquiry. Every section but
- * the hero and the form can be switched off per brand in the dashboard.
+ * One Tier 1 brand landing page (Figma part 05): hero, overview, products,
+ * advantages, buyer checklist, documents, procurement support, FAQ and the
+ * inquiry form. Every section but the hero and the form can be switched off
+ * per brand in the dashboard.
  */
 export default async function BrandPageTemplate({ name, slug, logo, locale, content }: BrandPageTemplateProps) {
   const t = await getTranslations("tier1Brands.brandPage");
-  const { overview, products, advantages, buyers, documents, applications, cases, procurement, faq } = content;
+  const { overview, products, advantages, buyers, documents, procurement, faq } = content;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -83,52 +76,32 @@ export default async function BrandPageTemplate({ name, slug, logo, locale, cont
         secondary={{ label: content.hero.secondaryLabel, href: content.hero.secondaryHref }}
       />
 
-      {!overview.hidden && overview.paragraphs.length > 0 ? <BrandOverview data={overview} /> : null}
+      {!overview.hidden && overview.paragraphs.length > 0 ? <BrandOverview data={overview} logo={logo} caption={content.hero.eyebrow} /> : null}
 
       {!products.hidden && products.items.length > 0 ? (
-        <section id="products" aria-label={products.heading} className="w-full scroll-mt-96 bg-white">
-          <Container className="flex flex-col gap-48 py-48 md:py-64 xl:py-100">
-            <SectionHeader eyebrow={products.eyebrow} heading={products.heading} />
-            <BrandProducts
-              brandName={name}
-              logo={logo}
-              items={products.items}
-              allLabel={products.allLabel}
-              tabsLabel={t("productsTabsLabel")}
-              viewSpecsLabel={products.viewSpecsLabel}
-              datasheetLabel={products.datasheetLabel}
-              quoteLabel={products.quoteLabel}
-              closeLabel={products.closeLabel}
-              specsDialogLabel={t("specsDialogLabel")}
-            />
+        <section id="products" aria-label={products.heading} className="w-full scroll-mt-96 bg-surface-2">
+          <Container className={cn("flex flex-col gap-56", SECTION_PADDING)}>
+            <SectionHeader eyebrow={products.eyebrow} heading={products.heading} centered />
+            <BrandProducts brandName={name} logo={logo} data={products} specsDialogLabel={t("specsDialogLabel")} />
           </Container>
         </section>
       ) : null}
 
       {!advantages.hidden && advantages.items.length > 0 ? <BrandAdvantages data={advantages} /> : null}
 
-      {!buyers.hidden && buyers.items.length > 0 ? (
-        <BrandNumberedGrid eyebrow={buyers.eyebrow} heading={buyers.heading} items={buyers.items} />
-      ) : null}
+      {!buyers.hidden && buyers.items.length > 0 ? <BrandBuyers data={buyers} /> : null}
 
       {!documents.hidden ? <BrandDocuments data={documents} /> : null}
 
-      {!applications.hidden && applications.items.length > 0 ? <BrandApplications data={applications} /> : null}
-
-      {!cases.hidden && cases.items.length > 0 ? <BrandCaseStudies data={cases} /> : null}
-
       {!procurement.hidden ? <BrandProcurement data={procurement} /> : null}
 
-      {!faq.hidden && faq.items.length > 0 ? (
-        <FaqSection
+      {!faq.hidden ? (
+        <CenteredFaq
           data={{
             eyebrow: faq.eyebrow,
             heading: faq.heading,
-            items: faq.items,
-            defaultOpenId: faq.items[0].id,
-            needHelpLabel: "",
-            // No contact card on brand pages — the inquiry form follows directly.
-            contact: { avatarSrc: "", name: "", role: "", message: "", ctaLabel: "", ctaHref: "" },
+            items: Object.fromEntries(faq.items.map(({ id, question, answer }) => [id, { question, answer }])),
+            cardCtaHref: "#inquiry",
           }}
         />
       ) : null}

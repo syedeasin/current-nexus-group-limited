@@ -11,15 +11,16 @@ import { ArrowRight } from "@/components/icons/ArrowRight";
 import { getLatestPosts, type NewsPost } from "@/lib/data/news";
 import { cascade, stagger, CONTENT_BASE_DELAY_MS } from "@/lib/motion/timing";
 import { postDateLabel } from "@/lib/formatDate";
+import { cn } from "@/lib/utils";
 
 const LATEST_COUNT = 6;
 
 /**
  * Latest published posts. Other pages reuse it with their own copy (the Tier 1
  * Brands page's "Brand news & updates") by passing `namespace`, a message
- * subtree with the same eyebrow / heading / viewAll keys.
+ * subtree with the same eyebrow / heading / viewAll keys; `muted` puts it on grey.
  */
-export default async function LatestNews({ namespace = "home.latestNews" }: { namespace?: string } = {}) {
+export default async function LatestNews({ namespace = "home.latestNews", muted = false }: { namespace?: string; muted?: boolean } = {}) {
   const [t, tn, locale] = await Promise.all([
     getTranslations(namespace as "home.latestNews"),
     getTranslations("news"),
@@ -39,7 +40,7 @@ export default async function LatestNews({ namespace = "home.latestNews" }: { na
   return (
     <section
       aria-label={t("heading")}
-      className="w-full bg-white pt-80 pb-64 lg:pt-96 xl:pt-120 xl:pb-80"
+      className={cn("w-full pt-80 pb-64 lg:pt-96 xl:pt-120 xl:pb-80", muted ? "bg-surface-2" : "bg-white")}
     >
       <Container>
         <div className="flex w-full flex-col items-center gap-8">

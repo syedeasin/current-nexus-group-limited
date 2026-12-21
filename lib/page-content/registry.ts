@@ -55,13 +55,12 @@ export const COLLECTION_PATTERNS: CollectionDef[] = [
   { pattern: "brand.advantages.items", itemLabel: "Advantage", titleKey: "title" },
   { pattern: "brand.buyers.items", itemLabel: "Item", titleKey: "title" },
   { pattern: "brand.documents.items", itemLabel: "Document type", titleKey: "title" },
-  { pattern: "brand.applications.items", itemLabel: "Scenario", titleKey: "title" },
-  { pattern: "brand.cases.items", itemLabel: "Case study", titleKey: "title" },
   { pattern: "brand.procurement.steps", itemLabel: "Step", titleKey: "title" },
   { pattern: "brand.faq.items", itemLabel: "Question", titleKey: "question" },
   { pattern: "brand.inquiry.fields", itemLabel: "Field", titleKey: "label", minItems: 1 },
   // Tier 1 brands collection page (/tier-1-brands).
   { pattern: "tier1Brands.mix.items", itemLabel: "Reason", titleKey: "title" },
+  { pattern: "tier1Brands.partnership.countries", itemLabel: "Country", titleKey: "name" },
   { pattern: "tier1Brands.partnership.stats", itemLabel: "Stat", titleKey: "label" },
   { pattern: "tier1Brands.faq.items", itemLabel: "Question", titleKey: "question" },
   // Content-block pages (lib/block-pages/config.ts). Specific patterns first:
@@ -183,7 +182,7 @@ export const PAGES: PageDef[] = [
       { id: "hero", label: "Hero", path: "tier1Brands.hero" },
       { id: "mix", label: "Why our brand mix", path: "tier1Brands.mix" },
       { id: "portfolio", label: "Brand portfolio", path: "tier1Brands.portfolio", description: "Heading and the CNX own-brand cards. The partner brand cards are your published brand pages." },
-      { id: "partnership", label: "Global partnership", path: "tier1Brands.partnership" },
+      { id: "partnership", label: "Global partnership", path: "tier1Brands.partnership", description: "Each country is a gold marker on the globe. Latitude and longitude place it (south and west are negative)." },
       { id: "products", label: "Product display", path: "tier1Brands.products", description: "The products shown are the first products on each published brand page." },
       { id: "news", label: "Brand news", path: "tier1Brands.news", description: "Shows the latest published posts (Dashboard → News → Posts)." },
       { id: "faq", label: "FAQ", path: "tier1Brands.faq" },

@@ -1454,8 +1454,7 @@
         "fileType": "Veuillez joindre un fichier PDF, Word, Excel, PowerPoint ou une image.",
         "fileSize": "Le fichier est trop volumineux — la limite est de 10 Mo."
       },
-      "fileHint": "PDF, Word, Excel, PowerPoint ou image, 10 Mo maximum.",
-      "fileShort": "PDF, Word, Excel ou image (10 Mo)"
+      "fileShort": "PDF, Word, Excel, PowerPoint ou image, 10 Mo maximum."
     }
   },
   "footer": {
@@ -1811,6 +1810,8 @@
     "mix": {
       "eyebrow": "Pourquoi notre offre multi-marques",
       "heading": "Un approvisionnement hybride, un seul interlocuteur",
+      "image": "/images/client/tier1-brands/brand-mix.webp",
+      "imageAlt": "",
       "items": {
         "hybrid": {
           "icon": "blend",
@@ -1845,17 +1846,16 @@
       "ownBessHref": "/manufacturing/bess",
       "emptyLabel": "Les pages de marques sont en préparation. Contactez-nous pour la liste complète.",
       "tabs": {
-        "all": "All Brands",
-        "MODULES": "Solar Modules",
-        "INVERTERS": "Solar Inverters",
-        "BESS": "Battery Energy Storage"
+        "all": "Toutes les marques",
+        "MODULES": "Modules solaires",
+        "INVERTERS": "Onduleurs solaires",
+        "BESS": "Stockage par batterie"
       }
     },
     "partnership": {
       "eyebrow": "Partenariats mondiaux",
       "heading": "Des partenariats de marques jusqu'à votre marché",
       "body": "Nous coordonnons l'approvisionnement de nos marques partenaires et de nos usines pour des projets et des distributeurs sur de nombreux marchés, avec une seule équipe pour la documentation export et la livraison.",
-      "image": "/images/about/whyChooseCNX/globe.webp",
       "stats": {
         "brands": {
           "value": "7+",
@@ -1869,12 +1869,21 @@
           "value": "06",
           "label": "Sites de production CNX"
         }
+      },
+      "globeLabel": "Pays desservis par CNX",
+      "pauseLabel": "Arrêter la rotation du globe",
+      "playLabel": "Relancer la rotation du globe",
+      "countries": {
+        "brazil": {
+          "name": "Brésil",
+          "latitude": "-10",
+          "longitude": "-52"
+        }
       }
     },
     "products": {
       "eyebrow": "Produits",
       "heading": "Produits phares de nos marques",
-      "railAriaLabel": "Marques",
       "viewAll": "Voir la page de la marque"
     },
     "news": {
@@ -1902,7 +1911,8 @@
           "question": "Avez-vous du stock ?",
           "answer": "La disponibilité dépend du modèle et du marché. Le stock ou le délai de production est confirmé dans chaque devis."
         }
-      }
+      },
+      "cardCtaHref": "/contact"
     },
     "cta": {
       "heading": "Construisez votre système multi-marques",
@@ -1920,7 +1930,6 @@
     "brandPage": {
       "breadcrumbHome": "Accueil",
       "breadcrumbBrands": "Marques Tier 1",
-      "productsTabsLabel": "Catégories de produits",
       "specsDialogLabel": "Caractéristiques"
     }
   },

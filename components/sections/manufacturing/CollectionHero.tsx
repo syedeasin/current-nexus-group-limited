@@ -24,7 +24,7 @@ export default function CollectionHero({ eyebrow, heading, image }: { eyebrow: s
       {/* Dark from the bottom on phones and tablets, from the bottom left on desktop. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,13,27,0.96)_0%,rgba(10,13,27,0.92)_20%,rgba(10,13,27,0.82)_35%,rgba(10,13,27,0.62)_48%,rgba(10,13,27,0.38)_60%,rgba(10,13,27,0.18)_72%,rgba(10,13,27,0.06)_85%,rgba(10,13,27,0)_100%)] lg:bg-[linear-gradient(to_top_right,rgba(10,13,27,0.98)_0%,rgba(10,13,27,0.95)_15%,rgba(10,13,27,0.88)_30%,rgba(10,13,27,0.78)_42%,rgba(10,13,27,0.64)_52%,rgba(10,13,27,0.46)_62%,rgba(10,13,27,0.28)_72%,rgba(10,13,27,0.14)_82%,rgba(10,13,27,0.05)_92%,rgba(10,13,27,0)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,13,27,0.96)_0%,rgba(10,13,27,0.92)_20%,rgba(10,13,27,0.82)_35%,rgba(10,13,27,0.62)_48%,rgba(10,13,27,0.38)_60%,rgba(10,13,27,0.18)_72%,rgba(10,13,27,0.06)_85%,rgba(10,13,27,0)_100%)] lg:bg-[linear-gradient(71deg,rgba(10,13,27,0.98)_0%,rgba(10,13,27,0.95)_15%,rgba(10,13,27,0.88)_30%,rgba(10,13,27,0.78)_42%,rgba(10,13,27,0.64)_52%,rgba(10,13,27,0.46)_62%,rgba(10,13,27,0.28)_72%,rgba(10,13,27,0.14)_82%,rgba(10,13,27,0.05)_92%,rgba(10,13,27,0)_100%)]"
       />
       {/* Fade behind the transparent header. */}
       <div

@@ -4,19 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle2 } from "lucide-react";
 import { usePathname } from "@/i18n/navigation";
-import Reveal from "@/components/ui/Reveal";
-import TextReveal from "@/components/motion/TextReveal";
-import Heading from "@/components/ui/Heading";
-import Text from "@/components/ui/Text";
-import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
+import { CAPTION_TEXT } from "@/components/ui/RichText";
+import { ArrowRight } from "@/components/icons/ArrowRight";
+import SectionHeader, { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
 import Container from "@/components/layout/Container";
 import { Field, FieldControl } from "@/components/sections/contact/FormFields";
 import { BRAND_QUOTE_EVENT } from "@/components/brands/BrandProducts";
 import { submitBrandInquiry, type ContactErrorKey, type ContactFieldError } from "@/lib/inquiries/actions";
-import { cascade } from "@/lib/motion/timing";
+import { cn } from "@/lib/utils";
 import type { BrandContent } from "@/lib/brands/content";
 
-/** The field a product's "Request a Quote" fills in. */
+/** The field a product's "Request a quote" fills in. */
 const MODEL_FIELD_ID = "model";
 
 /**
@@ -34,7 +33,7 @@ export default function BrandInquiryForm({ slug, data }: { slug: string; data: B
   const [fieldErrors, setFieldErrors] = useState<ContactFieldError[]>([]);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
-  // A product card's "Request a Quote" names its series here.
+  // A product's "Request a quote" button names its series here.
   useEffect(() => {
     function onQuote(event: Event) {
       const series = (event as CustomEvent<string>).detail;
@@ -78,26 +77,12 @@ export default function BrandInquiryForm({ slug, data }: { slug: string; data: B
   const bannerError = errorKey && fieldErrors.length === 0 ? t(`errors.${errorKey}`) : null;
 
   return (
-    <section id="inquiry" aria-label={data.heading} className="w-full scroll-mt-96 bg-surface-2">
-      <Container className="grid gap-40 py-48 md:py-64 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-80 xl:py-100">
-        <div className="flex flex-col gap-24 lg:sticky lg:top-120 lg:self-start">
-          <Reveal as="div" delay={cascade(0)}>
-            <SectionEyebrow label={data.eyebrow} />
-          </Reveal>
-          <TextReveal delay={cascade(1)}>
-            <Heading level={2} size="h2" className="text-balance tracking-[-1.2px]!">
-              {data.heading}
-            </Heading>
-          </TextReveal>
-          <Reveal as="div" delay={cascade(2)}>
-            <Text size="p3" className="text-neutral-3">
-              {data.body}
-            </Text>
-          </Reveal>
-        </div>
+    <section id="inquiry" aria-label={data.heading} className="w-full scroll-mt-96 bg-white">
+      <Container className={cn("grid gap-32 md:gap-40 xl:grid-cols-[minmax(0,588fr)_minmax(0,652fr)] xl:gap-80", SECTION_PADDING)}>
+        <SectionHeader eyebrow={data.eyebrow} heading={data.heading} intro={data.body} introClassName="max-w-535" className="xl:sticky xl:top-120 xl:self-start" />
 
         {sentTo !== null ? (
-          <div role="status" className="flex flex-col items-start gap-16 rounded-24 bg-white p-32 md:p-48">
+          <div role="status" className="flex flex-col items-start gap-16 self-start rounded-16 bg-surface-2 p-24 xl:p-32">
             <span className="flex size-56 items-center justify-center rounded-full bg-success/10 text-success">
               <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
             </span>
@@ -112,28 +97,28 @@ export default function BrandInquiryForm({ slug, data }: { slug: string; data: B
             </button>
           </div>
         ) : (
-          <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative rounded-24 border border-neutral-10 bg-white p-24 md:p-40 xl:p-48">
-            <p className="text-p4 text-neutral-5">{t("requiredNote")}</p>
+          <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative min-w-0 self-start rounded-16 bg-surface-2 p-20 md:p-24 xl:p-32">
+            <p className="sr-only">{t("requiredNote")}</p>
 
             {bannerError && (
-              <p role="alert" className="mt-20 rounded-12 border border-error/30 bg-error/5 px-16 py-12 text-p4 text-error">
+              <p role="alert" className="mb-24 rounded-8 border border-error/30 bg-error/5 px-16 py-12 text-p4 text-error">
                 {bannerError}
               </p>
             )}
 
-            <div className="mt-24 grid gap-20 md:grid-cols-2">
+            <div className="grid gap-x-16 gap-y-24 md:grid-cols-2 xl:gap-x-24">
               {data.fields.map((field) => (
                 <Field
                   key={field.id}
                   id={`brand-${field.id}`}
                   label={field.label}
                   required={field.required}
-                  hint={field.type === "file" ? t("fileHint") : undefined}
                   error={err(field.id)}
-                  className={field.fullWidth ? "md:col-span-2" : ""}
+                  className={cn("min-w-0 [&>label]:tracking-[-0.5px] [&>label]:text-neutral-1", field.fullWidth && "col-span-full")}
                 >
                   <FieldControl
                     field={field}
+                    compact
                     idPrefix="brand"
                     invalid={Boolean(err(field.id))}
                     describedBy={err(field.id) ? `brand-${field.id}-error` : undefined}
@@ -155,11 +140,11 @@ export default function BrandInquiryForm({ slug, data }: { slug: string; data: B
                   type="checkbox"
                   name="consent"
                   required
-                  className="mt-4 size-18 shrink-0 accent-primary"
+                  className="mt-1 size-18 shrink-0 accent-primary"
                   aria-invalid={Boolean(err("consent")) || undefined}
                   aria-describedby={err("consent") ? "brand-consent-error" : undefined}
                 />
-                <span className="text-p4 text-neutral-3">{t("consent")}</span>
+                <span className={cn(CAPTION_TEXT, "text-neutral-3")}>{t("consent")}</span>
               </label>
               {err("consent") && (
                 <p id="brand-consent-error" className="mt-6 text-p4 text-error">
@@ -168,13 +153,10 @@ export default function BrandInquiryForm({ slug, data }: { slug: string; data: B
               )}
             </div>
 
-            <button
-              type="submit"
-              disabled={pending}
-              className="mt-32 inline-flex h-60 w-full items-center justify-center gap-8 rounded-full bg-secondary px-32 text-btn-lg font-semibold text-neutral-1 transition-colors duration-200 hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-            >
+            <Button type="submit" disabled={pending} className="mt-24 w-full min-[481px]:w-fit">
               {pending ? t("sending") : data.submitLabel}
-            </button>
+              <ArrowRight size={BUTTON_ICON_SIZE} />
+            </Button>
           </form>
         )}
       </Container>

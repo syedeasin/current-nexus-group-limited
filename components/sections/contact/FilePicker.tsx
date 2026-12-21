@@ -31,7 +31,7 @@ export default function FilePicker({ className, ...input }: ComponentProps<"inpu
         !fileName && "text-neutral-4"
       )}
     >
-      <span id={hintId} className="truncate">
+      <span id={hintId} className={fileName ? "truncate" : undefined}>
         {fileName || t("fileShort")}
       </span>
       <Paperclip size={20} aria-hidden="true" className="shrink-0 text-neutral-5 max-[480px]:hidden" />

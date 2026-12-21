@@ -39,7 +39,7 @@ export const BRAND_CATEGORY_LABELS: Record<BrandCategory, string> = {
   MIXED: "Inverters & storage",
 };
 
-/** The brief's H1 per category (JA Solar, Solis, Hithium and Deye examples). */
+/** Figma H1 per category. */
 function heroHeading(name: string, category: BrandCategory): string {
   switch (category) {
     case "BESS":
@@ -47,15 +47,28 @@ function heroHeading(name: string, category: BrandCategory): string {
     case "MIXED":
       return `Source ${name} Inverters & Applicable Energy Storage Products`;
     default:
-      return `Source ${name} ${BRAND_CATEGORY_WORDS[category].title} Through CNX Energy`;
+      return `Source ${name} ${BRAND_CATEGORY_WORDS[category].title} Through CNX Energy With Confidence`;
   }
 }
 
+const IMAGES = "/images/client/tier1-brands";
+
 const HERO_IMAGE: Record<BrandCategory, string> = {
-  MODULES: "/images/client/home/scene-utility.webp",
-  INVERTERS: "/images/client/home/scene-commercial-industrial.webp",
-  BESS: "/images/client/home/scene-supply-chain-financing.webp",
-  MIXED: "/images/client/home/scene-residential.webp",
+  MODULES: `${IMAGES}/hero-modules.webp`,
+  INVERTERS: `${IMAGES}/hero-inverters.webp`,
+  BESS: `${IMAGES}/hero-bess.webp`,
+  MIXED: `${IMAGES}/hero-mixed.webp`,
+};
+
+/** Overview photo of each seeded brand; a new brand starts from its category's hero photo. */
+const OVERVIEW_IMAGE: Record<string, string> = {
+  "ja solar": `${IMAGES}/overview-ja-solar.webp`,
+  tongwei: `${IMAGES}/overview-tongwei.webp`,
+  deye: `${IMAGES}/overview-deye.webp`,
+  goodwe: `${IMAGES}/overview-goodwe.webp`,
+  growatt: `${IMAGES}/overview-growatt.webp`,
+  solis: `${IMAGES}/overview-solis.webp`,
+  hithium: `${IMAGES}/overview-hithium.webp`,
 };
 
 /** Ordered `{ id: item }` — collection key order is display order. */
@@ -67,25 +80,25 @@ function list<T extends MessageTree>(items: [string, T][]): MessageTree {
 function advantages(category: BrandCategory): MessageTree {
   if (category === "MODULES") {
     return list([
-      ["power", { icon: "zap", title: "Power output", body: "Rated power classes for each series, so module counts and string design can be checked against the system size." }],
-      ["size", { icon: "maximize", title: "Module size & weight", body: "Dimensions and weight that affect racking, container loading and rooftop or tracker layout." }],
-      ["bifaciality", { icon: "layers", title: "Bifaciality", body: "Rear-side gain for bifacial models, relevant to ground-mount, tracker and high-albedo sites." }],
-      ["temperature", { icon: "thermometer", title: "Temperature coefficient", body: "Power loss per °C above 25 °C, which matters most in hot climates and on rooftops with little airflow." }],
+      ["power", { title: "Power output", body: "Rated power classes for each series, so module counts and string design can be checked against the system size." }],
+      ["size", { title: "Module size & weight", body: "Dimensions and weight that affect racking, container loading and rooftop or tracker layout." }],
+      ["bifaciality", { title: "Bifaciality", body: "Rear-side gain for bifacial models, relevant to ground-mount, tracker and high-albedo sites." }],
+      ["temperature", { title: "Temperature coefficient", body: "Power loss per °C above 25 °C, which matters most in hot climates and on rooftops with little airflow." }],
     ]);
   }
   if (category === "BESS") {
     return list([
-      ["energy", { icon: "battery", title: "Rated energy", body: "Usable capacity per unit and how units combine to reach the project's MWh target." }],
-      ["power", { icon: "zap", title: "Rated power", body: "Charge and discharge power, and the duration it supports for the intended use case." }],
-      ["cycleLife", { icon: "repeat", title: "Cycle life conditions", body: "Rated cycle life together with its test conditions: depth of discharge, C-rate and temperature." }],
-      ["integration", { icon: "settings", title: "System integration", body: "PCS, EMS and grid-connection requirements to confirm before the system is specified." }],
+      ["energy", { title: "Rated energy", body: "Usable capacity per unit and how units combine to reach the project's MWh target." }],
+      ["power", { title: "Rated power", body: "Charge and discharge power, and the duration it supports for the intended use case." }],
+      ["cycleLife", { title: "Cycle life conditions", body: "Rated cycle life together with its test conditions: depth of discharge, C-rate and temperature." }],
+      ["integration", { title: "System integration", body: "PCS, EMS and grid-connection requirements to confirm before the system is specified." }],
     ]);
   }
   return list([
-    ["powerRange", { icon: "gauge", title: "Power range", body: "Available ratings per series, matched to array size and the site's load profile." }],
-    ["phase", { icon: "zap", title: "Phase", body: "Single-phase or three-phase models to suit the grid connection on site." }],
-    ["grid", { icon: "plug", title: "Grid compatibility", body: "Grid codes, voltage and frequency settings, and the certifications required in the destination market." }],
-    ["monitoring", { icon: "activity", title: "Monitoring", body: "Data loggers, apps and platforms for remote monitoring and after-sales diagnostics." }],
+    ["powerRange", { title: "Power range", body: "Available ratings per series, matched to array size and the site's load profile." }],
+    ["phase", { title: "Phase", body: "Single-phase or three-phase models to suit the grid connection on site." }],
+    ["grid", { title: "Grid compatibility", body: "Grid codes, voltage and frequency settings, and the certifications required in the destination market." }],
+    ["monitoring", { title: "Monitoring", body: "Data loggers, apps and platforms for remote monitoring and after-sales diagnostics." }],
   ]);
 }
 
@@ -166,40 +179,47 @@ export function brandTemplate(name: string, category: BrandCategory): MessageTre
       hero: {
         eyebrow: words.eyebrow,
         heading: heroHeading(brand, category),
-        body: `Explore available ${brand} products for your solar and energy storage projects, with quotation and documentation support based on your project needs.`,
-        primaryLabel: `Request a ${brand} Quote`,
+        body: `Explore available ${brand} products for your solar and energy storage projects, with quotation and documentation support based on your project needs and delivery schedule.`,
+        primaryLabel: `Request a ${brand} quote`,
         primaryHref: "#inquiry",
-        secondaryLabel: "Explore Available Products",
+        secondaryLabel: "Explore available products",
         secondaryHref: "#products",
         backgroundImage: HERO_IMAGE[category],
       },
       overview: {
         hideSection: "false",
         eyebrow: "Brand overview",
-        heading: `${brand} products, sourced with CNX`,
+        heading: `${brand} products, sourced with CNX project support`,
+        image: OVERVIEW_IMAGE[brand.toLowerCase()] ?? HERO_IMAGE[category],
+        imageAlt: "",
         body: `${brand} is a supplier of ${words.plural} for residential, commercial & industrial and utility-scale solar and energy storage applications. This page helps procurement teams explore the product options available through CNX, review relevant technical information and discuss project-specific requirements.\n\nCNX's role is to support the sourcing process by clarifying product availability, coordinating applicable documentation and aligning the proposed supply scope with your project requirements. Specific product availability, regional supply arrangements and commercial terms are confirmed individually.`,
       },
       products: {
         hideSection: "false",
         eyebrow: "Product display",
         heading: `${brand} products available through CNX`,
-        allLabel: "All",
-        viewSpecsLabel: "View Specifications",
-        datasheetLabel: "Download Datasheet",
-        quoteLabel: "Request a Quote",
+        specificationLabel: "Specification",
+        nextStepLabel: "Next step",
+        viewSpecsLabel: "View specifications",
+        datasheetLabel: "Download datasheet",
+        quoteLabel: "Request a quote",
         closeLabel: "Close",
         items: sampleProducts(category),
       },
       advantages: {
         hideSection: "false",
         eyebrow: "Product advantages",
-        heading: `What to compare in ${brand} ${words.plural}`,
+        heading: `What to compare in ${brand} ${words.plural} for your project`,
+        image: HERO_IMAGE.MODULES,
+        imageAlt: "",
         items: advantages(category),
       },
       buyers: {
         hideSection: "false",
         eyebrow: "For the buyers",
         heading: "What to confirm before you order",
+        image: `${IMAGES}/buyers.webp`,
+        imageAlt: "",
         items: list([
           ["performance", { title: "Performance Specifications", body: "Review rated output, operating parameters and other product specifications against your project design requirements." }],
           ["compatibility", { title: "System Compatibility", body: "Check relevant electrical interfaces, operating conditions and compatibility requirements before confirming equipment selection." }],
@@ -213,70 +233,29 @@ export function brandTemplate(name: string, category: BrandCategory): MessageTre
         hideSection: "false",
         eyebrow: "Technical documents & certifications",
         heading: "Technical Documents & Certifications",
-        body: "Depending on the selected model and destination market, available resources include datasheets, installation manuals, warranty terms, test reports and conformity documents. Contact CNX to request the documents for your selected products.",
-        ctaLabel: "Request Technical Documents",
+        body: "Depending on the selected model and destination market, resources include datasheets, installation manuals, warranty terms, test reports and conformity documents. Contact CNX to request the documents for your products.",
+        ctaLabel: "Request documents",
         ctaHref: "#inquiry",
         items: list([
           ["datasheet", { icon: "file-text", title: "Product Datasheet", body: "Electrical, mechanical and operating specifications for each model." }],
           ["manual", { icon: "book-open", title: "Installation Manual", body: "Mounting, wiring and commissioning instructions from the manufacturer." }],
           ["warranty", { icon: "shield-check", title: "Warranty Information", body: "Product and performance warranty terms for the selected model." }],
-          ["reports", { icon: "badge-check", title: "Test Reports & Certificates", body: "Type-test reports and conformity documents for the destination market." }],
-          ["guide", { icon: "list-checks", title: "Product Selection Guide", body: "Model overview to compare series, ratings and applications." }],
-        ]),
-      },
-      applications: {
-        hideSection: "false",
-        eyebrow: "Application scenarios",
-        heading: `Where ${brand} products fit`,
-        previousLabel: "Previous",
-        nextLabel: "Next",
-        items: list([
-          ["residential", { title: "Residential Solar", description: "Explore applicable products for residential PV installations and, where supported, solar-plus-storage systems.", image: "/images/client/home/scene-residential.webp" }],
-          ["commercial", { title: "Commercial & Industrial", description: "Review product options against facility loads, system capacity, installation conditions and project specifications.", image: "/images/client/home/scene-commercial-industrial.webp" }],
-          ["utility", { title: "Utility-Scale Projects", description: "Assess applicable product models, project quantities, technical documentation and delivery requirements for large-scale deployments.", image: "/images/client/home/scene-utility.webp" }],
-          ["storage", { title: "Energy Storage Applications", description: "Explore applicable products, evaluate storage requirements for renewable integration, load management and other defined energy use cases.", image: "/images/client/home/scene-supply-chain-financing.webp" }],
-        ]),
-      },
-      cases: {
-        // Off until the client sends verified projects — the brief asks for
-        // "Verified Project Results", which can't be invented.
-        hideSection: "true",
-        eyebrow: "Case studies",
-        heading: `${brand} Projects & Supply Case Studies`,
-        locationLabel: "Project location",
-        applicationLabel: "Application",
-        productsLabel: "Products supplied",
-        roleLabel: "CNX's role",
-        resultsLabel: "Verified project results",
-        readLabel: "Read Case Study",
-        items: list([
-          [
-            "case1",
-            {
-              image: "/images/manufacturing/bc-solar/success-story-bg.webp",
-              title: "Project name",
-              location: "Country, region",
-              application: "Utility-scale PV",
-              products: "Model and quantity supplied",
-              role: "Sourcing, documentation and delivery coordination",
-              results: "",
-              caseHref: "",
-            },
-          ],
+          ["reports", { icon: "award", title: "Test Reports & Certificates", body: "Type-test reports and conformity documents for the destination market." }],
+          ["guide", { icon: "settings", title: "Product Selection Guide", body: "Model overview to compare series, ratings and applications." }],
         ]),
       },
       procurement: {
         hideSection: "false",
         eyebrow: "Procurement & delivery support",
-        heading: `How CNX Supports Your ${brand} Procurement`,
-        body: "From initial model selection to order coordination, CNX helps you clarify the practical details that matter before committing to a purchase.",
-        ctaLabel: "Discuss Your Supply Requirements",
+        heading: `How CNX Supports Your ${brand} Procurement and Delivery`,
+        body: "From initial model selection to order coordination, CNX helps you clarify the practical details that matter before committing to a purchase or delivery date.",
+        ctaLabel: "Discuss your supply requirements",
         ctaHref: "#inquiry",
         steps: list([
-          ["selection", { title: "Product Selection", body: "Clarify models, specifications and project requirements." }],
-          ["documentation", { title: "Documentation", body: "Request applicable datasheets, manuals and product documents." }],
-          ["delivery", { title: "Order & Delivery Coordination", body: "Confirm stock or production lead time, shipping arrangements and order milestones." }],
-          ["technical", { title: "Technical Assistance", body: "Clarify product-related questions and applicable after-sales support arrangements." }],
+          ["selection", { title: "Product Selection", body: "Clarify models, specifications and project requirements.", image: `${IMAGES}/support-selection.webp` }],
+          ["documentation", { title: "Documentation", body: "Request applicable datasheets, manuals and product documents.", image: `${IMAGES}/support-documentation.webp` }],
+          ["delivery", { title: "Order & Delivery Coordination", body: "Confirm stock or production lead time, shipping arrangements and order milestones.", image: `${IMAGES}/support-delivery.webp` }],
+          ["technical", { title: "Technical Assistance", body: "Clarify product-related questions and applicable after-sales support arrangements.", image: `${IMAGES}/support-technical.webp` }],
         ]),
       },
       faq: {
@@ -299,16 +278,16 @@ export function brandTemplate(name: string, category: BrandCategory): MessageTre
         body: "Send us your preferred model, project location and estimated quantity. Our team will help clarify product availability, technical documentation and quotation requirements.",
         submitLabel: "Send inquiry",
         fields: list([
-          ["name", { label: "Full Name", type: "text", placeholder: "Your full name", options: "", required: "true", hidden: "false", fullWidth: "false" }],
-          ["email", { label: "Business Email", type: "email", placeholder: "name@company.com", options: "", required: "true", hidden: "false", fullWidth: "false" }],
-          ["company", { label: "Company Name", type: "text", placeholder: "Company name", options: "", required: "true", hidden: "false", fullWidth: "false" }],
-          ["country", { label: "Country / Delivery Destination", type: "text", placeholder: "e.g. Germany, Port of Hamburg", options: "", required: "true", hidden: "false", fullWidth: "false" }],
-          ["model", { label: "Product Series / Model", type: "text", placeholder: "Series or model name", options: "", required: "true", hidden: "false", fullWidth: "false" }],
-          ["quantity", { label: "Product Quantity", type: "text", placeholder: "e.g. 2,000 pcs or 5 MW", options: "", required: "true", hidden: "false", fullWidth: "false" }],
-          ["capacity", { label: "Project Capacity (Optional)", type: "text", placeholder: "e.g. 12 MWp", options: "", required: "false", hidden: "false", fullWidth: "false" }],
-          ["deliveryDate", { label: "Required Delivery Date (Optional)", type: "date", placeholder: "", options: "", required: "false", hidden: "false", fullWidth: "false" }],
-          ["message", { label: "Technical Requirements (Optional)", type: "textarea", placeholder: "Certifications, grid code, packaging, Incoterms…", options: "", required: "false", hidden: "false", fullWidth: "true" }],
-          ["boq", { label: "Upload BOQ or Specifications (Optional)", type: "file", placeholder: "", options: "", required: "false", hidden: "false", fullWidth: "true" }],
+          ["name", { label: "Full name", type: "text", placeholder: "Your full name", options: "", required: "true", hidden: "false", fullWidth: "false" }],
+          ["email", { label: "Business email", type: "email", placeholder: "name@company.com", options: "", required: "true", hidden: "false", fullWidth: "false" }],
+          ["company", { label: "Company name", type: "text", placeholder: "Company name", options: "", required: "true", hidden: "false", fullWidth: "false" }],
+          ["country", { label: "Country / delivery destination", type: "text", placeholder: "e.g. Germany, Port of Hamburg", options: "", required: "true", hidden: "false", fullWidth: "false" }],
+          ["model", { label: "Product series / model", type: "text", placeholder: "Series or model name", options: "", required: "true", hidden: "false", fullWidth: "false" }],
+          ["quantity", { label: "Product quantity", type: "text", placeholder: "e.g. 2,000 pcs or 5 MW", options: "", required: "true", hidden: "false", fullWidth: "false" }],
+          ["capacity", { label: "Project capacity (optional)", type: "text", placeholder: "e.g. 12 MWp", options: "", required: "false", hidden: "false", fullWidth: "false" }],
+          ["deliveryDate", { label: "Required delivery date (optional)", type: "date", placeholder: "", options: "", required: "false", hidden: "false", fullWidth: "false" }],
+          ["message", { label: "Technical requirements (optional)", type: "textarea", placeholder: "Certifications, grid code, packaging, Incoterms…", options: "", required: "false", hidden: "false", fullWidth: "true" }],
+          ["boq", { label: "Upload BOQ or specifications (optional)", type: "file", placeholder: "", options: "", required: "false", hidden: "false", fullWidth: "true" }],
         ]),
       },
     },

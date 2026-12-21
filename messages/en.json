@@ -1453,8 +1453,7 @@
         "fileType": "Please upload a PDF, Word, Excel, PowerPoint or image file.",
         "fileSize": "The file is too large — the limit is 10 MB."
       },
-      "fileHint": "PDF, Word, Excel, PowerPoint or image, up to 10 MB.",
-      "fileShort": "PDF, Word, Excel or image (10 MB)"
+      "fileShort": "PDF, Word, Excel, PowerPoint or image, up to 10 MB."
     }
   },
   "footer": {
@@ -1796,7 +1795,7 @@
     "hero": {
       "eyebrow": "PV & BESS brands",
       "heading": "Tier 1 PV and BESS brands, one trusted partner",
-      "description": "Source modules, inverters and battery storage from leading Tier 1 brands alongside CNX-manufactured products, coordinated in one quotation and one delivery plan.",
+      "description": "Source modules, inverters and battery storage from leading Tier 1 brands alongside CNX-manufactured products, coordinated in one quotation and one delivery plan for every project.",
       "primaryCta": {
         "label": "Request a multi-brand quote",
         "href": "/contact"
@@ -1810,6 +1809,8 @@
     "mix": {
       "eyebrow": "Why our brand mix",
       "heading": "Hybrid procurement with one point of contact",
+      "image": "/images/client/tier1-brands/brand-mix.webp",
+      "imageAlt": "",
       "items": {
         "hybrid": {
           "icon": "blend",
@@ -1844,17 +1845,16 @@
       "ownBessHref": "/manufacturing/bess",
       "emptyLabel": "Brand pages are being prepared. Contact us for the full brand list.",
       "tabs": {
-        "all": "All Brands",
-        "MODULES": "Solar Modules",
-        "INVERTERS": "Solar Inverters",
-        "BESS": "Battery Energy Storage"
+        "all": "All brands",
+        "MODULES": "Solar modules",
+        "INVERTERS": "Solar inverters",
+        "BESS": "Battery energy storage"
       }
     },
     "partnership": {
       "eyebrow": "Global partnership",
       "heading": "Brand partnerships that reach your market",
       "body": "We coordinate supply from our partner brands and our own factories to projects and distributors in many markets, with export documentation and delivery planning handled by one team.",
-      "image": "/images/about/whyChooseCNX/globe.webp",
       "stats": {
         "brands": {
           "value": "7+",
@@ -1868,12 +1868,21 @@
           "value": "06",
           "label": "CNX manufacturing facilities"
         }
+      },
+      "globeLabel": "Countries served by CNX",
+      "pauseLabel": "Stop the globe turning",
+      "playLabel": "Start the globe turning",
+      "countries": {
+        "brazil": {
+          "name": "Brazil",
+          "latitude": "-10",
+          "longitude": "-52"
+        }
       }
     },
     "products": {
       "eyebrow": "Product display",
       "heading": "Featured products from our brands",
-      "railAriaLabel": "Brands",
       "viewAll": "View brand page"
     },
     "news": {
@@ -1901,7 +1910,8 @@
           "question": "Do you hold stock?",
           "answer": "Availability depends on the model and market. Stock or production lead time is confirmed in each quotation."
         }
-      }
+      },
+      "cardCtaHref": "/contact"
     },
     "cta": {
       "heading": "Build your multi-brand system",
@@ -1919,7 +1929,6 @@
     "brandPage": {
       "breadcrumbHome": "Home",
       "breadcrumbBrands": "Tier 1 Brands",
-      "productsTabsLabel": "Product categories",
       "specsDialogLabel": "Specifications"
     }
   },

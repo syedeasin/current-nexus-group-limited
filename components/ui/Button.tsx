@@ -63,8 +63,8 @@ const sizeStyles: Record<ButtonSize, string> = {
 // surfaces alike.
 const baseStyles = [
   "inline-flex shrink-0 items-center justify-center rounded-full font-semibold [&_svg]:shrink-0",
-  "transition-[background-color,border-color,color,transform] duration-[var(--dur-base)] ease-[var(--ease-out)]",
-  "active:scale-[0.98]",
+  "transition-[background-color,border-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)]",
+  "active:scale-[0.98] active:duration-100",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary",
   "disabled:pointer-events-none disabled:opacity-50",
   "motion-reduce:transition-none motion-reduce:active:scale-100",

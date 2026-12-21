@@ -3,11 +3,12 @@ import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/motion/TextReveal";
 import Heading from "@/components/ui/Heading";
-import Text from "@/components/ui/Text";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
-import { ChevronRight } from "@/components/icons/ChevronRight";
+import { ArrowRight } from "@/components/icons/ArrowRight";
+import { BODY_TEXT } from "@/components/ui/RichText";
 import { HERO_HEADER_OFFSET } from "@/src/layout/headerOffset";
+import { HERO_BODY_DELAY_MS, HERO_CTA_DELAY_MS, HERO_HEADING_DELAY_MS } from "@/lib/motion/timing";
 import { cn } from "@/lib/utils";
 
 interface BrandHeroProps {
@@ -17,20 +18,24 @@ interface BrandHeroProps {
   backgroundImage: string;
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
+  /** Desktop: the photo starts below a dark header band (brands collection page). */
+  headerBand?: boolean;
 }
 
 /**
- * Banner for the Tier 1 brand pages and the brands collection page: the
- * Solutions "centered" banner (PageBanner, Figma node 4028:10446) — same
- * height, scrim and type — plus the two CTAs the brief asks for. Fits in one
- * viewport at every breakpoint.
+ * Banner of the Tier 1 brand pages and the brands collection page (Figma part
+ * 05): 700px on phones, 600 / 560 / 640 / 660 / 680 upwards, header included,
+ * with the copy pinned to the bottom.
  */
-export default function BrandHero({ eyebrow, heading, body, backgroundImage, primary, secondary }: BrandHeroProps) {
+export default function BrandHero({ eyebrow, heading, body, backgroundImage, primary, secondary, headerBand = false }: BrandHeroProps) {
   return (
     <section
       aria-label={heading}
       data-hero-sentinel
-      className={cn("relative w-full overflow-hidden bg-neutral-1", HERO_HEADER_OFFSET)}
+      className={cn(
+        "relative flex min-h-700 w-full flex-col justify-end overflow-hidden bg-neutral-1 md:min-h-600 lg:min-h-560 xl:min-h-640 min-[90rem]:min-h-660 min-[100rem]:min-h-680",
+        HERO_HEADER_OFFSET
+      )}
     >
       {backgroundImage ? (
         <Image
@@ -40,52 +45,45 @@ export default function BrandHero({ eyebrow, heading, body, backgroundImage, pri
           fill
           priority
           sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: "right center" }}
+          className={cn("object-cover object-[83%_center] md:object-[76%_center] lg:object-center", headerBand && "xl:translate-y-72")}
         />
       ) : null}
+      {/* Phones and tablets: one fade down the photo. Desktop: dark from the bottom left, plus a header fade. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(10,13,27,0.92) 0%, rgba(10,13,27,0.78) 38%, rgba(10,13,27,0.3) 68%, rgba(10,13,27,0.05) 100%)",
-        }}
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,13,27,0.35)_0%,rgba(10,13,27,0.3)_20%,rgba(10,13,27,0.86)_45%,rgba(10,13,27,0.96)_100%)] md:bg-[linear-gradient(180deg,rgba(10,13,27,0.35)_0%,rgba(10,13,27,0.25)_30%,rgba(10,13,27,0.88)_62%,rgba(10,13,27,0.96)_100%)] lg:bg-[linear-gradient(71deg,rgba(10,13,27,0.98)_0%,rgba(10,13,27,0.95)_15%,rgba(10,13,27,0.88)_30%,rgba(10,13,27,0.78)_42%,rgba(10,13,27,0.64)_52%,rgba(10,13,27,0.46)_62%,rgba(10,13,27,0.28)_72%,rgba(10,13,27,0.14)_82%,rgba(10,13,27,0.05)_92%,rgba(10,13,27,0)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-167"
-        style={{ background: "linear-gradient(to top, rgba(10,13,27,0) 0%, rgba(10,13,27,0.5) 96.876%)" }}
+        className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(10,13,27,0.72)_0%,rgba(10,13,27,0.5)_12%,rgba(10,13,27,0.22)_25%,rgba(10,13,27,0)_38%)] lg:block"
       />
 
-      <Container className="relative z-10 flex min-h-460 flex-col justify-center pt-120 pb-64 md:min-h-560 xl:h-660 xl:pt-128 xl:pb-0">
-        <div className="flex max-w-820 flex-col gap-32">
-          <div className="flex flex-col gap-12">
-            <Reveal as="div" delay={0}>
-              <SectionEyebrow label={eyebrow} />
+      {headerBand ? (
+        <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(180deg,#0a0d1b_10%,rgba(10,13,27,0)_32%)] lg:block" />
+      ) : null}
+
+      <Container className="relative z-10 pt-120 pb-64 xl:pt-168 xl:pb-80">
+        <div className="flex flex-col gap-20">
+          <Reveal as="div" delay={0}>
+            <SectionEyebrow label={eyebrow} tone="dark" />
+          </Reveal>
+          <TextReveal delay={HERO_HEADING_DELAY_MS}>
+            <Heading level={1} size="h2" className="max-w-640 text-pretty text-white lg:max-w-680 xl:max-w-820">
+              {heading}
+            </Heading>
+          </TextReveal>
+          {body ? (
+            <Reveal as="div" delay={HERO_BODY_DELAY_MS}>
+              <p className={cn(BODY_TEXT, "max-w-520 text-pretty text-white/90 md:text-[18px] md:leading-[28px] lg:max-w-460 xl:max-w-640")}>{body}</p>
             </Reveal>
-            <div className="flex flex-col gap-16">
-              <TextReveal delay={80}>
-                <Heading level={1} size="h2" className="text-balance text-white">
-                  {heading}
-                </Heading>
-              </TextReveal>
-              {body ? (
-                <Reveal as="div" delay={160}>
-                  <Text size="p2" className="max-w-640 text-neutral-9">
-                    {body}
-                  </Text>
-                </Reveal>
-              ) : null}
-            </div>
-          </div>
-          <Reveal as="div" delay={240} className="flex flex-col gap-12 min-[481px]:flex-row">
-            <Button href={primary.href} size="lg" className="whitespace-nowrap">
+          ) : null}
+          <Reveal as="div" delay={HERO_CTA_DELAY_MS} className="flex flex-col gap-12 pt-20 min-[481px]:flex-row min-[481px]:flex-wrap">
+            <Button href={primary.href} className="px-20 whitespace-nowrap min-[481px]:px-24">
               {primary.label}
-              <ChevronRight size={BUTTON_ICON_SIZE} boxed />
+              <ArrowRight size={BUTTON_ICON_SIZE} />
             </Button>
-            {secondary ? (
-              <Button href={secondary.href} size="lg" variant="secondary" className="whitespace-nowrap">
+            {secondary?.label ? (
+              <Button href={secondary.href} variant="outline" className="px-20 whitespace-nowrap min-[481px]:px-24">
                 {secondary.label}
               </Button>
             ) : null}
