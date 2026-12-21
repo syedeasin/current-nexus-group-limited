@@ -32,8 +32,6 @@ export type BlockKind =
   | "trust"
   | "inquiry"
   | "sectionNav"
-  | "table"
-  | "textMedia"
   // BC / HJT / TOPCon pages (Figma Template B)
   | "productHero"
   | "formats"
@@ -46,7 +44,19 @@ export type BlockKind =
   | "documents"
   | "documentsTall"
   | "centeredFaq"
-  | "relatedCards";
+  | "relatedCards"
+  | "relatedCardsTight"
+  // ODM / Revamping pages (Figma Template C)
+  | "serviceHero"
+  | "serviceHeroTall"
+  | "options"
+  | "optionsRuled"
+  | "customization"
+  | "timeline"
+  | "textPhoto"
+  | "checkCards"
+  | "processTabs"
+  | "markets";
 
 export interface BlockSectionDef {
   /** Message key under the page, also the section's anchor id (#inquiry). */
@@ -90,8 +100,8 @@ const SECTION_NAV: BlockSectionDef = {
   label: "In-page menu",
   description: "Links to the sections below; each Link points at a section id (#formats, #faq, #inquiry …).",
 };
-const RELATED: BlockSectionDef = { id: "related", kind: "products", label: "Related products and services" };
-const PRODUCT_HERO: BlockSectionDef = { id: "hero", kind: "productHero", label: "Banner", description: "Words between **two stars** are shown bold, here and in the other texts of this page." };
+const BOLD_HELP = "Words between **two stars** are shown bold, here and in the other texts of this page.";
+const PRODUCT_HERO: BlockSectionDef = { id: "hero", kind: "productHero", label: "Banner", description: BOLD_HELP };
 const FORMATS_HELP =
   "“Module drawing” is the small drawing of the format: width x height x cell rows, for example 87x167x22. Leave it empty for no drawing.";
 const CENTERED_FAQ: BlockSectionDef = {
@@ -173,16 +183,17 @@ const SOLAR_PANEL_PAGES: BlockPageDef[] = [
     href: "/manufacturing/solar-panels/odm",
     description: "Manufacturing → Solar Panels → ODM & Private Label. ODM briefs arrive in Dashboard → Inquiries.",
     sections: [
-      HERO,
+      { id: "hero", kind: "serviceHero", label: "Banner", description: BOLD_HELP },
       SECTION_NAV,
-      { id: "programs", kind: "rows", label: "Solar module programmes" },
-      { id: "customization", kind: "table", label: "What can be customised" },
-      { id: "process", kind: "steps", label: "How a private-label or ODM project proceeds" },
-      { id: "launch", kind: "textMedia", label: "Launch into your destination market" },
-      { id: "vertical", kind: "textMedia", label: "Vertical solar in practice" },
-      FAQ,
-      RELATED,
+      { id: "programs", kind: "optionsRuled", label: "Solar module programs", description: "The photo follows the open item." },
+      { id: "customization", kind: "customization", label: "What can be customized", description: "The first card is the large dark one with the photo." },
+      { id: "process", kind: "timeline", label: "How a private-label or ODM project proceeds" },
+      { id: "launch", kind: "textPhoto", label: "Launch into your destination market" },
+      { id: "vertical", kind: "textPhoto", label: "Vertical solar in practice" },
+      CENTERED_FAQ,
+      { ...RELATED_CARDS, kind: "relatedCardsTight" },
       productInquiry("ODM brief form"),
+      CTA,
     ],
   },
   {
@@ -192,15 +203,16 @@ const SOLAR_PANEL_PAGES: BlockPageDef[] = [
     href: "/manufacturing/solar-panels/revamping",
     description: "Manufacturing → Solar Panels → Revamping. Plant assessment requests arrive in Dashboard → Inquiries.",
     sections: [
-      HERO,
+      { id: "hero", kind: "serviceHeroTall", label: "Banner", description: BOLD_HELP },
       SECTION_NAV,
-      { id: "services", kind: "rows", label: "Revamping services for operating PV plants" },
-      { id: "compatibility", kind: "table", label: "What we check before a replacement is specified" },
-      { id: "process", kind: "steps", label: "How a revamping project proceeds" },
-      { id: "markets", kind: "list", label: "Revamping projects in Europe and Japan" },
-      FAQ,
-      RELATED,
+      { id: "services", kind: "options", label: "Revamping services for operating PV plants", description: "The photo follows the open item." },
+      { id: "compatibility", kind: "checkCards", label: "What we check before a replacement is specified" },
+      { id: "process", kind: "processTabs", label: "How a revamping project proceeds", description: "Tabs on desktop, one card per step on phones and tablets." },
+      { id: "markets", kind: "markets", label: "Revamping projects in Europe and Japan" },
+      CENTERED_FAQ,
+      RELATED_CARDS,
       productInquiry("Plant assessment form"),
+      CTA,
     ],
   },
 ];

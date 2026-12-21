@@ -17,7 +17,15 @@ import {
   type BlockTone,
 } from "@/components/sections/blocks/ContentBlocks";
 import { Buyers, CaseExample, Comparison, Routes, TrustStrip } from "@/components/sections/blocks/RevampingBlocks";
-import { SectionMenu, SpecTable, TextMedia } from "@/components/sections/blocks/ProductBlocks";
+import SectionNav from "@/components/sections/blocks/SectionNav";
+import CheckCards from "@/components/sections/service-pages/CheckCards";
+import Customization from "@/components/sections/service-pages/Customization";
+import Markets from "@/components/sections/service-pages/Markets";
+import OptionsAccordion from "@/components/sections/service-pages/OptionsAccordion";
+import ProcessTabs from "@/components/sections/service-pages/ProcessTabs";
+import ServiceHero from "@/components/sections/service-pages/ServiceHero";
+import TextPhoto from "@/components/sections/service-pages/TextPhoto";
+import Timeline from "@/components/sections/service-pages/Timeline";
 import ApplicationCarousel from "@/components/sections/technology/ApplicationCarousel";
 import ApplicationList from "@/components/sections/technology/ApplicationList";
 import ApplicationRows from "@/components/sections/technology/ApplicationRows";
@@ -28,7 +36,7 @@ import ProductHero from "@/components/sections/technology/ProductHero";
 import RelatedCards from "@/components/sections/technology/RelatedCards";
 import { TechnologyPhotos, TechnologySplit } from "@/components/sections/technology/Technology";
 import { BLOCK_PAGES_NAMESPACE, getBlockPage, type BlockKind, type BlockSectionDef } from "@/lib/block-pages/config";
-import { bool, str } from "@/lib/page-content/read";
+import { bool, entries, str } from "@/lib/page-content/read";
 import { getAt, isTree, type MessageTree } from "@/lib/page-content/tree";
 
 const TONED: Partial<Record<BlockKind, (props: BlockProps) => React.ReactNode | Promise<React.ReactNode>>> = {
@@ -45,13 +53,22 @@ const TONED: Partial<Record<BlockKind, (props: BlockProps) => React.ReactNode | 
   buyers: Buyers,
   caseExample: CaseExample,
   trust: TrustStrip,
-  table: SpecTable,
-  textMedia: TextMedia,
+  // ODM and Revamping pages (Figma Template C)
+  options: OptionsAccordion,
+  optionsRuled: (props) => <OptionsAccordion {...props} ruledButton />,
+  customization: Customization,
+  timeline: Timeline,
+  textPhoto: TextPhoto,
+  checkCards: CheckCards,
+  processTabs: ProcessTabs,
+  markets: Markets,
 };
 
-/** Sections of the BC / HJT / TOPCon pages (Figma Template B); each draws its own background. */
+/** Sections of the solar panel product pages (Figma Templates B and C) that draw their own background. */
 const TECHNOLOGY: Partial<Record<BlockKind, (data: MessageTree) => React.ReactNode>> = {
   productHero: (data) => <ProductHero data={data} />,
+  serviceHero: (data) => <ServiceHero data={data} />,
+  serviceHeroTall: (data) => <ServiceHero data={data} tall />,
   formats: (data) => <Formats data={data} />,
   technologyDark: (data) => <TechnologySplit data={data} dark />,
   technologyLight: (data) => <TechnologySplit data={data} dark={false} />,
@@ -63,13 +80,23 @@ const TECHNOLOGY: Partial<Record<BlockKind, (data: MessageTree) => React.ReactNo
   documentsTall: (data) => <Documents data={data} tall />,
   centeredFaq: (data) => <CenteredFaq data={data} />,
   relatedCards: (data) => <RelatedCards data={data} />,
+  relatedCardsTight: (data) => <RelatedCards data={data} tightTop />,
 };
 
 /** Kinds that need no anchor wrapper: the banner, the sticky menu (a wrapper would end its sticky run) and the form (sets its own id). */
-const ANCHORLESS = new Set<BlockKind>(["hero", "productHero", "sectionNav", "inquiry"]);
+const ANCHORLESS = new Set<BlockKind>(["hero", "productHero", "serviceHero", "serviceHeroTall", "sectionNav", "inquiry"]);
 
 /** Kinds that draw their own fixed background, so the white / grey rhythm skips them. */
 const OWN_BACKGROUND = new Set<BlockKind>(["hero", "cta", "features", "sectionNav", ...(Object.keys(TECHNOLOGY) as BlockKind[])]);
+
+/** The in-page menu under the banner (`links`: label + #anchor). */
+function SectionMenu({ data }: { data: MessageTree }) {
+  const links = entries(data.links)
+    .map(([id, link]) => ({ id, label: str(link, "label"), href: str(link, "href") }))
+    .filter((link) => link.label && link.href);
+  if (links.length === 0) return null;
+  return <SectionNav label={str(data, "label") || "On this page"} links={links} />;
+}
 
 function renderSection(pageKey: string, section: BlockSectionDef, data: MessageTree, tone: BlockTone) {
   switch (section.kind) {

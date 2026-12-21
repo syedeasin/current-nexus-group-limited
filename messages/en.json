@@ -3069,24 +3069,20 @@
       "hero": {
         "eyebrow": "Solar Panels · ODM & Private Label",
         "heading": "ODM and Private Label Solar Modules",
-        "description": "CurrentNexus (CNX) develops private-label and ODM solar modules for distributors, installers, EPCs and project developers. A private-label program pairs your brand with an agreed module platform. An ODM program starts with your product requirements and can include changes to the format, construction or appearance, subject to engineering and certification review.",
-        "image": "/images/client/manufacturing/banners/odm.webp",
-        "imageAlt": "Private-label solar module with frame, glass, label and packaging options",
-        "imagePosition": "right center",
-        "imageStyle": "product",
-        "productImage": "",
-        "productImageAlt": "",
-        "primaryLabel": "Start an ODM Brief",
+        "lead": "CurrentNexus (CNX) develops private-label and ODM solar modules for distributors, installers, EPCs and project developers.",
+        "description": "A **private-label program** pairs your brand with an agreed module platform. An **ODM program** starts with your product requirements and can include changes to the format, construction or appearance, subject to **engineering and certification review**.",
+        "image": "/images/client/manufacturing/services/odm-hero.webp",
+        "imageAlt": "Technicians checking solar modules on an automated production line",
+        "primaryLabel": "Start a brief",
         "primaryHref": "#inquiry",
-        "secondaryLabel": "Discuss Your Private Label",
-        "secondaryHref": "#programs",
-        "note": ""
+        "secondaryLabel": "Discuss private label",
+        "secondaryHref": "#programs"
       },
       "nav": {
         "label": "On this page",
         "links": {
           "programs": {
-            "label": "Program Options",
+            "label": "Program options",
             "href": "#programs"
           },
           "customization": {
@@ -3094,7 +3090,7 @@
             "href": "#customization"
           },
           "process": {
-            "label": "Development Process",
+            "label": "Development process",
             "href": "#process"
           },
           "faq": {
@@ -3111,98 +3107,91 @@
         "eyebrow": "Program options",
         "heading": "Solar module programs",
         "intro": "",
-        "rows": {
+        "items": {
           "privateLabel": {
-            "image": "/images/manufacturing/solar-panels/private-label-solar-modules.webp",
-            "imageAlt": "Private-label module",
             "title": "Private-label portfolio for distributors",
-            "description": "Build a branded range around an existing module platform. Define the destination markets, preferred technologies and expected volumes. CNX can review the module label, datasheet, packaging and documentation together so distributors and installers can identify the right product and revision.",
-            "linkHref": ""
+            "description": "Build a branded range around an **existing module platform**. Define the **destination markets, preferred technologies and expected volumes**. CNX can review the **module label, datasheet, packaging and documentation** together so distributors and installers can identify the right product and revision.",
+            "image": "/images/manufacturing/solar-panels/private-label-solar-modules.webp",
+            "imageAlt": "Two all-black private-label solar modules, front view"
           },
           "fence": {
-            "image": "/images/client/solutions/supply-chain-financing-hero.webp",
-            "imageAlt": "Residential solar fence",
             "title": "Residential solar fence modules",
-            "description": "Develop a module for vertical installation along a residential perimeter. Share the fence bay dimensions, visual requirements, mounting concept and cable routing. The module and the complete fence assembly have separate mechanical and safety requirements that must be reviewed together.",
-            "linkHref": ""
+            "description": "Develop a module for **vertical installation along a residential perimeter**. Share the **fence bay dimensions**, visual requirements, mounting concept and cable routing. The module and the complete fence assembly have separate **mechanical and safety requirements** that must be reviewed together.",
+            "image": "/images/client/solutions/supply-chain-financing-hero.webp",
+            "imageAlt": "Vertical solar modules installed as a fence along a field"
           },
           "vertical": {
-            "image": "/images/client/home/case-study.webp",
-            "imageAlt": "Solar rows on farmland",
             "title": "Vertical utility and agrivoltaic modules",
-            "description": "Evaluate a vertical bifacial format for agricultural land, perimeter arrays or higher-latitude sites. The brief should specify row spacing, access for machinery, ground clearance, wind and snow design inputs and the areas where rear-side light is available.",
-            "linkHref": ""
+            "description": "Evaluate a **vertical bifacial format** for agricultural land, perimeter arrays or higher-latitude sites. The brief should specify **row spacing, access for machinery, ground clearance**, wind and snow design inputs and the areas where rear-side light is available.",
+            "image": "/images/client/home/case-study.webp",
+            "imageAlt": "Solar rows on farmland"
           },
           "easyGo": {
-            "image": "/images/client/solutions/commercial-industrial-why-choose.webp",
-            "imageAlt": "Compact modules on a commercial roof",
             "title": "EasyGo compact commercial modules",
-            "description": "For a small commercial or industrial roof, share the maximum module dimensions, allowable weight and roof or mounting details. CNX can evaluate compact footprints, a double-glass construction and handling requirements against the proposed application.",
-            "linkHref": ""
+            "description": "For a small commercial or industrial roof, share the **maximum module dimensions, allowable weight** and roof or mounting details. CNX can evaluate **compact footprints, a double-glass construction and handling requirements** against the proposed application.",
+            "image": "/images/client/solutions/commercial-industrial-why-choose.webp",
+            "imageAlt": "Compact modules on a commercial roof"
           }
         },
-        "ctaLabel": "Discuss a Standard or Custom Program",
+        "ctaLabel": "Discuss your module program",
         "ctaHref": "#inquiry"
       },
       "customization": {
         "eyebrow": "Customization",
         "heading": "What can be customized",
-        "intro": "List the decisions below in your brief. CNX reviews them together, because a change in one area can affect the documents and validation needed in another.",
-        "col1Label": "Area",
-        "col2Label": "Decisions to include in the brief",
-        "rows": {
+        "intro": "List the decisions below in your brief. CNX **reviews them together**, because a change in one area can affect the **documents and validation** needed in another.",
+        "caption": "Area · Decisions to include in the brief",
+        "image": "/images/client/products/square/private-label-solar-modules.webp",
+        "imageAlt": "Two all-black solar modules, front view",
+        "cards": {
           "platform": {
-            "label": "Module platform",
-            "detail": "Technology family, target power class, dimensions and electrical window."
+            "icon": "layers",
+            "title": "Module platform",
+            "description": "Technology family, target power class, dimensions and electrical window."
           },
           "construction": {
-            "label": "Construction and appearance",
-            "detail": "Glass and rear cover, frame finish, cell appearance, cable lengths and connector requirements."
+            "icon": "sliders",
+            "title": "Construction and appearance",
+            "description": "Glass and rear cover, frame finish, cell appearance, cable lengths and connector requirements."
           },
           "brand": {
-            "label": "Brand assets",
-            "detail": "Model name, label artwork, datasheet identity, carton and pallet markings, and serial or QR information."
+            "icon": "badge-check",
+            "title": "Brand assets",
+            "description": "Model name, label artwork, datasheet identity, carton and pallet markings, and serial or QR information."
           },
           "documents": {
-            "label": "Market documents",
-            "detail": "Destination countries, language requirements, applicable model documentation and warranty responsibilities."
+            "icon": "file-text",
+            "title": "Market documents",
+            "description": "Destination countries, language requirements, applicable model documentation and warranty responsibilities."
           },
           "order": {
-            "label": "Order and delivery",
-            "detail": "First-order quantity, annual forecast, sample requirements, packing, destination and target launch date."
+            "icon": "truck",
+            "title": "Order and delivery",
+            "description": "First-order quantity, annual forecast, sample requirements, packing, destination and target launch date."
           }
         },
-        "note": "The proposed configuration depends on engineering feasibility, the scope of testing or certification, and the expected order volume. Changes to dimensions, materials or electrical ratings may require further validation.",
-        "ctaLabel": "",
-        "ctaHref": ""
+        "note": "The proposed configuration depends on **engineering feasibility**, the scope of testing or certification, and the **expected order volume**. Changes to dimensions, materials or electrical ratings may require **further validation**."
       },
       "process": {
         "eyebrow": "Development process",
         "heading": "How a private-label or ODM project proceeds",
         "intro": "Four reviews take a brief to a confirmed production and delivery plan.",
-        "ctaLabel": "Send Your Project Requirements",
+        "ctaLabel": "Send project requirements",
         "ctaHref": "#inquiry",
-        "linkLabel": "",
-        "linkHref": "",
-        "note": "",
         "steps": {
           "brief": {
-            "icon": "clipboard-list",
             "title": "Submit the brief",
-            "description": "Tell us who will use the product, where it will be sold and what size, power or appearance the application requires. Include a target launch date and estimated volumes."
+            "description": "Tell us **who will use the product**, **where it will be sold** and what size, power or appearance the application requires. Include a **target launch date and estimated volumes**."
           },
           "define": {
-            "icon": "file-check",
             "title": "Define the product and documents",
-            "description": "Review the platform, configuration, certification route, required languages and warranty responsibilities. Confirm the quoted scope and identify which changes need separate testing."
+            "description": "Review the platform, configuration, **certification route**, required languages and **warranty responsibilities**. Confirm the quoted scope and identify which changes need **separate testing**."
           },
           "sample": {
-            "icon": "search-check",
             "title": "Review the sample and artwork",
-            "description": "Check the sample against the agreed specification. Review the label, datasheet and packaging proofs together so the same model information appears on each item."
+            "description": "Check the sample against the **agreed specification**. Review the **label, datasheet and packaging proofs** together so the same model information appears on each item."
           },
           "plan": {
-            "icon": "truck",
             "title": "Set the production and delivery plan",
             "description": "Confirm the accepted sample and artwork, packing details, inspection scope, serial tracking, shipment documents and expected order schedule."
           }
@@ -3210,29 +3199,27 @@
       },
       "launch": {
         "eyebrow": "Market launch",
-        "heading": "Launch into your destination market",
-        "body": "For a new distributor range, start with intended sales countries, channel needs and the documents installers will use. For a project-specific product, start with the site constraints and coordinate module evaluation with the mounting or system designer. The quote can then set out the model scope, required validation and agreed commercial terms.",
-        "image": "/images/client/why-choose/global-logistics.webp",
-        "imageAlt": "Packed solar modules ready for shipment",
-        "imageSide": "right",
-        "caption": "",
-        "ctaLabel": "Start an ODM Brief",
+        "heading": "Launch your brand into your destination market",
+        "body": "For a **new distributor range**, start with intended sales countries, channel needs and the documents installers will use. For a **project-specific product**, start with the site constraints and coordinate module evaluation with the mounting or system designer.\nThe quote can then set out the **model scope, required validation and agreed commercial terms**.",
+        "ctaLabel": "Start an ODM brief",
         "ctaHref": "#inquiry",
         "linkLabel": "",
-        "linkHref": ""
+        "linkHref": "",
+        "caption": "",
+        "image": "/images/client/why-choose/global-logistics.webp",
+        "imageAlt": "Forklift moving palletized solar modules through a warehouse"
       },
       "vertical": {
         "eyebrow": "Vertical solar in practice",
         "heading": "Vertical bifacial rows with farming in between",
-        "body": "The Agri-PVplus research installation in Saxony-Anhalt, Germany uses vertical bifacial modules with cultivated rows between them. Its layout illustrates why agricultural access and row spacing belong in the module brief from the beginning.",
-        "image": "/images/client/solutions/supply-chain-financing-hero.webp",
-        "imageAlt": "Concept illustration of vertical solar rows with room for farm machinery",
-        "imageSide": "left",
-        "caption": "Illustration: vertical bifacial modules with open ground between rows.",
+        "body": "The **Agri-PVplus research installation** in Saxony-Anhalt, Germany uses **vertical bifacial modules** with cultivated rows between them. Its layout illustrates why **agricultural access and row spacing** belong in the module brief from the beginning.",
         "ctaLabel": "",
         "ctaHref": "",
         "linkLabel": "See the Agri-PVplus vertical installation",
-        "linkHref": "https://www.hs-anhalt.de/landingsites/nachhaltigkeit/pilotprojekte-zur-nachhaltigkeit-an-der-hochschule-anhalt/agri-photovoltaik.html"
+        "linkHref": "https://www.hs-anhalt.de/landingsites/nachhaltigkeit/pilotprojekte-zur-nachhaltigkeit-an-der-hochschule-anhalt/agri-photovoltaik.html",
+        "caption": "Illustration: vertical bifacial modules with open ground between rows.",
+        "image": "/images/client/solutions/supply-chain-financing-hero.webp",
+        "imageAlt": "People working beside a row of vertical solar modules in a field"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -3271,35 +3258,32 @@
         "intro": "",
         "cards": {
           "topcon": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-topcon.webp",
             "imageAlt": "N-type TOPCon glass-glass solar module",
             "title": "N-Type TOPCon Solar Modules",
-            "description": "210 and 210R TOPCon formats for utility plants, commercial roofs and residential portfolios.",
-            "specs": "N-type, Glass-glass",
-            "linkLabel": "View Modules",
+            "description": "210 and 210R n-type TOPCon solar module formats for utility plants, commercial roofs and residential installer portfolios.",
+            "specs": "N-type · Glass-glass",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/topcon",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "hjt": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-hjt.webp",
             "imageAlt": "Bifacial HJT solar module",
             "title": "HJT Solar Modules",
-            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
-            "specs": "Heterojunction, Bifacial",
-            "linkLabel": "View Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction (HJT) module formats for utility, commercial and premium residential rooftop projects.",
+            "specs": "Heterojunction · Bifacial",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/hjt",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "bc": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-bc.webp",
             "imageAlt": "All-black back-contact solar module",
             "title": "Back-Contact Solar Modules",
-            "description": "All-black and large-format bifacial back-contact modules for premium roofs and commercial arrays.",
-            "specs": "Back contact, All-black",
-            "linkLabel": "View Modules",
+            "description": "All-black and large-format bifacial back-contact (BC) solar modules for premium residential roofs and larger commercial arrays.",
+            "specs": "Back contact · All-black",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/bc",
             "fallbackHref": "/manufacturing/solar-panels"
           }
@@ -3317,7 +3301,7 @@
           "name": {
             "label": "Full name",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Your full name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3326,7 +3310,7 @@
           "email": {
             "label": "Work email",
             "type": "email",
-            "placeholder": "",
+            "placeholder": "name@company.com",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3335,7 +3319,7 @@
           "company": {
             "label": "Company",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Company name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3344,7 +3328,7 @@
           "country": {
             "label": "Destination country or market",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "e.g. Germany",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3362,7 +3346,7 @@
           "salesChannel": {
             "label": "Sales channel",
             "type": "text",
-            "placeholder": "e.g. distributor, installer network, EPC",
+            "placeholder": "e.g. distributor, EPC",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3371,7 +3355,7 @@
           "target": {
             "label": "Target dimensions, power and finish",
             "type": "text",
-            "placeholder": "e.g. 1722 × 1134 mm, 430 W, all-black",
+            "placeholder": "e.g. 1722 × 1134 mm, 430 W",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3380,7 +3364,7 @@
           "forecast": {
             "label": "First order and annual forecast",
             "type": "text",
-            "placeholder": "e.g. 1 MW first order, 20 MW a year",
+            "placeholder": "e.g. 1 MW, then 20 MW/yr",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3389,7 +3373,7 @@
           "documents": {
             "label": "Required documents",
             "type": "text",
-            "placeholder": "e.g. datasheet, label, warranty terms",
+            "placeholder": "e.g. datasheet, label",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3398,7 +3382,7 @@
           "branding": {
             "label": "Branding and packing",
             "type": "text",
-            "placeholder": "e.g. own label, carton print, QR codes",
+            "placeholder": "e.g. own label, cartons",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3425,7 +3409,7 @@
           "message": {
             "label": "Brief (optional)",
             "type": "textarea",
-            "placeholder": "",
+            "placeholder": "Product idea, market, timeline",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3441,12 +3425,21 @@
             "fullWidth": "true"
           }
         },
-        "submitLabel": "Send ODM Brief",
+        "submitLabel": "Send ODM brief",
         "privacy": "CNX will use the details you provide to respond to this request. Read our",
         "privacyLinkLabel": "Privacy Policy",
         "privacyHref": "/privacy-policy",
         "successHeading": "Thank you.",
         "successBody": "Your brief has been received. We’ll review the product fit, customization and destination requirements before contacting you."
+      },
+      "cta": {
+        "heading": "Your next energy project starts with\nthe right manufacturing partner",
+        "subtext": "",
+        "primaryLabel": "Request a quote",
+        "primaryHref": "/contact",
+        "secondaryLabel": "Explore our solutions",
+        "secondaryHref": "/solutions-projects/solutions",
+        "image": "/images/client/cta/cta-3.webp"
       }
     },
     "revamping": {
@@ -3456,33 +3449,29 @@
       },
       "hero": {
         "eyebrow": "Solar Panels · Revamping & Replacement",
-        "heading": "Solar Panel Revamping and Replacement",
-        "description": "CurrentNexus (CNX) helps PV asset owners, operators and EPCs evaluate replacements for damaged, degraded or discontinued solar panels. We start with the existing installation, including the module dimensions, mounting points, string design and inverter limits. That review helps determine whether to replace individual modules, commission a custom replacement or evaluate broader plant repowering.",
-        "image": "/images/client/manufacturing/banners/revamping.webp",
-        "imageAlt": "Legacy solar modules beside their replacement modules",
-        "imagePosition": "right center",
-        "imageStyle": "product",
-        "productImage": "",
-        "productImageAlt": "",
-        "primaryLabel": "Start a Plant Assessment",
+        "heading": "Solar Panel Revamping and Replacement",
+        "lead": "CurrentNexus (CNX) helps PV asset owners, operators and EPCs evaluate replacements for damaged, degraded or discontinued solar panels.",
+        "description": "We start with the **existing installation**, including the module dimensions, mounting points, string design and inverter limits. That review helps determine whether to **replace individual modules**, commission a **custom replacement** or evaluate broader **plant repowering**.",
+        "image": "/images/client/manufacturing/services/revamping-hero.webp",
+        "imageAlt": "Three engineers reviewing plant drawings and measurements beside solar arrays",
+        "primaryLabel": "Start assessment",
         "primaryHref": "#inquiry",
-        "secondaryLabel": "Upload a Legacy Datasheet",
-        "secondaryHref": "#inquiry",
-        "note": ""
+        "secondaryLabel": "Upload a datasheet",
+        "secondaryHref": "#inquiry"
       },
       "nav": {
         "label": "On this page",
         "links": {
           "services": {
-            "label": "Service Options",
+            "label": "Service options",
             "href": "#services"
           },
           "compatibility": {
-            "label": "Compatibility Checks",
+            "label": "Compatibility checks",
             "href": "#compatibility"
           },
           "process": {
-            "label": "Project Process",
+            "label": "Project process",
             "href": "#process"
           },
           "faq": {
@@ -3490,7 +3479,7 @@
             "href": "#faq"
           },
           "inquiry": {
-            "label": "Plant Assessment",
+            "label": "Plant assessment",
             "href": "#inquiry"
           }
         }
@@ -3499,125 +3488,123 @@
         "eyebrow": "Service options",
         "heading": "Revamping services for operating PV plants",
         "intro": "",
-        "rows": {
+        "items": {
           "inspection": {
-            "image": "/images/client/manufacturing/technology-4.webp",
-            "imageAlt": "Module frame inspection",
             "title": "Inspection and power grading",
-            "description": "Use visual inspection and available performance records to identify affected modules. Where included in the project scope, electroluminescence (EL) imaging and current-voltage (I–V) testing can help distinguish cell or interconnection defects from other sources of underperformance. The assessment can document module condition and prioritize what to inspect or replace.",
-            "linkHref": ""
+            "description": "Use **visual inspection** and available performance records to identify affected modules. Where included in the project scope, **electroluminescence (EL) imaging and current-voltage (I–V) testing** can help distinguish cell or interconnection defects from other sources of underperformance. The assessment can document **module condition** and prioritize what to inspect or replace.",
+            "image": "/images/client/manufacturing/technology-4.webp",
+            "imageAlt": "Technician in cleanroom clothing inspecting a solar module"
           },
           "newCells": {
-            "image": "/images/client/about/revamping.webp",
-            "imageAlt": "Replacement module beside the legacy module it replaces",
             "title": "New cells in a legacy module footprint",
-            "description": "When the original model is discontinued, CNX can evaluate a custom module built with current cells around the existing frame envelope and electrical limits. Suitability depends on verified dimensions, mounting loads, string behavior and the required documentation.",
-            "linkHref": ""
+            "description": "When the original model is discontinued, CNX can evaluate a **custom module built with current cells** around the **existing frame envelope and electrical limits**. Suitability depends on verified dimensions, mounting loads, string behavior and the required documentation.",
+            "image": "/images/client/about/revamping.webp",
+            "imageAlt": "Replacement module beside the legacy module it replaces"
           },
           "rebuild": {
-            "image": "/images/client/manufacturing/technology-3.webp",
-            "imageAlt": "Module production line for legacy-format rebuilds",
             "title": "Assessment of legacy-cell rebuilds",
-            "description": "For projects that need a legacy cell or module format, we review whether a rebuild is feasible. Cell condition, material availability, traceability, testing, local requirements and agreement on warranty terms determine the scope.",
-            "linkHref": ""
+            "description": "For projects that need a **legacy cell or module format**, we review whether a **rebuild is feasible**. Cell condition, material availability, traceability, testing, local requirements and agreement on warranty terms determine the scope.",
+            "image": "/images/client/manufacturing/technology-3.webp",
+            "imageAlt": "Module production line for legacy-format rebuilds"
           },
           "phased": {
-            "image": "/images/client/why-choose/global-logistics.webp",
-            "imageAlt": "Palletized replacement modules",
             "title": "Phased replacement and spare planning",
-            "description": "Start with the affected strings or a representative pilot area. The work plan can define batch quantities, delivery sequence, spare stock and serial-number records so the operator can schedule installation around outages.",
-            "linkHref": ""
+            "description": "Start with the affected strings or a **representative pilot area**. The work plan can define **batch quantities, delivery sequence, spare stock and serial-number records** so the operator can schedule installation around outages.",
+            "image": "/images/client/why-choose/global-logistics.webp",
+            "imageAlt": "Palletized replacement modules in a warehouse"
           }
         },
-        "ctaLabel": "Discuss Your Replacement Options",
-        "ctaHref": "#inquiry",
-        "ctaAlign": "right"
+        "ctaLabel": "Discuss replacement options",
+        "ctaHref": "#inquiry"
       },
       "compatibility": {
         "eyebrow": "Compatibility checks",
         "heading": "What we check before a replacement is specified",
         "intro": "A replacement is specified against the plant it joins. These are the checks we work through with your team.",
-        "col1Label": "Compatibility check",
-        "col2Label": "Information reviewed",
-        "rows": {
+        "cards": {
           "physical": {
-            "label": "Physical fit",
-            "detail": "Length, width, frame height, mounting-hole spacing, clamp zones, connector reach, cable routing and clearance."
+            "image": "/images/client/manufacturing/services/revamping-check-physical.webp",
+            "imageAlt": "Gloved hands measuring a module frame with a tape measure",
+            "title": "Physical fit",
+            "list": "Length, width and frame height\nMounting holes and clamp zones\nConnector reach and cable routing\nClearance around the module"
           },
           "electrical": {
-            "label": "Electrical fit",
-            "detail": "Voc, Vmp, Isc and Imp, temperature coefficients, string length, inverter MPPT voltage window and maximum input current."
+            "image": "/images/client/manufacturing/services/revamping-check-electrical.webp",
+            "imageAlt": "Multimeter leads connected to solar module cables beside an inverter",
+            "title": "Electrical fit",
+            "list": "Voc, Vmp, Isc and Imp\nTemperature coefficients\nString length\nInverter MPPT window and input current"
           },
           "structure": {
-            "label": "Structure and site",
-            "detail": "Approved mounting method, design loads, site conditions, access and any material changes to the existing structure."
+            "image": "/images/client/manufacturing/services/revamping-check-structure.webp",
+            "imageAlt": "Steel mounting structure seen from under a row of modules",
+            "title": "Structure and site",
+            "list": "Approved mounting method\nDesign loads and site conditions\nAccess on site\nChanges to the existing structure"
           },
           "documentation": {
-            "label": "Project documentation",
-            "detail": "Legacy and proposed specifications, drawings, project approvals, applicable warranty terms and test records."
+            "image": "/images/client/manufacturing/services/revamping-check-documents.webp",
+            "imageAlt": "Module drawings and a specification sheet on a desk",
+            "title": "Project documentation",
+            "list": "Legacy and proposed specifications\nDrawings and project approvals\nWarranty terms\nTest records"
           },
           "delivery": {
-            "label": "Delivery and removed modules",
-            "detail": "Pilot quantities, batch sequence, serial traceability, spares and locally available reuse or recycling routes."
+            "image": "/images/client/manufacturing/services/revamping-check-delivery.webp",
+            "imageAlt": "Wrapped pallets of solar modules beside a forklift at a solar plant",
+            "title": "Delivery and removed modules",
+            "list": "Pilot quantities and batch sequence\nSerial traceability and spares\nReuse or recycling routes"
           }
-        },
-        "note": "",
-        "ctaLabel": "",
-        "ctaHref": ""
+        }
       },
       "process": {
         "eyebrow": "Project process",
         "heading": "How a revamping project proceeds",
         "intro": "From the first label photo to documented batches, each step settles what the next one needs.",
-        "ctaLabel": "Start a Plant Assessment",
-        "ctaHref": "#inquiry",
-        "linkLabel": "Read the IEA PVPS review of solar module failure and diagnostic methods",
-        "linkHref": "https://iea-pvps.org/key-topics/review-of-failures-of-photovoltaic-modules-final/",
-        "note": "",
         "steps": {
           "review": {
-            "icon": "clipboard-list",
             "title": "Review the existing plant",
-            "description": "Send the module label or datasheet, the inverter model, affected quantities and the site location. Include photos and a string diagram if available."
+            "description": "Send the module label or datasheet and the inverter model. Add the affected quantity, site location and photos.",
+            "image": "/images/client/manufacturing/services/revamping-step-1.webp",
+            "imageAlt": "Technician photographing the label on the back of a solar module"
           },
           "compare": {
-            "icon": "search-check",
-            "title": "Compare the replacement options",
-            "description": "CNX reviews the available evidence and identifies mechanical and electrical constraints. The proposed scope sets out the candidate approach, key differences and any checks required before installation."
+            "title": "Compare replacement options",
+            "description": "CNX reviews the evidence and finds the mechanical and electrical limits. The proposal lists the approach, key differences and checks before installation.",
+            "image": "/images/client/manufacturing/services/revamping-step-2.webp",
+            "imageAlt": "Two solar modules side by side, compared on a tablet"
           },
           "pilot": {
-            "icon": "ruler",
             "title": "Validate a sample and pilot",
-            "description": "Review the comparison sheet and drawings. Where the project calls for a pilot, have the project team verify the sample’s fit, installation method and string operation on a representative section of the plant."
+            "description": "Check the comparison sheet and drawings. If the project needs a pilot, test fit, installation and string operation on a small section of the plant.",
+            "image": "/images/client/manufacturing/services/revamping-step-3.webp",
+            "imageAlt": "Two installers fitting a replacement module into an existing row"
           },
           "release": {
-            "icon": "file-check",
-            "title": "Release batches and document the change",
-            "description": "Agree delivery phases around the installation schedule. Record the replacement configuration and serial numbers, and retain the agreed test and warranty documents for the asset file."
+            "title": "Release in batches",
+            "description": "Plan deliveries around the installation schedule. Record the new configuration and serial numbers, and keep the test and warranty documents.",
+            "image": "/images/client/manufacturing/services/revamping-step-4.webp",
+            "imageAlt": "Truck delivering palletized modules to a large solar plant"
           }
-        }
+        },
+        "ctaLabel": "Start a plant assessment",
+        "ctaHref": "#inquiry",
+        "linkLabel": "Read the IEA PVPS review of solar module failure and diagnostic methods",
+        "linkHref": "https://iea-pvps.org/key-topics/review-of-failures-of-photovoltaic-modules-final/"
       },
       "markets": {
         "eyebrow": "Markets",
-        "heading": "Revamping projects in Europe and Japan",
-        "intro": "What to prepare depends on where the plant operates.",
-        "closing": "",
-        "ctaLabel": "Start a Plant Assessment",
+        "heading": "Revamping projects in\nEurope and Japan",
+        "intro": "What you prepare depends on the market where your plant operates.",
+        "ctaLabel": "Start a plant assessment",
         "ctaHref": "#inquiry",
         "items": {
           "europe": {
-            "icon": "globe",
+            "image": "/images/flags/europe.svg",
             "title": "Europe",
-            "description": "For operating portfolios, prioritize the assets with recurring faults, obsolete replacements or expensive outages. Share the owner’s change-control requirements, the outage windows and any local take-back or recycling arrangements.",
-            "linkLabel": "",
-            "linkHref": ""
+            "description": "For operating portfolios, prioritize the assets with **recurring faults, obsolete replacements or expensive outages**. Share the owner’s **change-control requirements**, the outage windows and any local take-back or recycling arrangements."
           },
           "japan": {
-            "icon": "building",
+            "image": "/images/flags/japan.svg",
             "title": "Japan",
-            "description": "For a site with a legacy module, provide the original label, frame and hole measurements, mounting photos and inverter information. Tell us the documentation language and any local approvals your project team needs to review.",
-            "linkLabel": "",
-            "linkHref": ""
+            "description": "For a site with a legacy module, provide the **original label, frame and hole measurements, mounting photos and inverter information**. Tell us the **documentation language** and any local approvals your project team needs to review."
           }
         }
       },
@@ -3658,46 +3645,42 @@
         "intro": "",
         "cards": {
           "bc": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-bc.webp",
             "imageAlt": "All-black back-contact solar module",
             "title": "Back-Contact Solar Modules",
-            "description": "All-black and large-format bifacial back-contact modules for premium roofs and commercial arrays.",
-            "specs": "Back contact, All-black",
-            "linkLabel": "View Modules",
+            "description": "All-black and large-format bifacial back-contact (BC) solar modules for premium residential roofs and larger commercial arrays.",
+            "specs": "Back contact · All-black",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/bc",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "hjt": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-hjt.webp",
             "imageAlt": "Bifacial HJT solar module",
             "title": "HJT Solar Modules",
-            "description": "Half-cell and 0BB multi-cut heterojunction formats for utility, commercial and premium rooftop projects.",
-            "specs": "Heterojunction, Bifacial",
-            "linkLabel": "View Modules",
+            "description": "Half-cell and 0BB multi-cut heterojunction (HJT) module formats for utility, commercial and premium residential rooftop projects.",
+            "specs": "Heterojunction · Bifacial",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/hjt",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "topcon": {
-            "group": "",
             "image": "/images/client/products/square/currentwave-topcon.webp",
             "imageAlt": "N-type TOPCon glass-glass solar module",
             "title": "N-Type TOPCon Solar Modules",
-            "description": "210 and 210R TOPCon formats for utility plants, commercial roofs and residential portfolios.",
-            "specs": "N-type, Glass-glass",
-            "linkLabel": "View Modules",
+            "description": "210 and 210R n-type TOPCon solar module formats for utility plants, commercial roofs and residential installer portfolios.",
+            "specs": "N-type · Glass-glass",
+            "linkLabel": "View modules",
             "href": "/manufacturing/solar-panels/topcon",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "odm": {
-            "group": "",
-            "image": "/images/client/products/square/odm-product-range.webp",
+            "image": "/images/client/products/square/private-label-solar-modules.webp",
             "imageAlt": "Solar modules for a private-label programme",
-            "title": "ODM and Private Label Solar Modules",
-            "description": "Modules under your brand, from an agreed platform to custom formats, samples and market documents.",
-            "specs": "Private label, ODM",
-            "linkLabel": "Start a Brief",
+            "title": "ODM & Private Label",
+            "description": "Solar modules under your own brand, from an agreed platform to custom formats, samples and market launch documents.",
+            "specs": "Private label · ODM",
+            "linkLabel": "Start a brief",
             "href": "/manufacturing/solar-panels/odm",
             "fallbackHref": "/manufacturing/solar-panels"
           }
@@ -3706,7 +3689,7 @@
       "inquiry": {
         "eyebrow": "Plant assessment",
         "heading": "Start a plant assessment",
-        "body": "Share the site location and what you are seeing. A legacy datasheet, module label photo or site drawing will help us identify what can be checked first.",
+        "body": "Share the **site location** and what you are seeing. A **legacy datasheet, module label photo or site drawing** will help us identify what can be checked first.",
         "checklistTitle": "",
         "checklistNote": "",
         "formTitle": "",
@@ -3715,7 +3698,7 @@
           "name": {
             "label": "Full name",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Your full name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3724,7 +3707,7 @@
           "email": {
             "label": "Work email",
             "type": "email",
-            "placeholder": "",
+            "placeholder": "name@company.com",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3733,7 +3716,7 @@
           "company": {
             "label": "Company",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Company name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3742,7 +3725,7 @@
           "country": {
             "label": "Site country",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "e.g. Spain",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -3778,7 +3761,7 @@
           "legacyModel": {
             "label": "Legacy module model",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Brand and model on the label",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3787,7 +3770,7 @@
           "inverterModel": {
             "label": "Inverter model",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Inverter brand and model",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3796,7 +3779,7 @@
           "schedule": {
             "label": "Target schedule",
             "type": "text",
-            "placeholder": "e.g. before the summer outage",
+            "placeholder": "e.g. before summer outage",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3805,7 +3788,7 @@
           "message": {
             "label": "What you are seeing (optional)",
             "type": "textarea",
-            "placeholder": "",
+            "placeholder": "e.g. hotspots, low output",
             "options": "",
             "required": "",
             "hidden": "",
@@ -3821,12 +3804,21 @@
             "fullWidth": "true"
           }
         },
-        "submitLabel": "Send Plant Assessment Request",
+        "submitLabel": "Request plant assessment",
         "privacy": "CNX will use the details you provide to respond to this request. Read our",
         "privacyLinkLabel": "Privacy Policy",
         "privacyHref": "/privacy-policy",
         "successHeading": "Thank you.",
         "successBody": "Your assessment request has been received. We’ll review the site details and contact you about the information needed for the compatibility assessment."
+      },
+      "cta": {
+        "heading": "Your next energy project starts with\nthe right manufacturing partner",
+        "subtext": "",
+        "primaryLabel": "Request a quote",
+        "primaryHref": "/contact",
+        "secondaryLabel": "Explore our solutions",
+        "secondaryHref": "/solutions-projects/solutions",
+        "image": "/images/client/cta/cta-3.webp"
       }
     },
     "solutionsHub": {

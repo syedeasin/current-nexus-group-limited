@@ -88,9 +88,8 @@ export function BlockCta({ data, className }: { data: MessageTree; className?: s
   const label = str(data, "ctaLabel");
   const href = str(data, "ctaHref");
   if (!label || !href) return null;
-  // `ctaAlign: "right"` puts the button at the section's right edge (Revamping, revision 1213).
   return (
-    <Reveal as="div" delay={cascade(3)} className={cn(str(data, "ctaAlign") === "right" && "flex justify-end", className)}>
+    <Reveal as="div" delay={cascade(3)} className={className}>
       <Button
         href={href}
         size="lg"

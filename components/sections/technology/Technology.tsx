@@ -14,18 +14,23 @@ import { entries, str } from "@/lib/page-content/read";
 import type { MessageTree } from "@/lib/page-content/tree";
 import { cn } from "@/lib/utils";
 
-/**
- * The accordion items and which one is open. Until the reader picks one, the
- * first is open on desktop and all are closed on phones and tablets (Figma).
- */
-function useItems(data: MessageTree) {
-  const items = entries(data.items).map(([id, item]) => ({
+/** A section's accordion items, each with the photo it shows. */
+export function readAccordionItems(data: MessageTree) {
+  return entries(data.items).map(([id, item]) => ({
     id,
     title: str(item, "title"),
     description: str(item, "description"),
     image: str(item, "image"),
     imageAlt: str(item, "imageAlt"),
   }));
+}
+
+/**
+ * The accordion items and which one is open. Until the reader picks one, the
+ * first is open on desktop and all are closed on phones and tablets (Figma).
+ */
+function useItems(data: MessageTree) {
+  const items = readAccordionItems(data);
   const isCompact = useMediaQuery("(max-width: 1023px)");
   const [picked, setPicked] = useState<string | null | undefined>(undefined);
   const openId = picked === undefined ? (isCompact ? null : (items[0]?.id ?? null)) : picked;
