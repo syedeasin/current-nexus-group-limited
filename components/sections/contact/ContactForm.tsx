@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
 import { usePathname } from "@/i18n/navigation";
 import { submitContact, type ContactErrorKey, type ContactFieldError } from "@/lib/inquiries/actions";
 import { readContactFields } from "@/lib/inquiries/form-fields";
@@ -46,7 +47,7 @@ export default function ContactForm() {
 
   if (sentTo !== null) {
     return (
-      <div role="status" className="flex flex-col items-start gap-16 rounded-24 bg-surface-2 p-32 md:p-48">
+      <div role="status" className="flex flex-col items-start gap-16 rounded-[28px] bg-surface-2 p-24 md:p-40">
         <span className="flex size-56 items-center justify-center rounded-full bg-success/10 text-success">
           <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
         </span>
@@ -76,12 +77,12 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="contact-form-heading"
-      className="rounded-24 bg-surface-2 p-24 md:p-40 xl:p-48"
+      className="rounded-[28px] bg-surface-2 p-24 md:p-40"
     >
-      <h2 id="contact-form-heading" className="text-h4 font-semibold text-neutral-1">
+      <h2 id="contact-form-heading" className="text-[24px] font-semibold leading-[34px] tracking-[-1px] text-neutral-1 md:text-[28px] md:leading-[39px] md:tracking-[-1.2px]">
         {t("heading")}
       </h2>
-      <p className="mt-8 text-p4 text-neutral-5">{t("requiredNote")}</p>
+      <p className="mt-6 text-[14px] leading-[22px] tracking-[-0.2px] text-neutral-5">{t("requiredNote")}</p>
 
       {bannerError && (
         <p role="alert" className="mt-20 rounded-12 border border-error/30 bg-error/5 px-16 py-12 text-p4 text-error">
@@ -89,7 +90,7 @@ export default function ContactForm() {
         </p>
       )}
 
-      <div className="mt-28 grid gap-20 md:grid-cols-2">
+      <div className="mt-20 grid gap-x-16 gap-y-20 md:grid-cols-2">
         {fields.map((field) => (
           <Field
             key={field.id}
@@ -116,16 +117,16 @@ export default function ContactForm() {
       </div>
       <input type="hidden" name="sourcePath" value={pathname} />
 
-      <div className="mt-24">
+      <div className="mt-20">
         <label className="flex cursor-pointer items-start gap-12">
           <input
             type="checkbox"
             name="consent"
             required
-            className="mt-4 size-18 shrink-0 accent-primary"
+            className="mt-2 size-18 shrink-0 accent-primary"
             {...aria("consent")}
           />
-          <span className="text-p4 text-neutral-3">{t("consent")}</span>
+          <span className="text-[14px] leading-[22px] tracking-[-0.2px] text-neutral-4">{t("consent")}</span>
         </label>
         {err("consent") && (
           <p id="contact-consent-error" className="mt-6 text-p4 text-error">
@@ -134,13 +135,10 @@ export default function ContactForm() {
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="mt-32 inline-flex h-60 w-full items-center justify-center gap-8 rounded-full bg-secondary px-32 text-btn-lg font-semibold text-neutral-1 transition-colors duration-200 hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-      >
+      <Button type="submit" size="xl" disabled={pending} className="mt-24 w-full md:w-auto">
         {pending ? t("sending") : t("submit")}
-      </button>
+        <ArrowRight size={BUTTON_ICON_SIZE} aria-hidden="true" />
+      </Button>
     </form>
   );
 }

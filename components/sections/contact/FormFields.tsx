@@ -21,7 +21,7 @@ const AUTOCOMPLETE: Record<string, string> = {
 };
 
 const INPUT_CLASS =
-  "w-full rounded-12 border border-neutral-10 bg-white px-16 py-14 text-p3 text-neutral-1 outline-none transition-colors duration-200 placeholder:text-neutral-7 focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[invalid=true]:border-error";
+  "min-h-52 w-full rounded-12 border border-[#d5d8df] bg-white px-16 py-13 text-[16px] leading-[24px] tracking-[-0.3px] text-neutral-1 outline-none transition-colors duration-200 placeholder:text-neutral-5 focus:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[invalid=true]:border-error";
 
 const COMPACT_INPUT_CLASS =
   "min-h-48 w-full rounded-8 border border-neutral-10 bg-white px-16 py-11 text-[16px] font-medium leading-[24px] tracking-[-0.5px] text-neutral-1 outline-none transition-colors duration-200 placeholder:text-neutral-4 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-[invalid=true]:border-error";
@@ -76,16 +76,17 @@ export function FieldControl({
       <textarea
         {...common}
         maxLength={FIELD_MAX_LENGTH.textarea}
-        rows={compact ? 1 : 6}
+        rows={compact ? 1 : 5}
         defaultValue={defaultValue}
         placeholder={field.placeholder || undefined}
-        className={`block ${inputClass} resize-y ${compact ? "min-h-48 [field-sizing:content]" : ""}`}
+        className={`block ${inputClass} resize-y ${compact ? "min-h-48 [field-sizing:content]" : "min-h-140"}`}
       />
     );
   }
   if (field.type === "select") {
-    const select = (
-      <select {...common} defaultValue={defaultValue ?? ""} className={compact ? cn(inputClass, "cursor-pointer appearance-none truncate pr-44 has-[option[value='']:checked]:text-neutral-4") : inputClass}>
+    return (
+      <span className="relative block">
+      <select {...common} defaultValue={defaultValue ?? ""} className={cn(inputClass, "cursor-pointer appearance-none truncate pr-44 has-[option[value='']:checked]:text-neutral-4")}>
         <option value="" disabled={field.required}>
           {field.placeholder || "—"}
         </option>
@@ -95,12 +96,7 @@ export function FieldControl({
           </option>
         ))}
       </select>
-    );
-    if (!compact) return select;
-    return (
-      <span className="relative block">
-        {select}
-        <ChevronDown size={20} aria-hidden="true" className="pointer-events-none absolute top-14 right-16 text-neutral-5" />
+        <ChevronDown size={20} aria-hidden="true" className={cn("pointer-events-none absolute right-16 text-neutral-5", compact ? "top-14" : "top-16")} />
       </span>
     );
   }
@@ -138,10 +134,10 @@ export function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-8 block text-p4 font-medium text-neutral-3">
+      <label htmlFor={id} className="mb-8 block text-[14px] font-medium leading-[22px] tracking-[-0.2px] text-neutral-1">
         {label}
         {required && (
-          <span aria-hidden="true" className="ml-4 text-error">
+          <span aria-hidden="true" className="ml-4 text-secondary">
             *
           </span>
         )}

@@ -2,6 +2,7 @@ import Image from "@/components/ui/Picture";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import TextReveal from "@/components/motion/TextReveal";
+import DotEyebrow from "@/components/ui/DotEyebrow";
 import Heading from "@/components/ui/Heading";
 import { HERO_HEADER_OFFSET } from "@/src/layout/headerOffset";
 import { HERO_HEADING_DELAY_MS } from "@/lib/motion/timing";
@@ -49,12 +50,7 @@ export default function PhotoBanner({ eyebrow, heading, image, imagePosition }: 
       <Container className="relative z-10 pt-120 pb-48 md:pb-56 lg:pb-64 xl:pt-168 xl:pb-72 min-[90rem]:pb-80">
         <div className="flex flex-col gap-12">
           <Reveal as="div" delay={0}>
-            <p className="flex items-center gap-8 text-[16px] font-medium uppercase leading-[24px] tracking-[-0.4px] text-[#8b94d6]">
-              <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#7a83cc]/30">
-                <span className="size-8 rounded-full bg-[#7a83cc]" />
-              </span>
-              {eyebrow}
-            </p>
+            <DotEyebrow label={eyebrow} size="md" tone="dark" />
           </Reveal>
           <TextReveal delay={HERO_HEADING_DELAY_MS}>
             <Heading level={1} size="h2" className={cn("text-pretty text-white md:whitespace-pre-line", PAGE_TITLE)}>

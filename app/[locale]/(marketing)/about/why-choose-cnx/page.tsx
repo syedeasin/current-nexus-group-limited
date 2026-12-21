@@ -4,7 +4,6 @@ import Hero from "@/components/sections/about/why-choose-cnx/Hero";
 import CompetitiveAdvantage from "@/components/sections/about/why-choose-cnx/CompetitiveAdvantage";
 import WhoWeAre from "@/components/sections/about/why-choose-cnx/WhoWeAre";
 import SourcingRoutes from "@/components/sections/about/why-choose-cnx/SourcingRoutes";
-import IndustryRecognition from "@/components/sections/about/why-choose-cnx/IndustryRecognition";
 import CaseStudy from "@/components/sections/about/why-choose-cnx/CaseStudy";
 import FinalInquiry from "@/components/sections/about/why-choose-cnx/FinalInquiry";
 import { pageTitle } from "@/lib/seo";
@@ -30,13 +29,11 @@ export default async function WhyChooseCnxPage() {
 
   return (
     <>
-      {/* About Us page structure from the client's brief (revision 1022). */}
       <Hero />
       <WhoWeAre />
       <CompetitiveAdvantage />
       <SourcingRoutes />
       <CaseStudy />
-      <IndustryRecognition />
       <FinalInquiry />
     </>
   );

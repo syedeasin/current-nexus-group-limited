@@ -7,7 +7,7 @@ import TextReveal from "@/components/motion/TextReveal";
 import Heading from "@/components/ui/Heading";
 import Text from "@/components/ui/Text";
 import TopHeavyText from "@/components/ui/TopHeavyText";
-import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import DotEyebrow from "@/components/ui/DotEyebrow";
 
 const DESCRIPTION_DELAY_MS = 160;
 
@@ -85,13 +85,13 @@ export default function PageBanner({
       <Container className={cn("relative z-10 flex flex-col", containerClassName)}>
         <div className={cn("flex flex-col gap-12", textMaxWidthClassName)}>
           <Reveal as="div" delay={0}>
-            <SectionEyebrow label={eyebrowLabel} />
+            <DotEyebrow label={eyebrowLabel} size="md" tone="dark" />
           </Reveal>
           {/* Figma node 4028:10446 keeps the heading and its paragraph 16px apart
               inside the 12px eyebrow gap, so they group as one block. */}
           <div className="flex flex-col gap-16">
             <TextReveal delay={80}>
-              <Heading level={1} size="h2" className="text-balance text-white">
+              <Heading level={1} size="h2" className="text-pretty text-white">
                 {heading}
               </Heading>
             </TextReveal>

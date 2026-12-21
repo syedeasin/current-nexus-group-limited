@@ -19,6 +19,8 @@ interface TextRevealProps {
   /** ms before the first word starts. Use the helpers in `lib/motion/timing.ts`. */
   delay?: number;
   className?: string;
+  /** Let line breaks written in the text run together on phones. */
+  joinLinesOnPhone?: boolean;
 }
 
 /**
@@ -52,7 +54,7 @@ interface TextRevealProps {
  *
  * @see docs/ANIMATION-SYSTEM.md
  */
-export default function TextReveal({ children, delay = 0, className }: TextRevealProps) {
+export default function TextReveal({ children, delay = 0, className, joinLinesOnPhone = false }: TextRevealProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
   // The one number CSS cannot supply: a per-word transition-delay has to be
@@ -77,7 +79,7 @@ export default function TextReveal({ children, delay = 0, className }: TextRevea
   }, [reducedMotion]);
 
   const hidden = armed && !visible;
-  const counter = { index: 0 };
+  const counter = { index: 0, joinLinesOnPhone };
 
   return (
     <span ref={ref} className={cn("block", className)}>
@@ -88,6 +90,7 @@ export default function TextReveal({ children, delay = 0, className }: TextRevea
 
 interface Counter {
   index: number;
+  joinLinesOnPhone: boolean;
 }
 
 const REACT_LAZY_TYPE = Symbol.for("react.lazy");
@@ -134,7 +137,10 @@ function splitWords(
     const pieces: ReactNode[] = [];
     // Explicit newlines in translation strings become real line breaks.
     node.split("\n").forEach((line, lineIndex) => {
-      if (lineIndex > 0) pieces.push(<br key={`br-${lineIndex}-${counter.index}`} />);
+      if (lineIndex > 0) {
+        if (counter.joinLinesOnPhone) pieces.push(" ");
+        pieces.push(<br key={`br-${lineIndex}-${counter.index}`} className={counter.joinLinesOnPhone ? "max-md:hidden" : undefined} />);
+      }
       const words = line.split(/\s+/).filter(Boolean);
       words.forEach((word, wordIndex) => {
         // A plain space between the inline-blocks, so the browser still wraps

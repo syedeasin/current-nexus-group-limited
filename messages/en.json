@@ -986,12 +986,34 @@
         "ctaHref": "/manufacturing/solar-panels",
         "secondaryCta": "Discuss Your Project",
         "secondaryCtaHref": "/contact",
-        "backgroundImage": "/images/client/about/hero.webp"
+        "backgroundImage": "/images/client/about/hero-sunset.webp"
       },
       "whoWeAre": {
         "eyebrow": "WHO WE ARE",
-        "heading": "A solar energy solution provider for global PV and BESS markets",
+        "heading": "A solar energy solution provider for\nglobal PV and BESS markets",
         "lead": "CNX Energy is a solar energy solution provider serving the evolving needs of the global photovoltaic and battery energy storage markets.",
+        "cta": "Discover Our Manufacturing Capabilities",
+        "ctaHref": "/manufacturing/solar-panels",
+        "cards": {
+          "manufacturing": {
+            "icon": "factory",
+            "title": "Solar module manufacturing",
+            "image": "/images/client/about/module-line.webp",
+            "imageAlt": "Robot arm placing a solar module on a CNX production line"
+          },
+          "brands": {
+            "icon": "battery",
+            "title": "Established PV & BESS brands",
+            "image": "/images/client/about/bess-site.webp",
+            "imageAlt": "White battery storage containers beside a solar farm at sunset"
+          },
+          "supply": {
+            "icon": "ship",
+            "title": "Coordinated supply chain services",
+            "image": "/images/client/about/port.webp",
+            "imageAlt": "Container ship being loaded at a port at dusk"
+          }
+        },
         "body": "Our business combines solar module manufacturing, partnerships with established PV and BESS brands, and coordinated supply chain services. This approach gives customers more flexibility in sourcing products for different applications, procurement models, and project requirements.\n\nWhether you are looking for a reliable solar manufacturing partner, a source for established PV and BESS brands, or coordinated product supply for a renewable energy project, CNX works to connect the right capabilities with your business needs.",
         "glanceTitle": "Our Business at a Glance",
         "stats": {
@@ -1015,13 +1037,11 @@
             "suffix": "Customers",
             "label": "Customers served"
           }
-        },
-        "cta": "Discover Our Manufacturing Capabilities",
-        "ctaHref": "/manufacturing/solar-panels"
+        }
       },
       "competitiveAdvantage": {
         "eyebrow": "WHY CHOOSE US",
-        "heading": "Six reasons businesses source with CNX",
+        "heading": "Six reasons why global businesses\nsource with CNX",
         "items": {
           "verticalManufacturing": {
             "icon": "factory",
@@ -1029,44 +1049,49 @@
             "body": "CNX connects solar module manufacturing with product selection and supply coordination. Our manufacturing capabilities support customized module requirements and private-label projects, with quality control and traceability processes designed to promote product consistency.",
             "cta": "Explore Our Manufacturing",
             "ctaHref": "/manufacturing/solar-panels",
-            "image": "/images/client/why-choose/vertical-manufacturing.webp",
-            "imageAlt": "Solar module production line in a CNX factory"
+            "image": "/images/client/about/quality-inspection.webp",
+            "imageAlt": "Technician in a clean suit inspecting solar cells",
+            "badge": "Quality control & traceability"
           },
           "brandPortfolio": {
-            "icon": "badge-check",
+            "icon": "award",
             "title": "Trusted Tier 1 PV & BESS Brand Portfolio",
             "body": "Through our relationships with established PV and BESS brands, CNX helps customers source products across different technology categories and project requirements. Our brand portfolio supports a more flexible procurement process without limiting customers to a single product source.",
             "cta": "Explore Our Partner Brands",
             "ctaHref": "/tier-1-brands",
             "image": "/images/client/why-choose/tier1-brands.webp",
-            "imageAlt": "Tier 1 solar modules ready for a project"
+            "imageAlt": "Tier 1 solar modules ready for a project",
+            "badge": "Tier 1 PV & BESS brands"
           },
           "financing": {
-            "icon": "wallet",
+            "icon": "bank",
             "title": "EPC+F Credit Financing Support",
             "body": "For eligible customers and qualifying projects, CNX offers EPC+F credit financing support designed to help manage procurement cash flow and project funding requirements. Availability, credit terms, and eligibility are assessed on a case-by-case basis.",
             "cta": "Discuss Financing Options",
             "ctaHref": "/solutions-projects/solutions/supply-chain-financing",
             "image": "/images/client/why-choose/epc-financing.webp",
-            "imageAlt": "Project team reviewing EPC financing plans"
+            "imageAlt": "Project team reviewing EPC financing plans",
+            "badge": "EPC+F credit support"
           },
           "procurement": {
-            "icon": "network",
+            "icon": "layers",
             "title": "Flexible, Integrated Procurement",
             "body": "CNX can coordinate self-manufactured solar modules with selected partner-brand inverters and battery energy storage products. By consolidating sourcing requirements through one partner, customers can simplify supplier coordination and improve visibility across their procurement process.",
             "cta": "Explore PV & BESS Solutions",
             "ctaHref": "/contact",
             "image": "/images/client/why-choose/hybrid-procurement.webp",
-            "imageAlt": "Solar array with a battery energy storage system"
+            "imageAlt": "Solar array with a battery energy storage system",
+            "badge": "One procurement partner"
           },
           "technicalSupport": {
-            "icon": "headset",
+            "icon": "sun",
             "title": "Technical Sales & Engineering Support",
             "body": "From technical product selection and system design coordination to documentation and after-sales communication, CNX helps customers address technical questions throughout the procurement process. Support scope is aligned with the products supplied and the requirements of each project.",
             "cta": "Contact Our Technical Team",
             "ctaHref": "/contact",
             "image": "/images/client/why-choose/technical-after-sales.webp",
-            "imageAlt": "Engineer checking system monitoring data"
+            "imageAlt": "Engineer checking system monitoring data",
+            "badge": "Technical & after-sales support"
           },
           "logistics": {
             "icon": "ship",
@@ -1075,7 +1100,8 @@
             "cta": "Discuss Supply Requirements",
             "ctaHref": "/contact",
             "image": "/images/client/why-choose/global-logistics.webp",
-            "imageAlt": "Large solar installation across a hillside"
+            "imageAlt": "Large solar installation across a hillside",
+            "badge": "Export coordination"
           }
         }
       },
@@ -1094,7 +1120,7 @@
             "linkHref": ""
           },
           "epc": {
-            "icon": "building",
+            "icon": "sun",
             "title": "EPC Contractors",
             "body": "Coordinated PV and BESS sourcing with technical support.",
             "featured": "false",
@@ -1115,10 +1141,14 @@
             "body": "Customized replacement modules for existing PV plants, including PV revamping and repowering projects.",
             "featured": "true",
             "featuredLabel": "PV Revamping & Repowering",
-            "image": "/images/client/about/revamping.webp",
-            "imageAlt": "Legacy solar module beside its CNX replacement module on a rooftop",
+            "image": "/images/client/about/replacement-modules.webp",
+            "imageAlt": "Old solar module beside its CNX replacement module",
             "linkLabel": "Explore PV Revamping",
-            "linkHref": "/manufacturing/solar-panels/revamping"
+            "linkHref": "/manufacturing/solar-panels/revamping",
+            "beforeImage": "/images/client/home/case-study.webp",
+            "beforeImageAlt": "Aerial view of an existing solar plant between green hills",
+            "beforeLabel": "Legacy plant",
+            "afterLabel": "Custom replacement modules"
           }
         },
         "primaryCta": "Discuss Your Project",
@@ -1126,106 +1156,27 @@
         "secondaryCta": "Explore Our Products & Brands",
         "secondaryCtaHref": "/tier-1-brands"
       },
-      "beyondProducts": {
-        "eyebrow": "BEYOND PRODUCTS",
-        "heading": "More than a manufacturer, a long-term business partner",
-        "image": "/images/about/whyChooseCNX/beyondProductImage.webp",
-        "imageAlt": "Technician inspecting photovoltaic modules on the CNX manufacturing line",
-        "steps": {
-          "consultationPlanning": {
-            "icon": "clipboard-list",
-            "title": "01. Consultation & Planning",
-            "body": "Understand your project goals and recommend the right solution."
-          },
-          "productSelection": {
-            "icon": "settings",
-            "title": "02. Product Selection & Customization",
-            "body": "Select the ideal products with flexible OEM & ODM customization."
-          },
-          "precisionManufacturing": {
-            "icon": "factory",
-            "title": "03. Precision Manufacturing",
-            "body": "Manufacture high-quality solar and storage solutions."
-          },
-          "qualityGlobalDelivery": {
-            "icon": "truck",
-            "title": "04. Quality & Global Delivery",
-            "body": "Rigorous testing and reliable logistics ensure every product performs."
-          },
-          "longTermSupport": {
-            "icon": "headset",
-            "title": "05. Long-Term Support",
-            "body": "Responsive technical assistance and dependable after-sales support."
-          }
-        }
-      },
-      "globalConfidence": {
-        "eyebrow": "GLOBAL CONFIDENCE",
-        "heading": "Instead of long marketing paragraphs, use measurable proof",
-        "image": "/images/about/whyChooseCNX/globe.webp",
-        "imageAlt": "Dotted world map representing CNX's global manufacturing and distribution reach",
-        "certifiedTitle": "Certified to International Standards",
-        "certifiedBody": "CNX products are made to meet global quality, safety, and performance standards, ensuring reliability for residential, commercial, and utility applications.",
-        "stats": {
-          "smartManufacturing": {
-            "value": "06",
-            "label": "Smart Manufacturing Facilities"
-          },
-          "annualProduction": {
-            "value": "GW+",
-            "label": "Annual Production Capacity"
-          },
-          "countriesServed": {
-            "value": "20+",
-            "label": "Countries Served"
-          },
-          "productionTraceability": {
-            "value": "100%",
-            "label": "Production Traceability"
-          },
-          "performanceWarranty": {
-            "value": "25-YR",
-            "label": "Performance Warranty"
-          },
-          "internationalCertifications": {
-            "value": "ISO+",
-            "label": "International Certifications"
-          }
-        }
-      },
-      "industryRecognition": {
-        "show": "false",
-        "eyebrow": "INDUSTRY RECOGNITION",
-        "heading": "Recognized for excellence in manufacturing & innovation",
-        "backgroundImage": "/images/home/Awards.webp",
-        "items": {
-          "iec": {
-            "caption": "Leading Renewable Energy Manufacturer Award",
-            "image": "/images/about/whyChooseCNX/iecLogo.webp",
-            "imageAlt": "IEC certification logo"
-          },
-          "tuv": {
-            "caption": "Leading Renewable Energy Manufacturer Award",
-            "image": "/images/about/whyChooseCNX/tuvLogo.webp",
-            "imageAlt": "TÜV certification logo"
-          },
-          "yellowSolar": {
-            "caption": "Leading Renewable Energy Manufacturer Award",
-            "image": "/images/about/whyChooseCNX/yollowSolarLogo.webp",
-            "imageAlt": "Yellow Solar certification logo"
-          }
-        }
-      },
       "caseStudy": {
         "eyebrow": "PROJECT CASE",
         "heading": "Proven Capabilities. Global Reach",
         "backgroundImage": "/images/client/home/case-study.webp",
-        "title": "5MW HJT tracker project designed for higher yield",
+        "backgroundImageAlt": "Aerial view of a ground-mounted solar plant",
+        "location": "Europe · Ground-mounted",
+        "title": "5MW HJT tracker project designed for higher energy yield and efficiency",
         "body": "A European ground-mounted solar project used high-bifaciality HJT modules with local tracker systems to improve power generation and efficiency compared with previous standard N-type module layouts. CNX supported module selection, export coordination, technical documents, and after-sales communication.",
-        "specs": {
-          "modules": "324 Vertex N NEG19RC.20 modules",
-          "systemSize": "1.3MW System size",
-          "mountType": "Q4 2025 Rooftop carport mount"
+        "facts": {
+          "capacity": {
+            "value": "5 MWp",
+            "label": "Capacity"
+          },
+          "modules": {
+            "value": "720 W",
+            "label": "CNX HJT bifacial modules"
+          },
+          "completed": {
+            "value": "Q2 2025",
+            "label": "Ground-mounted, single-axis trackers"
+          }
         }
       },
       "cta": {
@@ -1359,7 +1310,7 @@
     "banner": {
       "eyebrow": "CONTACT US",
       "heading": "Let's power your next project",
-      "description": "Tell us what you're planning — our energy specialists reply within one business day.",
+      "description": "Tell us what you're planning — our energy specialists will review it and reply within one business day.",
       "image": "/images/client/cta/cta-2.webp"
     },
     "intro": {

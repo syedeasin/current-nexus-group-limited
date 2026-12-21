@@ -1,25 +1,25 @@
 import { createElement } from "react";
-import Image from "@/components/ui/Picture";
 import { getTranslations } from "next-intl/server";
+import Image from "@/components/ui/Picture";
 import Container from "@/components/layout/Container";
+import ArrowLink from "@/components/ui/ArrowLink";
 import Reveal from "@/components/ui/Reveal";
-import Heading from "@/components/ui/Heading";
-import Text from "@/components/ui/Text";
-import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
-import SectionEyebrow from "@/components/ui/SectionEyebrow";
-import { Link } from "@/i18n/navigation";
+import { BODY_TEXT } from "@/components/ui/RichText";
 import { ArrowRight } from "@/components/icons/ArrowRight";
+import AboutButtons from "@/components/sections/about/why-choose-cnx/AboutButtons";
+import AboutHeader, { ABOUT_COLUMN } from "@/components/sections/about/why-choose-cnx/AboutHeader";
+import { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
+import { cascade, stagger } from "@/lib/motion/timing";
 import { pageIcon } from "@/lib/page-content/icons";
 import { bool, entries, str } from "@/lib/page-content/read";
-import { cascade, stagger } from "@/lib/motion/timing";
+import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * About Us → "One Partner. Multiple Sourcing Routes." (client brief, revision
- * 1022). Three standard routes read as one open row divided by hairlines (no
- * boxes); the Featured route — Revamping, the business the client wants to
- * stand out — gets its own band with a photo underneath.
+ * About Us → "One Partner. Multiple Sourcing Routes.": the standard routes as
+ * cards, and the featured one (PV revamping) as a gold band with a before and
+ * after photo.
  */
 export default async function SourcingRoutes() {
   const t = await getTranslations("about.whyChooseCnx.sourcingRoutes");
@@ -31,114 +31,102 @@ export default async function SourcingRoutes() {
     body: str(card, "body"),
     featured: bool(card, "featured"),
     featuredLabel: str(card, "featuredLabel"),
-    image: str(card, "image"),
-    imageAlt: str(card, "imageAlt"),
     linkLabel: str(card, "linkLabel"),
     linkHref: str(card, "linkHref"),
+    photos: [
+      { image: str(card, "beforeImage"), alt: str(card, "beforeImageAlt"), label: str(card, "beforeLabel") },
+      { image: str(card, "image"), alt: str(card, "imageAlt"), label: str(card, "afterLabel") },
+    ].filter((photo) => photo.image),
   }));
   const routes = cards.filter((card) => !card.featured);
   const featured = cards.find((card) => card.featured);
 
   return (
-    <section aria-label={t("heading")} className="w-full bg-neutral-1">
-      <Container className="flex flex-col gap-48 py-64 md:py-80 xl:py-120">
-        {/* Header: title left; the promise line, intro and buttons right. */}
-        <div className="grid gap-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-80">
-          <div className="flex flex-col gap-12">
-            <Reveal as="div" delay={cascade(0)}>
-              <SectionEyebrow label={t("eyebrow")} tone="dark" />
-            </Reveal>
-            <Heading level={2} size="h2" className="text-balance text-white">
-              {t("heading")}
-            </Heading>
-          </div>
-          <Reveal as="div" delay={cascade(1)} className="flex flex-col gap-24 lg:pt-36">
-            <div className="flex flex-col gap-12">
-              <p className="text-p2 font-medium text-white">{t("subheading")}</p>
-              <Text size="p3" className="text-neutral-7">
-                {t("body")}
-              </Text>
-            </div>
-            <div className="flex w-full flex-col gap-12 min-[481px]:flex-row min-[481px]:flex-wrap">
-              <Button href={t("primaryCtaHref")} size="lg" className="w-full justify-center min-[481px]:w-fit">
-                {t("primaryCta")}
-                <ArrowRight size={BUTTON_ICON_SIZE} />
-              </Button>
-              {t("secondaryCta") && (
-                <Button href={t("secondaryCtaHref")} size="lg" variant="secondary" className="w-full justify-center min-[481px]:w-fit">
-                  {t("secondaryCta")}
-                </Button>
-              )}
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="flex flex-col gap-40 md:gap-56">
-          {/* Standard routes: one open row, hairline dividers, no boxes. */}
-          <ul className="grid grid-cols-1 border-t border-white/10 md:grid-cols-3">
-            {routes.map((route, index) => (
-              <Reveal
-                key={route.id}
-                as="li"
-                delay={stagger(index, cascade(2))}
-                className="flex flex-col border-b border-white/10 py-28 md:border-b-0 md:py-40 md:pr-32 md:not-first:border-l md:not-first:pl-32 xl:pr-48 xl:not-first:pl-48"
-              >
-                {/* Icon row stands apart (32/40); title and body sit close (8) as one block. */}
-                <div className="flex items-center justify-between">
-                  {createElement(pageIcon(route.icon), { size: 28, strokeWidth: 1.5, className: "text-secondary", "aria-hidden": true })}
-                  <span className="text-p4 font-medium tabular-nums text-neutral-6">{route.number}</span>
-                </div>
-                <h3 className="mt-32 text-h5 font-semibold text-white md:mt-40">{route.title}</h3>
-                <p className="mt-8 max-w-[300px] text-balance text-p3 text-neutral-7">{route.body}</p>
+    <section aria-label={t("heading").replace(/\n/g, " ")} className="w-full bg-neutral-1">
+      <Container className={SECTION_PADDING}>
+        <div className={cn("flex flex-col gap-48 md:gap-64", ABOUT_COLUMN)}>
+          <div className="grid gap-40 xl:grid-cols-[minmax(0,1fr)_492px] xl:gap-40 min-[90rem]:grid-cols-[minmax(0,1fr)_568px] min-[90rem]:gap-64">
+            <div className="flex flex-col gap-28">
+              <div className="flex flex-col gap-28">
+                <AboutHeader eyebrow={t("eyebrow")} heading={t("heading")} dark />
+                <Reveal as="div" delay={cascade(2)} className="flex flex-col gap-16 min-[90rem]:max-w-520">
+                  <p className="text-pretty text-[16px] font-semibold leading-[22px] tracking-[-0.4px] text-white md:text-[17px] md:leading-[24px] lg:text-[18px] lg:leading-[25px] min-[90rem]:text-[20px] min-[90rem]:leading-[28px]">
+                    {t("subheading")}
+                  </p>
+                  <p className={cn(BODY_TEXT, "text-pretty text-neutral-9 md:leading-[26px]")}>{t("body")}</p>
+                </Reveal>
+              </div>
+              <Reveal as="div" delay={cascade(3)}>
+                <AboutButtons
+                  primary={{ label: t("primaryCta"), href: t("primaryCtaHref") }}
+                  secondary={{ label: t("secondaryCta"), href: t("secondaryCtaHref") }}
+                />
               </Reveal>
-            ))}
-          </ul>
+            </div>
 
-          {/* Featured route: its own band, photo beside the copy. */}
-          {featured && (
-            <Reveal
-              as="div"
-              delay={cascade(3)}
-              className="grid overflow-hidden rounded-24 border border-white/10 bg-[linear-gradient(120deg,rgba(213,172,93,0.14),rgba(213,172,93,0.02)_60%)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
-            >
-              {featured.image && (
-                // Whole photo at its own 16:9 ratio (revision 1213: the old 4:3 crop
-                // plus zoom cut both modules off the revamping photo).
-                <div className="relative aspect-[16/9] w-full self-center overflow-hidden">
-                  <Image
-                    src={featured.image}
-                    alt={featured.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 720px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              {/* Label → (24) title → (12) body → (32) link: title and body read as
-                  one block; the label and link get their own room. */}
-              <div className="flex flex-col justify-center p-24 sm:p-40 xl:p-64">
-                <div className="flex items-center gap-12">
-                  <span aria-hidden="true" className="flex size-40 items-center justify-center rounded-12 bg-secondary text-neutral-1">
-                    {createElement(pageIcon(featured.icon), { size: 20, strokeWidth: 1.5 })}
+            <ul className="flex flex-col gap-16">
+              {routes.map((route, index) => (
+                <Reveal
+                  key={route.id}
+                  as="li"
+                  delay={stagger(index, cascade(2))}
+                  className="flex items-start gap-16 rounded-[18px] border border-white/10 bg-white/5 p-20 md:items-center md:gap-20 md:p-24"
+                >
+                  <span aria-hidden="true" className="flex size-48 shrink-0 items-center justify-center rounded-[14px] bg-secondary text-neutral-1 md:size-56">
+                    {createElement(pageIcon(route.icon), { size: 24, strokeWidth: 1.5 })}
                   </span>
-                  <span className="text-p4 font-semibold uppercase tracking-[1px] text-secondary">
-                    {featured.featuredLabel || featured.number}
-                  </span>
+                  <div className="flex min-w-0 flex-col gap-6">
+                    <h3 className="text-[16px] font-semibold leading-[22px] tracking-[-0.4px] text-white md:text-[17px] md:leading-[24px] lg:text-[18px] min-[90rem]:text-[20px] min-[90rem]:leading-[28px]">
+                      {route.number} · {route.title}
+                    </h3>
+                    <p className={cn(BODY_TEXT, "text-pretty text-neutral-9")}>{route.body}</p>
+                    {route.linkLabel ? <ArrowLink href={route.linkHref} label={route.linkLabel} tone="dark" /> : null}
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+
+          {featured ? (
+            <Reveal as="div" delay={cascade(1)}>
+              <div className="flex flex-col gap-28 rounded-24 border border-secondary bg-[linear-gradient(90deg,#14182a_0%,#383331_25%,#493f33_50%,#463c2f_75%,#2f2a27_100%)] p-20 md:gap-24 md:p-40 xl:flex-row xl:items-center xl:gap-40">
+                <div className="flex flex-col gap-14 xl:min-w-0 xl:flex-1">
+                  {featured.featuredLabel ? (
+                    <p className="text-[12px] font-semibold uppercase leading-[20px] tracking-[1px] text-secondary">
+                      {featured.number} · {featured.featuredLabel}
+                    </p>
+                  ) : null}
+                  <h3 className="text-pretty text-[22px] font-semibold leading-[31px] tracking-[-0.9px] text-white md:text-[24px] md:leading-[34px] lg:text-[26px] lg:leading-[36px] min-[90rem]:text-[30px] min-[90rem]:leading-[42px] min-[90rem]:tracking-[-1.2px]">
+                    {featured.title}
+                  </h3>
+                  <p className={cn(BODY_TEXT, "text-pretty text-neutral-9")}>{featured.body}</p>
+                  <ArrowLink href={featured.linkHref} label={featured.linkLabel} tone="dark" className="text-secondary hover:text-white" />
                 </div>
-                <h3 className="mt-24 max-w-[440px] text-balance text-h4 font-semibold text-white">{featured.title}</h3>
-                <p className="mt-12 max-w-[460px] text-p3 text-neutral-8">{featured.body}</p>
-                {featured.linkLabel && featured.linkHref && (
-                  <Link
-                    href={featured.linkHref}
-                    className="group mt-32 inline-block w-fit text-p3 font-semibold text-secondary underline decoration-secondary/50 decoration-2 underline-offset-6 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
-                  >
-                    {featured.linkLabel}
-                    <ArrowRight size={16} className="ml-6 inline-block align-[-2px] transition-transform duration-200 group-hover:translate-x-2 motion-reduce:transition-none" />
-                  </Link>
-                )}
+                {featured.photos.length > 0 ? (
+                  <div className="flex items-start gap-10 md:gap-24 lg:gap-48 xl:shrink-0">
+                    {featured.photos.map((photo, index) => (
+                      <div key={photo.image} className="contents">
+                        {index > 0 ? (
+                          <span
+                            aria-hidden="true"
+                            className="mt-39 flex size-32 shrink-0 items-center justify-center rounded-full bg-secondary text-neutral-1 md:mt-76 md:size-48 xl:mt-48 min-[90rem]:mt-76"
+                          >
+                            <ArrowRight size={18} />
+                          </span>
+                        ) : null}
+                        <figure className="flex min-w-0 flex-1 flex-col gap-12 xl:w-200 xl:flex-none min-[90rem]:w-240 min-[100rem]:w-260">
+                          <div className="relative h-110 w-full overflow-hidden rounded-16 bg-neutral-2 md:h-200 xl:h-144 min-[90rem]:h-200">
+                            <Image src={photo.image} alt={photo.alt} fill sizes="(min-width: 1280px) 360px, 50vw" className="object-cover" />
+                          </div>
+                          {photo.label ? <figcaption className="text-[13px] font-semibold leading-[21px] tracking-[-0.2px] text-neutral-9">{photo.label}</figcaption> : null}
+                        </figure>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             </Reveal>
-          )}
+          ) : null}
         </div>
       </Container>
     </section>
