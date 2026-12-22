@@ -40,6 +40,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
       ref={rootRef}
       role="search"
       aria-hidden={!isOpen}
+      inert={!isOpen}
       className={cn(
         "absolute left-0 right-0 top-full z-40",
         "border-b border-neutral-10 bg-white",

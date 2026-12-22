@@ -208,6 +208,7 @@ export default function MenuPanel({ item, panelId, isOpen, pathname, onClose }: 
       role="region"
       aria-label={t(item.labelKey)}
       aria-hidden={!isOpen}
+      inert={!isOpen}
       onKeyDown={handlePanelKeyDown}
       className={cn(
         "absolute left-0 right-0 top-full z-40 hidden xl:block",

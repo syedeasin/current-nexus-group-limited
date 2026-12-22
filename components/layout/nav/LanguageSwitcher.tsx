@@ -70,6 +70,7 @@ export default function LanguageSwitcher() {
         id={menuId}
         role="menu"
         aria-hidden={!isOpen}
+        inert={!isOpen}
         className={cn(
           "absolute right-0 top-full z-50 mt-4 min-w-140 rounded-8 py-8 shadow-lg",
           "bg-white border border-neutral-10",

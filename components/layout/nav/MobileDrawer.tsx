@@ -121,7 +121,7 @@ export default function MobileDrawer({ items, isOpen, onClose, triggerRef }: Mob
   }
 
   return (
-      <div className={cn("fixed inset-0 z-50 xl:hidden", !isOpen && "pointer-events-none")} aria-hidden={!isOpen}>
+      <div className={cn("fixed inset-0 z-50 xl:hidden", !isOpen && "pointer-events-none")} aria-hidden={!isOpen} inert={!isOpen}>
         {/* স্ক্রিম */}
         <button
             type="button"
