@@ -430,6 +430,16 @@ html.lenis body {
   }
 }
 
+/* Tab panels cross-fade their photo (Figma 08 tabs, 250ms). */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes ticker-scroll {
   from {
     transform: translateX(0);

@@ -1,6 +1,6 @@
 import Button, { BUTTON_ICON_SIZE } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/icons/ArrowRight";
-import type { BlockTone } from "@/components/sections/blocks/ContentBlocks";
+import type { BlockTone } from "@/components/sections/blocks/types";
 import { str } from "@/lib/page-content/read";
 import type { MessageTree } from "@/lib/page-content/tree";
 

@@ -4,7 +4,7 @@ import Reveal from "@/components/ui/Reveal";
 import ArrowLink from "@/components/ui/ArrowLink";
 import RichText, { CAPTION_TEXT } from "@/components/ui/RichText";
 import SectionHeader, { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
-import type { BlockProps } from "@/components/sections/blocks/ContentBlocks";
+import type { BlockProps } from "@/components/sections/blocks/types";
 import { sectionBg, SectionButton } from "@/components/sections/service-pages/shared";
 import { cascade } from "@/lib/motion/timing";
 import { str } from "@/lib/page-content/read";

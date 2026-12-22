@@ -4,7 +4,7 @@ import Container from "@/components/layout/Container";
 import Reveal from "@/components/ui/Reveal";
 import { BODY_TEXT, toParagraphs } from "@/components/ui/RichText";
 import SectionHeader, { SECTION_GAP, SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
-import type { BlockProps } from "@/components/sections/blocks/ContentBlocks";
+import type { BlockProps } from "@/components/sections/blocks/types";
 import { cardBg, sectionBg } from "@/components/sections/service-pages/shared";
 import { cascade, stagger } from "@/lib/motion/timing";
 import { entries, str } from "@/lib/page-content/read";

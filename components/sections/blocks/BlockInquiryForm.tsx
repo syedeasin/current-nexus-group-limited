@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle2, CircleCheck } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -11,16 +11,12 @@ import { CAPTION_TEXT } from "@/components/ui/RichText";
 import { ArrowRight } from "@/components/icons/ArrowRight";
 import SectionHeader, { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
 import { Field, FieldControl } from "@/components/sections/contact/FormFields";
-import { INQUIRY_PREFILL_EVENT } from "@/components/sections/blocks/RouteSelector";
 import { submitBlockInquiry, type ContactErrorKey, type ContactFieldError } from "@/lib/inquiries/actions";
 import { readContactFields } from "@/lib/inquiries/form-fields";
 import { entries, str } from "@/lib/page-content/read";
 import type { MessageTree } from "@/lib/page-content/tree";
 import { cascade } from "@/lib/motion/timing";
 import { cn } from "@/lib/utils";
-
-/** Field a route card pre-selects when the section names none. */
-const DEFAULT_PREFILL_FIELD = "projectGoal";
 
 /**
  * Inquiry section of a content-block page: heading, intro and an optional
@@ -33,49 +29,30 @@ export default function BlockInquiryForm({
   sectionId,
   data,
   tone = "muted",
+  layout = "split",
 }: {
   pageKey: string;
   sectionId: string;
   data: MessageTree;
   /** Section background; the form card and checklist switch to grey on white. */
   tone?: "white" | "muted";
+  /** `project` (Renewable Projects, Figma 701:116985): centred header, then a navy checklist card beside a bordered white form. */
+  layout?: "split" | "project";
 }) {
+  const project = layout === "project";
   const t = useTranslations("contact.form");
   const locale = useLocale();
   const pathname = usePathname();
-  const formRef = useRef<HTMLFormElement>(null);
   const [pending, setPending] = useState(false);
   const [errorKey, setErrorKey] = useState<ContactErrorKey | null>(null);
   const [fieldErrors, setFieldErrors] = useState<ContactFieldError[]>([]);
   const [sent, setSent] = useState(false);
-  const [highlight, setHighlight] = useState<string | null>(null);
 
   const fields = readContactFields(data.fields);
   const checklist = entries(data.items)
     .map(([id, item]) => ({ id, text: str(item, "text") }))
     .filter((item) => item.text);
-  const prefillField = str(data, "prefillField") || DEFAULT_PREFILL_FIELD;
   const idPrefix = `${pageKey}-${sectionId}`;
-
-  // A replacement-route card names the visitor's goal; pre-select it.
-  useEffect(() => {
-    let timer: number | undefined;
-    function onPrefill(event: Event) {
-      const goal = (event as CustomEvent<string>).detail;
-      const control = formRef.current?.elements.namedItem(prefillField);
-      if (control instanceof HTMLSelectElement && [...control.options].some((option) => option.value === goal)) {
-        control.value = goal;
-        setHighlight(prefillField);
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => setHighlight(null), 2400);
-      }
-    }
-    window.addEventListener(INQUIRY_PREFILL_EVENT, onPrefill);
-    return () => {
-      window.removeEventListener(INQUIRY_PREFILL_EVENT, onPrefill);
-      window.clearTimeout(timer);
-    };
-  }, [prefillField]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -110,10 +87,36 @@ export default function BlockInquiryForm({
 
   return (
     <section id={sectionId} aria-label={heading} className={cn("w-full scroll-mt-96", tone === "white" ? "bg-white" : "bg-surface-2")}>
-      <Container className={cn("grid gap-32 md:gap-40 lg:grid-cols-[minmax(0,588fr)_minmax(0,652fr)] lg:gap-48 xl:gap-80", SECTION_PADDING)}>
-        <div className="flex flex-col gap-24 lg:sticky lg:top-120 lg:self-start">
-          <SectionHeader eyebrow={str(data, "eyebrow")} heading={heading} intro={str(data, "body")} introClassName="lg:max-w-535" />
-          {checklist.length > 0 ? (
+      <Container className={cn("flex flex-col gap-32 md:gap-40 xl:gap-48", SECTION_PADDING)}>
+        {project ? <SectionHeader eyebrow={str(data, "eyebrow")} heading={heading} intro={str(data, "body")} centered introClassName="max-w-720" /> : null}
+      <div
+        className={cn(
+          "grid gap-32 md:gap-40",
+          project
+            ? "mx-auto w-full max-w-1200 lg:grid-cols-[minmax(0,340fr)_minmax(0,532fr)] lg:gap-24 xl:grid-cols-[minmax(0,400fr)_minmax(0,656fr)] min-[90rem]:grid-cols-[minmax(0,440fr)_minmax(0,736fr)] min-[100rem]:grid-cols-[minmax(0,480fr)_minmax(0,816fr)]"
+            : "lg:grid-cols-[minmax(0,588fr)_minmax(0,652fr)] lg:gap-48 xl:gap-80"
+        )}
+      >
+        <div className={cn("flex flex-col gap-24", !project && "lg:sticky lg:top-120 lg:self-start", project && "lg:self-start")}>
+          {project ? null : <SectionHeader eyebrow={str(data, "eyebrow")} heading={heading} intro={str(data, "body")} introClassName="lg:max-w-535" />}
+          {project && checklist.length > 0 ? (
+            <Reveal as="div" delay={cascade(2)} className="flex flex-col gap-24 rounded-16 bg-neutral-1 p-24 md:p-28 xl:p-32">
+              <div className="flex flex-col gap-8 border-b border-white/10 pb-24">
+                {str(data, "checklistCaption") ? <p className="text-[12px] leading-[16px] font-semibold tracking-[1px] text-secondary uppercase">{str(data, "checklistCaption")}</p> : null}
+                {str(data, "checklistTitle") ? <h3 className="text-[20px] leading-[28px] font-semibold tracking-[-0.8px] text-white xl:text-[24px] xl:leading-[32px] xl:tracking-[-1px]">{str(data, "checklistTitle")}</h3> : null}
+                {str(data, "checklistNote") ? <p className="text-[16px] leading-[24px] text-neutral-8">{str(data, "checklistNote")}</p> : null}
+              </div>
+              <ul className="flex flex-col gap-14">
+                {checklist.map((item) => (
+                  <li key={item.id} className="flex items-start gap-12 text-[15px] leading-[23px] font-medium text-white">
+                    <CircleCheck size={20} aria-hidden="true" className="mt-2 shrink-0 text-secondary" />
+                    <span>{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
+          {!project && checklist.length > 0 ? (
             <Reveal as="div" delay={cascade(3)} className={cn("flex flex-col gap-16 rounded-16 p-24", tone === "white" ? "bg-surface-2" : "bg-white")}>
               {str(data, "checklistTitle") ? <h3 className="text-h6 font-semibold text-neutral-1">{str(data, "checklistTitle")}</h3> : null}
               <ul className="flex flex-col gap-12">
@@ -145,9 +148,16 @@ export default function BlockInquiryForm({
             </button>
           </div>
         ) : (
-          <form ref={formRef} onSubmit={handleSubmit} noValidate className={cn("relative min-w-0 self-start rounded-16 p-20 md:p-24 xl:p-32", tone === "white" ? "bg-surface-2" : "bg-white")}>
-            {str(data, "formTitle") ? <h3 className="mb-24 text-h5 font-semibold text-neutral-1">{str(data, "formTitle")}</h3> : null}
-            <p className="sr-only">{t("requiredNote")}</p>
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className={cn(
+              "relative min-w-0 self-start rounded-16",
+              project ? "border border-neutral-10 bg-white p-24 md:p-40 min-[90rem]:p-48" : cn("p-20 md:p-24 xl:p-32", tone === "white" ? "bg-surface-2" : "bg-white")
+            )}
+          >
+            {str(data, "formTitle") ? <h3 className={cn("text-h5 font-semibold text-neutral-1", project ? "mb-8" : "mb-24")}>{str(data, "formTitle")}</h3> : null}
+            <p className={project ? "mb-24 text-[13px] leading-[20px] text-neutral-4" : "sr-only"}>{t("requiredNote")}</p>
 
             {bannerError && (
               <p role="alert" className="mb-24 rounded-8 border border-error/30 bg-error/5 px-16 py-12 text-p4 text-error">
@@ -155,7 +165,7 @@ export default function BlockInquiryForm({
               </p>
             )}
 
-            <div className="grid gap-x-16 gap-y-24 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-x-24">
+            <div className={cn("grid gap-x-16 gap-y-24 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2", project ? "xl:gap-x-16 xl:gap-y-20" : "xl:gap-x-24")}>
               {fields.map((field) => (
                 <Field
                   key={field.id}
@@ -165,8 +175,7 @@ export default function BlockInquiryForm({
                   error={err(field.id)}
                   className={cn(
                     field.fullWidth || field.type === "file" ? "col-span-full" : "",
-                    "min-w-0 rounded-8 [&>label]:tracking-[-0.5px] [&>label]:text-neutral-1 transition-shadow duration-300",
-                    highlight === field.id && "shadow-[0_0_0_4px_rgba(213,172,93,0.4)]"
+                    "min-w-0 rounded-8 [&>label]:tracking-[-0.5px] [&>label]:text-neutral-1 transition-shadow duration-300"
                   )}
                 >
                   <FieldControl
@@ -187,7 +196,7 @@ export default function BlockInquiryForm({
             </div>
             <input type="hidden" name="sourcePath" value={pathname} />
 
-            <Button type="submit" disabled={pending} className="mt-24 w-full px-12 whitespace-nowrap min-[481px]:w-fit min-[481px]:px-24">
+            <Button type="submit" disabled={pending} size={project ? "xl" : "lg"} className="mt-24 w-full px-12 whitespace-nowrap min-[481px]:w-fit min-[481px]:px-24">
               {pending ? t("sending") : str(data, "submitLabel") || t("submit")}
               <ArrowRight size={BUTTON_ICON_SIZE} />
             </Button>
@@ -203,6 +212,7 @@ export default function BlockInquiryForm({
             ) : null}
           </form>
         )}
+      </div>
       </Container>
     </section>
   );

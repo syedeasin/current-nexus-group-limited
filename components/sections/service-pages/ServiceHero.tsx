@@ -33,7 +33,7 @@ export default function ServiceHero({ data, tall = false }: { data: MessageTree;
             <Heading
               level={1}
               size="h2"
-              className="text-pretty text-neutral-1 min-[90rem]:text-[56px] min-[90rem]:leading-[64px] min-[90rem]:tracking-[-3px] min-[100rem]:text-[64px] min-[100rem]:leading-[72px]"
+              className="text-pretty text-neutral-1 xl:whitespace-pre-line min-[90rem]:text-[56px] min-[90rem]:leading-[64px] min-[90rem]:tracking-[-3px] min-[100rem]:text-[64px] min-[100rem]:leading-[72px]"
             >
               {heading}
             </Heading>

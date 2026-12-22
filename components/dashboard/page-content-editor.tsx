@@ -175,6 +175,13 @@ const LABELS: Record<string, string> = {
   submitLabel: "Submit button text",
   previousLabel: "“Previous” button (screen readers)",
   nextLabel: "“Next” button (screen readers)",
+  listTitle: "Small label above the numbered list",
+  points: "Numbered list beside the copy",
+  tab: "Tab label (short)",
+  buttonLabel: "Button text",
+  buttonHref: "Button link",
+  checklistCaption: "Small gold label on the checklist card",
+  match: "Match words (comma separated; matching posts come first)",
 };
 
 function humanize(key: string): string {

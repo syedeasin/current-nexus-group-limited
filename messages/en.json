@@ -3798,117 +3798,108 @@
       },
       "hero": {
         "eyebrow": "Solutions",
-        "heading": "Solar Energy Solutions for Different Applications",
-        "description": "CNX supports solar and energy storage sourcing for a range of applications, from residential and commercial systems to utility-scale projects. We help customers identify suitable PV modules, inverters and battery energy storage products based on project requirements, system configuration and procurement needs.",
+        "heading": "Solar Energy Solutions for\nDifferent Applications",
+        "lead": "CNX supports solar and energy storage sourcing for a range of applications, from residential and commercial systems to utility-scale projects.",
+        "description": "We help customers identify suitable PV modules, inverters and battery energy storage products based on project requirements, system configuration and procurement needs.",
         "image": "/images/client/solutions/hub-hero-hd.webp",
-        "imageAlt": "Aerial view of a large solar plant",
-        "primaryLabel": "Discuss Your Project",
+        "imageAlt": "Solar modules on terraced hills above a misty valley",
+        "primaryLabel": "Discuss your project",
         "primaryHref": "/contact",
-        "secondaryLabel": "Explore Solutions",
-        "secondaryHref": "#solutions",
-        "note": ""
+        "secondaryLabel": "Explore solutions",
+        "secondaryHref": "#solutions"
       },
       "solutions": {
         "eyebrow": "Applications",
         "heading": "Choose Your Solution",
         "intro": "",
-        "cards": {
+        "items": {
           "residential": {
             "image": "/images/client/home/scene-residential.webp",
             "imageAlt": "",
             "title": "Residential Solar Solutions",
-            "description": "Help residential solar businesses and project buyers source PV modules, inverters and battery storage products for home energy applications. Product selection can be aligned with system capacity, available installation space and backup power requirements.",
-            "href": "/solutions-projects/solutions/residential"
+            "description": "Help residential solar businesses and project buyers source PV modules, inverters and battery storage products for home energy applications. Product selection can be aligned with system capacity, available installation space and backup power requirements."
           },
           "commercial": {
             "image": "/images/client/home/scene-commercial-industrial.webp",
             "imageAlt": "",
             "title": "Commercial & Industrial Solar Solutions",
-            "description": "Source solar and energy storage products for commercial buildings, factories and industrial facilities. CNX can help coordinate product selection according to energy demand, installation conditions and project procurement requirements.",
-            "href": "/solutions-projects/solutions/commercial-industrial"
+            "description": "Source solar and energy storage products for commercial buildings, factories and industrial facilities. CNX can help coordinate product selection according to energy demand, installation conditions and project procurement requirements."
           },
           "utilities": {
             "image": "/images/client/home/scene-utility.webp",
             "imageAlt": "",
             "title": "Utility-Scale Solar Solutions",
-            "description": "Support utility-scale solar procurement with PV modules and related product sourcing aligned with project specifications, volume requirements and delivery schedules.",
-            "href": "/solutions-projects/solutions/utilities"
+            "description": "Support utility-scale solar procurement with PV modules and related product sourcing aligned with project specifications, volume requirements and delivery schedules."
           },
           "vpp": {
             "image": "/images/client/home/scene-vpp.webp",
             "imageAlt": "",
             "title": "Virtual Power Plant Solutions",
-            "description": "Explore the product and energy storage considerations associated with distributed energy resources and virtual power plant applications. The required equipment and integration scope depend on the project architecture and control platform.",
-            "href": "/solutions-projects/solutions/virtual-power-plant"
+            "description": "Explore the product and energy storage considerations associated with distributed energy resources and virtual power plant applications. The required equipment and integration scope depend on the project architecture and control platform."
           },
           "supplyChain": {
             "image": "/images/client/home/scene-supply-chain-financing.webp",
             "imageAlt": "",
             "title": "Solar Supply Chain & Financing Support",
-            "description": "Explore procurement coordination and supply-chain-related financing arrangements for PV and BESS purchases, subject to the specific commercial structure and available financing partners.",
-            "href": "/solutions-projects/solutions/supply-chain-financing"
+            "description": "Explore procurement coordination and supply-chain-related financing arrangements for PV and BESS purchases, subject to the specific commercial structure and available financing partners."
           }
         }
       },
       "support": {
         "eyebrow": "How CNX supports your project",
-        "heading": "Solutions Built Around Your Project Requirements",
+        "heading": "Solutions Built Around\nYour Project Requirements",
         "intro": "Every solar and energy storage project has different technical, commercial and procurement requirements. Standard product lists alone may not address differences in system configuration, project scale, delivery planning or existing equipment.\nCNX helps customers evaluate product options and coordinate sourcing based on the actual application, technical specifications and project timeline.",
         "items": {
           "configuration": {
-            "icon": "sliders",
             "title": "Finding the Right Product Configuration",
-            "description": "Different applications require different module technologies, inverter configurations and storage capacities. Product selection should reflect the system design and project specifications.",
-            "linkLabel": "",
-            "linkHref": ""
+            "description": "Different applications require different **module technologies, inverter configurations and storage capacities**. Product selection should reflect the system design and project specifications.",
+            "image": "/images/client/solutions/hub-support.webp",
+            "imageAlt": ""
           },
           "procurement": {
-            "icon": "layers",
             "title": "Coordinating PV and BESS Procurement",
             "description": "Where projects require both solar and energy storage products, coordinated sourcing can help buyers manage product selection, supplier communication and purchasing requirements.",
-            "linkLabel": "",
-            "linkHref": ""
+            "image": "/images/client/solutions/hub-support.webp",
+            "imageAlt": ""
           },
           "requirements": {
-            "icon": "clipboard-list",
             "title": "Managing Project-Specific Requirements",
             "description": "Custom specifications, documentation needs, delivery locations and order quantities can affect sourcing decisions. Clear requirements help identify suitable products and supply options.",
-            "linkLabel": "",
-            "linkHref": ""
+            "image": "/images/client/solutions/hub-support.webp",
+            "imageAlt": ""
           },
           "upgrades": {
-            "icon": "refresh",
             "title": "Supporting Existing PV Plant Upgrades",
             "description": "For selected existing installations, customized replacement modules may be required when legacy dimensions differ from standard products. CNX can assess the supplied module specifications for potential PV revamping or repowering solutions.",
-            "linkLabel": "Explore PV Revamping",
-            "linkHref": "/manufacturing/solar-panels/revamping"
+            "image": "/images/client/solutions/hub-support.webp",
+            "imageAlt": ""
           }
-        },
-        "closing": ""
+        }
       },
       "sourcing": {
         "eyebrow": "Supply coordination",
-        "heading": "From Product Selection to Supply Coordination",
-        "intro": "CNX connects customers with solar and battery energy storage products from its manufacturing capabilities and selected brand portfolio. Our role is to help buyers align product options with their technical specifications, commercial requirements and procurement plans.",
-        "image": "/images/client/why-choose/tier1-brands.webp",
+        "heading": "From Product Selection\nto Supply Coordination",
+        "intro": "CNX connects customers with solar and battery energy storage products from its **manufacturing capabilities and selected brand portfolio**. Our role is to help buyers align product options with their technical specifications, commercial requirements and procurement plans.",
+        "image": "/images/client/solutions/hub-sourcing.webp",
         "items": {
           "reason1": {
             "title": "Flexible Product Sourcing",
-            "description": "Explore suitable PV modules, inverters and BESS products based on project specifications and sourcing requirements."
+            "description": "Explore suitable **PV modules, inverters and BESS products** based on project specifications and sourcing requirements."
           },
           "reason2": {
             "title": "Application-Based Product Matching",
-            "description": "Compare product options according to system configuration, operating environment, capacity and other relevant requirements."
+            "description": "Compare product options according to **system configuration, operating environment, capacity** and other relevant requirements."
           },
           "reason3": {
             "title": "Coordinated PV & BESS Procurement",
-            "description": "Coordinate sourcing across solar and energy storage product categories when both are required for a project."
+            "description": "Coordinate sourcing across **solar and energy storage product categories** when both are required for a project."
           },
           "reason4": {
             "title": "Project-Oriented Supply Support",
-            "description": "Align product documentation, order requirements and delivery planning with the agreed procurement scope."
+            "description": "Align product documentation, order requirements and **delivery planning** with the agreed procurement scope."
           }
-        }
+        },
+        "imageAlt": ""
       },
       "cases": {
         "eyebrow": "Project examples",
@@ -3928,23 +3919,22 @@
         "steps": {
           "share": {
             "title": "Share Your Project Requirements",
-            "description": "Provide the application, project location, estimated capacity, product specifications and expected purchasing schedule."
+            "description": "Provide the **application, project location, estimated capacity**, product specifications and **expected purchasing schedule**."
           },
           "review": {
             "title": "Review Suitable Product Options",
-            "description": "CNX reviews the available product and sourcing options against the information provided and clarifies any outstanding technical requirements."
+            "description": "CNX reviews the **available product and sourcing options** against the information provided and clarifies any **outstanding technical requirements**."
           },
           "confirm": {
             "title": "Confirm Specifications and Quotation",
-            "description": "Review the proposed products, specifications, quantities, commercial terms and delivery arrangements before proceeding."
+            "description": "Review the proposed **products, specifications, quantities**, commercial terms and **delivery arrangements** before proceeding."
           },
           "fulfil": {
             "title": "Coordinate Order Fulfilment",
-            "description": "Coordinate the agreed order requirements and delivery plan according to the confirmed supply scope."
+            "description": "Coordinate the **agreed order requirements and delivery plan** according to the confirmed supply scope."
           }
         },
-        "note": "",
-        "ctaLabel": "Discuss Your Project with CNX",
+        "ctaLabel": "Discuss your project with CNX",
         "ctaHref": "/contact"
       },
       "faq": {
@@ -3975,7 +3965,7 @@
         }
       },
       "cta": {
-        "heading": "Let’s Discuss Your Energy Project",
+        "heading": "Let’s Discuss Your Next Renewable Energy Project",
         "subtext": "Whether you are sourcing products for a residential installation, a commercial facility or a larger renewable energy project, CNX can review your requirements and help identify suitable supply options.",
         "primaryLabel": "Discuss Your Project with CNX",
         "primaryHref": "/contact",
@@ -3990,73 +3980,77 @@
         "description": "Grid-tied, off-grid and project-financing support: CNX sources solar modules, inverters and battery storage around your project specifications, procurement plan and delivery schedule."
       },
       "hero": {
-        "eyebrow": "Renewable Projects",
+        "eyebrow": "Renewable projects",
         "heading": "Renewable Energy Projects and Supply Solutions",
-        "description": "Renewable energy projects require more than individual products. They involve technical specifications, application conditions, equipment selection, procurement planning and delivery coordination.\nCNX supports project buyers with solar and battery energy storage product sourcing based on the defined project scope, helping align available products with technical and commercial requirements.",
+        "description": "Renewable energy projects require more than individual products. They involve technical specifications, application conditions, equipment selection, procurement planning and delivery coordination.",
         "image": "/images/client/projects/hub-hero.webp",
-        "imageAlt": "Solar plant on a hillside",
+        "imageAlt": "Rows of solar modules under an evening sky",
         "primaryLabel": "Discuss Your Project",
         "primaryHref": "/contact",
         "secondaryLabel": "Explore Project Types",
         "secondaryHref": "#types",
-        "note": ""
+        "listTitle": "How CNX helps",
+        "points": {
+          "point1": {
+            "text": "PV & BESS Product Sourcing"
+          },
+          "point2": {
+            "text": "Project-Scope Based Sourcing"
+          },
+          "point3": {
+            "text": "Technical & Commercial Alignment"
+          }
+        }
       },
       "types": {
         "eyebrow": "Project types",
         "heading": "Explore Projects by Type",
         "intro": "",
-        "cards": {
+        "items": {
           "gridTie": {
             "image": "/images/client/home/scene-utility.webp",
             "imageAlt": "",
             "title": "Grid-Tied Solar Projects",
-            "description": "For projects connected to the electricity grid, product sourcing must align with the specified system design, grid connection requirements and project procurement schedule. CNX can support PV module and related product sourcing based on the project’s technical specifications.",
-            "href": "/solutions-projects/renewable-projects/grid-tie"
+            "description": "For projects connected to the electricity grid, product sourcing must align with the specified system design, grid connection requirements and project procurement schedule. CNX can support PV module and related product sourcing based on the project’s technical specifications."
           },
           "offGrid": {
-            "image": "/images/home/supplyChainFinancing.webp",
+            "image": "/images/client/projects/type-2.webp",
             "imageAlt": "",
             "title": "Off-Grid Solar Projects",
-            "description": "Off-grid projects operate without a direct connection to the public electricity grid and may require coordinated PV, battery storage and power conversion products. Product selection depends on the load profile, autonomy requirements, local conditions and system configuration.",
-            "href": "/solutions-projects/renewable-projects/offgrid"
+            "description": "Off-grid projects operate without a direct connection to the public electricity grid and may require coordinated PV, battery storage and power conversion products. Product selection depends on the load profile, autonomy requirements, local conditions and system configuration."
           },
           "financing": {
-            "image": "/images/client/why-choose/epc-financing.webp",
+            "image": "/images/client/projects/type-3.webp",
             "imageAlt": "",
             "title": "Renewable Energy Project Financing",
-            "description": "Project financing involves evaluating capital requirements, project economics, financing structures and commercial risks. Where relevant financing arrangements or partners are available, the applicable scope, eligibility and approval process must be confirmed for each project.",
-            "href": "/solutions-projects/renewable-projects/project-financing"
+            "description": "Project financing involves evaluating capital requirements, project economics, financing structures and commercial risks. Where relevant financing arrangements or partners are available, the applicable scope, eligibility and approval process must be confirmed for each project."
           }
         }
       },
       "considerations": {
         "eyebrow": "Project requirements",
-        "heading": "Different Projects. Different Supply Requirements.",
+        "heading": "Different Projects.\nDifferent Supply Requirements.",
         "intro": "Renewable energy projects vary in scale, operating conditions and system architecture. Understanding the project context helps identify the relevant product categories and clarify sourcing requirements before a quotation is prepared.",
         "items": {
           "grid": {
-            "icon": "plug",
             "title": "Grid Connection & System Specifications",
             "description": "Grid-connected projects must follow the defined project design and applicable technical requirements. Buyers should provide the relevant module specifications, inverter requirements, project capacity and applicable grid-related documentation."
           },
           "storage": {
-            "icon": "battery",
             "title": "Energy Storage & Operating Requirements",
             "description": "Off-grid projects may require energy storage sized around load demand, operating hours and backup requirements. Product choices should be evaluated against the system architecture and technical specifications."
           },
           "delivery": {
-            "icon": "truck",
             "title": "Procurement & Delivery Planning",
             "description": "Project schedules, order quantities, shipping destinations and documentation requirements can affect product sourcing. Early clarification helps identify potential supply constraints and align expectations."
           }
-        },
-        "closing": ""
+        }
       },
       "support": {
         "eyebrow": "How we support projects",
         "heading": "PV & BESS Sourcing for Project Requirements",
         "intro": "CNX works with project buyers to identify suitable solar and battery energy storage products based on project specifications and procurement needs. Our support focuses on product sourcing, specification review and coordination within the confirmed supply scope.",
-        "image": "/images/client/manufacturing/technology-3.webp",
+        "image": "/images/client/projects/support.webp",
         "items": {
           "reason1": {
             "title": "Product Sourcing",
@@ -4076,7 +4070,8 @@
           }
         },
         "ctaLabel": "Explore Solutions by Application",
-        "ctaHref": "/solutions-projects/solutions"
+        "ctaHref": "/solutions-projects/solutions",
+        "imageAlt": ""
       },
       "cases": {
         "eyebrow": "Project references",
@@ -4093,7 +4088,7 @@
         "eyebrow": "Start your project inquiry",
         "heading": "How to Start Your Project Inquiry",
         "body": "Once the initial information is available, CNX can review the sourcing scope, clarify outstanding requirements and determine the next steps for product selection and quotation.",
-        "checklistTitle": "To help CNX review your project, prepare the following where available:",
+        "checklistTitle": "What to prepare for your project inquiry",
         "items": {
           "type": {
             "text": "Project type and location"
@@ -4117,14 +4112,14 @@
             "text": "Any special certification, customization or documentation requirements"
           }
         },
-        "checklistNote": "",
+        "checklistNote": "To help CNX review your project, prepare the following where available.",
         "formTitle": "Send a quick project inquiry",
         "topic": "Project inquiry · Renewable Projects",
         "fields": {
           "name": {
             "label": "Full Name",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Enter your full name",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -4133,7 +4128,7 @@
           "email": {
             "label": "Business Email",
             "type": "email",
-            "placeholder": "",
+            "placeholder": "name@company.com",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -4142,7 +4137,7 @@
           "company": {
             "label": "Company Name",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "Enter your company name",
             "options": "",
             "required": "",
             "hidden": "",
@@ -4151,7 +4146,7 @@
           "projectLocation": {
             "label": "Project Location",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "City, country",
             "options": "",
             "required": "true",
             "hidden": "",
@@ -4169,7 +4164,7 @@
           "capacity": {
             "label": "Estimated Capacity / Quantities",
             "type": "text",
-            "placeholder": "",
+            "placeholder": "e.g. 5 MWp or 2,000 modules",
             "options": "",
             "required": "",
             "hidden": "",
@@ -4199,7 +4194,8 @@
         "privacyLinkLabel": "Privacy Policy",
         "privacyHref": "/privacy-policy",
         "successHeading": "Thank you.",
-        "successBody": "Your project requirements have been submitted. The CNX team will review the requested supply scope and contact you about the next steps."
+        "successBody": "Your project requirements have been submitted. The CNX team will review the requested supply scope and contact you about the next steps.",
+        "checklistCaption": "Before you send"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -4244,80 +4240,74 @@
         "description": "Source solar modules, inverters and home battery storage for residential projects. CNX matches products to household energy needs, roof conditions and system configuration."
       },
       "hero": {
-        "eyebrow": "Residential Solar Solutions",
+        "eyebrow": "Solutions · Residential",
         "heading": "Residential Solar Solutions for Modern Homes",
-        "description": "Residential solar projects require products that match household energy needs, roof conditions and system configuration. CNX supports residential solar businesses and project buyers with sourcing options for solar modules, inverters and home battery storage products based on project specifications.\nFrom individual product procurement to coordinated PV and battery storage sourcing, we help customers evaluate suitable options for their residential energy projects.",
+        "lead": "From individual product procurement to coordinated PV and battery storage sourcing, we help customers evaluate suitable options for their residential energy projects.",
+        "description": "Residential solar projects require products that match household energy needs, roof conditions and system configuration. CNX supports residential solar businesses and project buyers with sourcing options for solar modules, inverters and home battery storage products based on project specifications.",
         "image": "/images/client/solutions/residential-hero.webp",
         "imageAlt": "Home with rooftop solar panels",
-        "primaryLabel": "Discuss Your Requirements",
+        "primaryLabel": "Discuss your requirements",
         "primaryHref": "/contact",
-        "secondaryLabel": "Explore Solar Products",
-        "secondaryHref": "/manufacturing/solar-panels",
-        "note": ""
+        "secondaryLabel": "Explore solar products",
+        "secondaryHref": "/manufacturing/solar-panels"
       },
       "overview": {
         "eyebrow": "Residential applications",
-        "heading": "Solar & Battery Storage for Residential Applications",
+        "heading": "Solar & Battery Storage for\nResidential Applications",
         "intro": "Residential solar systems vary according to roof space, household electricity consumption, local conditions and the need for energy storage. Some projects focus on solar generation, while others combine PV modules, inverters and batteries to support greater energy flexibility or backup power.\nCNX helps residential solar businesses identify relevant product options based on the intended system configuration, technical requirements and purchasing plan.",
-        "rows": {
+        "items": {
           "row1": {
-            "image": "/images/client/home/scene-residential.webp",
-            "imageAlt": "",
             "title": "Residential Solar PV",
             "description": "Solar modules and related products for residential rooftop solar installations, selected according to available roof area, system design and project specifications.",
-            "linkHref": ""
+            "image": "/images/client/home/scene-residential.webp",
+            "imageAlt": ""
           },
           "row2": {
-            "image": "/images/hero/hero-488kwh-bess.webp",
-            "imageAlt": "",
             "title": "Home Battery Storage",
             "description": "Battery storage products for residential systems where energy storage is part of the project design. Selection depends on capacity, power requirements, inverter compatibility and operating objectives.",
-            "linkHref": ""
+            "image": "/images/client/home/scene-residential.webp",
+            "imageAlt": ""
           },
           "row3": {
-            "image": "/images/client/home/scene-vpp.webp",
-            "imageAlt": "",
             "title": "Integrated Residential PV & BESS",
             "description": "Coordinated sourcing of solar and storage products for projects requiring both generation and battery storage, subject to the specified system architecture and product compatibility.",
-            "linkHref": ""
+            "image": "/images/client/home/scene-residential.webp",
+            "imageAlt": ""
           }
         }
       },
       "products": {
         "eyebrow": "Residential products",
-        "heading": "Residential Solar Products for Your Project",
+        "heading": "Residential Solar Products\nfor Your Project",
         "intro": "Selecting products for a residential solar project requires more than comparing rated power. Buyers also need to consider system compatibility, available installation space, operating conditions and the technical specifications of the intended application.\nCNX can help review the requested product categories and identify sourcing options within the confirmed supply scope.",
-        "cards": {
+        "items": {
           "card1": {
-            "group": "",
-            "image": "/images/client/products/square/currentwave-bc.webp",
+            "image": "/images/client/solutions/residential-panel.webp",
             "imageAlt": "CNX CurrentWave BC solar module",
             "title": "Rooftop Solar Modules",
             "description": "BC, HJT and TOPCon modules for residential rooftops, selected by roof area, system design and project specifications.",
             "specs": "BC, HJT, TOPCon, Rooftop",
-            "linkLabel": "View Products",
+            "linkLabel": "View products",
             "href": "/manufacturing/solar-panels",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "card2": {
-            "group": "",
-            "image": "/images/client/products/square/bess-residential.webp",
+            "image": "/images/client/solutions/residential-battery.webp",
             "imageAlt": "CNX residential battery storage",
             "title": "Residential BESS",
             "description": "Residential battery storage for self-consumption and backup, sized to capacity, power and inverter compatibility.",
             "specs": "5–20 kWh, LFP",
-            "linkLabel": "View Products",
+            "linkLabel": "View products",
             "href": "/manufacturing/bess/residential",
             "fallbackHref": "/manufacturing/bess"
           },
           "card3": {
-            "group": "",
-            "image": "/images/client/products/square/hithium-integrated.webp",
+            "image": "/images/client/solutions/residential-inverter.webp",
             "imageAlt": "Integrated PV and storage unit",
             "title": "Tier 1 Brand Inverters & Storage",
             "description": "String and hybrid inverters and storage from selected Tier 1 brands, matched to the PV array and storage design.",
             "specs": "Growatt, DEYE, Solis, GoodWe",
-            "linkLabel": "View Brands",
+            "linkLabel": "View brands",
             "href": "/tier-1-brands",
             "fallbackHref": "/tier-1-brands"
           }
@@ -4325,45 +4315,49 @@
       },
       "challenges": {
         "eyebrow": "Procurement challenges",
-        "heading": "Addressing Residential Solar Procurement Challenges",
-        "intro": "Residential solar buyers often need to balance product performance, system compatibility, purchasing costs and supply availability. Clear technical requirements help reduce uncertainty during product selection and quotation.",
+        "heading": "Addressing Residential Solar\nProcurement Challenges",
+        "intro": "Residential solar buyers often need to balance **product performance, system compatibility, purchasing costs and supply availability**. Clear technical requirements help reduce uncertainty during product selection and quotation.",
         "items": {
           "item1": {
             "title": "Matching Products to Different System Configurations",
-            "description": "Residential systems differ in capacity, roof conditions and whether battery storage is required. CNX can review the specified application and product requirements before suggesting suitable sourcing options."
+            "description": "Residential systems differ in **capacity, roof conditions** and whether **battery storage** is required. CNX can review the specified **application and product requirements** before suggesting suitable sourcing options.",
+            "image": "/images/client/solutions/residential-challenges.webp",
+            "imageAlt": ""
           },
           "item2": {
             "title": "Coordinating Solar and Storage Procurement",
-            "description": "When a project includes both PV and BESS, buyers may need to coordinate different product categories and suppliers. CNX can help coordinate sourcing within the confirmed product scope."
+            "description": "When a project includes both PV and BESS, buyers may need to coordinate different product categories and suppliers. CNX can help coordinate sourcing within the confirmed product scope.",
+            "image": "/images/client/solutions/residential-challenges.webp",
+            "imageAlt": ""
           },
           "item3": {
             "title": "Managing Product Specifications and Availability",
-            "description": "Model specifications, order quantities and delivery destinations can influence product availability and purchasing decisions. Providing clear requirements early helps the quotation process proceed more efficiently."
+            "description": "Model specifications, order quantities and delivery destinations can influence product availability and purchasing decisions. Providing clear requirements early helps the quotation process proceed more efficiently.",
+            "image": "/images/client/solutions/residential-challenges.webp",
+            "imageAlt": ""
           }
-        },
-        "closing": ""
+        }
       },
       "whyChoose": {
         "eyebrow": "Why choose CNX",
-        "heading": "Why Choose CNX for Residential Solar Products?",
-        "intro": "",
+        "heading": "Why Choose CNX for\nResidential Solar Products?",
         "image": "/images/client/solutions/residential-why-choose.webp",
         "items": {
           "reason1": {
             "title": "Flexible Solar Product Sourcing",
-            "description": "We offer flexible access to solar panels, inverters and battery storage products to meet your project needs."
+            "description": "We offer flexible access to **solar panels, inverters and battery storage products** to meet your project needs."
           },
           "reason2": {
             "title": "One Partner for PV & BESS",
-            "description": "We simplify sourcing by coordinating solar and energy storage products through one partner."
+            "description": "We simplify sourcing by coordinating **solar and energy storage products** through **one partner**."
           },
           "reason3": {
             "title": "Products Matched to Your Needs",
-            "description": "We help identify suitable products based on your specifications, system requirements and budget considerations."
+            "description": "We help identify suitable products based on your **specifications, system requirements and budget** considerations."
           },
           "reason4": {
             "title": "Smooth Procurement Coordination",
-            "description": "We coordinate product details, documentation and delivery schedules to help keep your purchasing process on track."
+            "description": "We coordinate **product details, documentation and delivery schedules** to help keep your purchasing process on track."
           }
         }
       },
@@ -4391,7 +4385,7 @@
         }
       },
       "cta": {
-        "heading": "Planning a Residential Solar Project?",
+        "heading": "Planning a Residential Solar and Storage Project?",
         "subtext": "Share your product specifications, quantities and delivery requirements with CNX to explore relevant residential solar and battery storage sourcing options.",
         "primaryLabel": "Discuss Your Residential Solar Requirements",
         "primaryHref": "/contact",
@@ -4407,41 +4401,50 @@
       },
       "hero": {
         "eyebrow": "Commercial & Industrial",
-        "heading": "Commercial & Industrial Solar Solutions",
-        "description": "Commercial and industrial solar projects require product selections that align with facility requirements, energy usage patterns, system design and project schedules. CNX supports C&I project buyers with sourcing options for solar modules, inverters and battery energy storage products.\nWhether the project involves rooftop PV, solar generation combined with storage, or procurement for a portfolio of commercial facilities, CNX can review the required products and coordinate sourcing within the agreed scope.",
+        "heading": "Commercial & Industrial Solar Solutions for Business Facilities",
+        "description": "Commercial and industrial solar projects require product selections that align with facility requirements, energy usage patterns, system design and project schedules. CNX supports C&I project buyers with sourcing options for solar modules, inverters and battery energy storage products.",
         "image": "/images/client/solutions/commercial-industrial-hero.webp",
         "imageAlt": "Industrial facility",
         "primaryLabel": "Discuss Your C&I Project",
         "primaryHref": "/contact",
         "secondaryLabel": "Explore PV & BESS",
         "secondaryHref": "#products",
-        "note": ""
+        "listTitle": "Projects we support",
+        "points": {
+          "point1": {
+            "text": "Rooftop PV"
+          },
+          "point2": {
+            "text": "Solar generation combined with storage"
+          },
+          "point3": {
+            "text": "Portfolios of commercial facilities"
+          }
+        },
+        "note": "Whether the project involves rooftop PV, solar generation combined with storage, or procurement for a portfolio of commercial facilities, CNX can review the required products and coordinate sourcing within the agreed scope."
       },
       "overview": {
         "eyebrow": "C&I applications",
-        "heading": "Solar & Energy Storage for Commercial and Industrial Facilities",
+        "heading": "Solar & Energy Storage for\nCommercial and Industrial Facilities",
         "intro": "Commercial and industrial projects vary by facility size, electricity demand, operating schedules and installation conditions. Product sourcing should reflect the project’s technical specifications and the intended role of solar generation and energy storage.",
-        "rows": {
+        "items": {
           "row1": {
             "image": "/images/client/home/scene-commercial-industrial.webp",
             "imageAlt": "",
             "title": "Commercial & Industrial Rooftop Solar",
-            "description": "PV modules and related products for factories, warehouses, commercial buildings and industrial facilities, based on roof conditions and project specifications.",
-            "linkHref": ""
+            "description": "PV modules and related products for factories, warehouses, commercial buildings and industrial facilities, based on roof conditions and project specifications."
           },
           "row2": {
             "image": "/images/client/home/scene-supply-chain-financing.webp",
             "imageAlt": "",
             "title": "C&I Battery Energy Storage",
-            "description": "Battery storage products for projects with defined energy management, load support or backup requirements. Product selection depends on the required power, energy capacity and system design.",
-            "linkHref": ""
+            "description": "Battery storage products for projects with defined energy management, load support or backup requirements. Product selection depends on the required power, energy capacity and system design."
           },
           "row3": {
-            "image": "/images/home/residentialSolar.webp",
+            "image": "/images/client/solutions/ci-facility.webp",
             "imageAlt": "",
             "title": "Distributed Solar Applications",
-            "description": "Product sourcing for distributed PV installations across commercial properties or multiple facilities, based on the agreed specifications and purchasing plan.",
-            "linkHref": ""
+            "description": "Product sourcing for distributed PV installations across commercial properties or multiple facilities, based on the agreed specifications and purchasing plan."
           }
         }
       },
@@ -4451,45 +4454,41 @@
         "intro": "C&I procurement often involves larger quantities, more detailed technical requirements and coordination across several product categories. Product selection should be based on the project design, electrical requirements, installation conditions and delivery plan.",
         "cards": {
           "card1": {
-            "group": "",
-            "image": "/images/client/products/square/currentwave-hjt.webp",
+            "image": "/images/client/solutions/ci-modules.webp",
             "imageAlt": "CNX CurrentWave HJT solar module",
             "title": "High-Efficiency PV Modules",
             "description": "HJT, TOPCon and BC modules for commercial and industrial rooftops and carports.",
-            "specs": "HJT, TOPCon, BC, Bifacial",
+            "specs": "HJT · TOPCon · BC · Bifacial",
             "linkLabel": "View Products",
             "href": "/manufacturing/solar-panels",
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "card2": {
-            "group": "",
-            "image": "/images/client/products/square/bess-ci-grid-forming.webp",
+            "image": "/images/client/solutions/ci-bess.webp",
             "imageAlt": "CNX grid-forming C&I battery storage",
             "title": "Commercial & Industrial – Grid Forming",
             "description": "Grid-forming cabinet storage for commercial and industrial sites, selected to the project’s power and energy requirements.",
-            "specs": "Grid forming, LFP, Outdoor cabinet",
+            "specs": "Grid forming · LFP · Outdoor cabinet",
             "linkLabel": "View Products",
             "href": "/manufacturing/bess/112kwh",
             "fallbackHref": "/manufacturing/bess"
           },
           "card3": {
-            "group": "",
-            "image": "/images/client/products/square/bess-ci-grid-tied.webp",
+            "image": "/images/client/solutions/ci-cabinet.webp",
             "imageAlt": "CNX grid-tied C&I battery storage",
             "title": "Commercial & Industrial – Grid Tied",
             "description": "Grid-tied cabinet storage for commercial and industrial solar-plus-storage projects.",
-            "specs": "Grid tied, LFP, Outdoor cabinet",
+            "specs": "Grid tied · LFP · Outdoor cabinet",
             "linkLabel": "View Products",
             "href": "/manufacturing/bess/261kwh",
             "fallbackHref": "/manufacturing/bess"
           },
           "card4": {
-            "group": "",
-            "image": "/images/client/products/square/hithium-integrated.webp",
+            "image": "/images/client/solutions/ci-inverter.webp",
             "imageAlt": "Integrated PV and storage unit",
             "title": "Tier 1 Brand Inverters & Storage",
             "description": "Commercial string and hybrid inverters and storage from selected Tier 1 brands.",
-            "specs": "Growatt, DEYE, Solis, GoodWe",
+            "specs": "Growatt · DEYE · Solis · GoodWe",
             "linkLabel": "View Brands",
             "href": "/tier-1-brands",
             "fallbackHref": "/tier-1-brands"
@@ -4498,7 +4497,7 @@
       },
       "challenges": {
         "eyebrow": "Procurement challenges",
-        "heading": "Solving Key C&I Solar Procurement Challenges",
+        "heading": "Solving Key C&I Solar\nProcurement Challenges",
         "intro": "",
         "items": {
           "item1": {
@@ -4517,13 +4516,11 @@
             "title": "Consistency Across Multiple Sites",
             "description": "For multi-site or repeat procurement projects, buyers may need consistent product specifications and documentation. Clear product requirements and agreed purchasing arrangements help maintain consistency across orders."
           }
-        },
-        "closing": ""
+        }
       },
       "whyChoose": {
         "eyebrow": "Why choose CNX",
         "heading": "Why Choose CNX for C&I Solar & Storage?",
-        "intro": "",
         "image": "/images/client/solutions/commercial-industrial-why-choose.webp",
         "items": {
           "reason1": {
@@ -4548,24 +4545,6 @@
         "eyebrow": "Project applications",
         "heading": "C&I Solar & Storage Project Applications",
         "intro": "Explore commercial and industrial solar applications involving rooftop PV, battery energy storage and distributed energy systems. Each project profile highlights the procurement requirements, the products supplied and CNX’s confirmed role.",
-        "facets": {
-          "facility": {
-            "label": "Facility type",
-            "values": "Factory / Warehouse / Commercial building"
-          },
-          "configuration": {
-            "label": "Project configuration",
-            "values": "PV only / PV + BESS"
-          },
-          "products": {
-            "label": "Product categories",
-            "values": "Modules / Inverters / BESS"
-          },
-          "requirements": {
-            "label": "Procurement requirements",
-            "values": "Specifications / Quantity / Delivery"
-          }
-        },
         "match": "rooftop, logistics, warehouse, factory, commercial",
         "requirementsLabel": "Project requirements",
         "scopeLabel": "CNX supply scope",
@@ -4616,53 +4595,61 @@
         "description": "PV module sourcing for utility-scale solar: CNX aligns module specifications, procurement volumes, documentation and delivery schedules with your project requirements."
       },
       "hero": {
-        "eyebrow": "Utility-Scale Solar",
-        "heading": "Utility-Scale Solar Solutions for Large-Scale Projects",
-        "description": "Utility-scale solar projects require careful alignment between module specifications, project design, procurement volumes and delivery schedules. CNX supports large-scale solar project buyers with PV module sourcing and related product procurement based on confirmed project requirements.\nFrom reviewing module specifications to coordinating quotation details and supply arrangements, CNX helps buyers clarify sourcing requirements for utility-scale solar developments.",
+        "eyebrow": "Utility-scale solar",
+        "heading": "Utility-Scale Solar Solutions\nfor Large-Scale Projects",
+        "description": "Utility-scale solar projects require careful alignment between module specifications, project design, procurement volumes and delivery schedules. CNX supports large-scale solar project buyers with PV module sourcing and related product procurement based on confirmed project requirements.",
         "image": "/images/client/solutions/utility-hero.webp",
         "imageAlt": "Aerial view of a utility-scale solar plant",
         "primaryLabel": "Discuss Your Project",
         "primaryHref": "/contact",
         "secondaryLabel": "Explore Solar Panels",
         "secondaryHref": "/manufacturing/solar-panels",
-        "note": ""
+        "listTitle": "How CNX helps",
+        "points": {
+          "point1": {
+            "text": "Reviewing module specifications"
+          },
+          "point2": {
+            "text": "Coordinating quotation details and supply arrangements"
+          },
+          "point3": {
+            "text": "Clarifying sourcing requirements"
+          }
+        },
+        "note": "From reviewing module specifications to coordinating quotation details and supply arrangements, CNX helps buyers clarify sourcing requirements for utility-scale solar developments."
       },
       "overview": {
         "eyebrow": "Utility applications",
         "heading": "Solar Module Sourcing for Utility-Scale Applications",
         "intro": "Utility-scale projects typically involve defined technical specifications, substantial order quantities and project-specific delivery requirements. Product sourcing must align with the project’s module selection, electrical design, certification needs and procurement schedule.",
-        "rows": {
+        "items": {
           "row1": {
-            "image": "/images/hero/hero-750w-solar.webp",
+            "image": "/images/client/solutions/utility-overview-1.webp",
             "imageAlt": "",
             "title": "PV Module Specifications",
-            "description": "Review module power ratings, dimensions, electrical parameters, technology, applicable certification requirements and other specifications defined by the project.",
-            "linkHref": ""
+            "description": "Review module power ratings, dimensions, electrical parameters, technology, applicable certification requirements and other specifications defined by the project."
           },
           "row2": {
-            "image": "/images/client/why-choose/global-logistics.webp",
+            "image": "/images/client/solutions/utility-overview-2.webp",
             "imageAlt": "",
             "title": "Volume-Based Procurement",
-            "description": "Align product availability, required quantities, purchasing arrangements and quotation details with the project’s procurement plan.",
-            "linkHref": ""
+            "description": "Align product availability, required quantities, purchasing arrangements and quotation details with the project’s procurement plan."
           },
           "row3": {
-            "image": "/images/home/virtualPowerPlantSolutions.webp",
+            "image": "/images/client/solutions/utility-overview-3.webp",
             "imageAlt": "",
             "title": "Delivery & Documentation Planning",
-            "description": "Clarify the delivery destination, required documents, target schedule and other project-specific conditions before order confirmation.",
-            "linkHref": ""
+            "description": "Clarify the delivery destination, required documents, target schedule and other project-specific conditions before order confirmation."
           }
         }
       },
       "products": {
         "eyebrow": "Products for utility projects",
-        "heading": "Solar Modules and Related Products for Utility Projects",
+        "heading": "Solar Modules and Related Products\nfor Utility Projects",
         "intro": "CNX can review PV module sourcing requirements for utility-scale applications and coordinate related product sourcing where included in the project scope. The final product selection should be based on the project’s technical specifications and confirmed availability.",
-        "cards": {
+        "items": {
           "card1": {
-            "group": "",
-            "image": "/images/client/products/square/currentwave-topcon.webp",
+            "image": "/images/client/solutions/utility-module-1.webp",
             "imageAlt": "CNX CurrentWave TOPCon solar module",
             "title": "Utility-Scale Solar Modules",
             "description": "Screen products based on the specified power, size, electrical parameters and certification requirements for the project.",
@@ -4672,8 +4659,7 @@
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "card2": {
-            "group": "",
-            "image": "/images/client/products/square/hithium-integrated.webp",
+            "image": "/images/client/solutions/utility-module-2.webp",
             "imageAlt": "Integrated PV and storage unit",
             "title": "Selected Inverter Brands",
             "description": "If the project’s procurement scope includes inverters, explore the relevant brand and product pages.",
@@ -4683,8 +4669,7 @@
             "fallbackHref": "/tier-1-brands"
           },
           "card3": {
-            "group": "",
-            "image": "/images/client/products/square/bess-utility-container.webp",
+            "image": "/images/client/solutions/utility-module-3.webp",
             "imageAlt": "CNX utility container battery storage",
             "title": "Utility – Container BESS",
             "description": "Where a large-scale project includes energy storage, explore the BESS range; the supply scope is confirmed per project.",
@@ -4697,7 +4682,7 @@
       },
       "requirements": {
         "eyebrow": "Procurement requirements",
-        "heading": "Managing Utility-Scale Solar Procurement Requirements",
+        "heading": "Managing Utility-Scale Solar\nProcurement Requirements",
         "intro": "",
         "items": {
           "item1": {
@@ -4716,13 +4701,11 @@
             "title": "Maintaining Product and Documentation Consistency",
             "description": "For projects requiring consistent specifications across batches or procurement stages, buyers should confirm product models, technical documents and order requirements before proceeding."
           }
-        },
-        "closing": ""
+        }
       },
       "whyChoose": {
         "eyebrow": "Why choose CNX",
         "heading": "Why Choose CNX for Utility-Scale Solar Procurement?",
-        "intro": "",
         "image": "/images/client/solutions/utility-why-choose.webp",
         "items": {
           "reason1": {
@@ -4799,46 +4782,59 @@
       "hero": {
         "eyebrow": "Virtual Power Plant",
         "heading": "Virtual Power Plant Solutions for Distributed Energy Resources",
-        "description": "Virtual power plants coordinate distributed energy resources, such as solar generation, battery storage and other controllable assets, to support energy management and grid-related applications.\nCNX supports VPP-related projects through sourcing options for PV modules, battery energy storage systems and related products, based on project specifications and the confirmed procurement scope.",
+        "description": "Virtual power plants coordinate distributed energy resources, such as solar generation, battery storage and other controllable assets, to support energy management and grid-related applications.",
         "image": "/images/client/solutions/vpp-hero.webp",
         "imageAlt": "Rooftop solar on homes connected to a distributed energy network",
         "primaryLabel": "Discuss Your VPP Project",
         "primaryHref": "/contact",
         "secondaryLabel": "Explore BESS Products",
         "secondaryHref": "/manufacturing/bess",
-        "note": ""
+        "listTitle": "How CNX helps",
+        "points": {
+          "point1": {
+            "text": "Sourcing PV module options"
+          },
+          "point2": {
+            "text": "Battery energy storage systems"
+          },
+          "point3": {
+            "text": "Related products for the confirmed scope"
+          }
+        },
+        "note": "CNX supports VPP-related projects through sourcing options for PV modules, battery energy storage systems and related products, based on project specifications and the confirmed procurement scope."
       },
       "overview": {
         "eyebrow": "Application overview",
         "heading": "Understanding Virtual Power Plant Applications",
-        "intro": "A virtual power plant brings together distributed energy resources through appropriate monitoring, communication and control arrangements. Depending on the project, these resources may include rooftop solar systems, battery energy storage, commercial facilities and other controllable assets.\nThe required equipment and integration approach vary according to the project’s operating objectives, technical architecture and applicable market requirements.",
+        "intro": "A virtual power plant brings together distributed energy resources through appropriate monitoring, communication and control arrangements. Depending on the project, these resources may include rooftop solar systems, battery energy storage, commercial facilities and other controllable assets.",
         "items": {
           "item1": {
-            "icon": "sun",
+            "image": "/images/client/solutions/vpp-overview-1.webp",
+            "imageAlt": "",
             "title": "Distributed Solar Generation",
             "description": "Rooftop and distributed PV systems can contribute solar generation to a broader distributed energy resource portfolio. Module selection depends on the installation requirements and project specifications."
           },
           "item2": {
-            "icon": "battery",
+            "image": "/images/client/solutions/vpp-overview-2.webp",
+            "imageAlt": "",
             "title": "Distributed Battery Energy Storage",
             "description": "Battery storage may provide flexibility within a VPP architecture, depending on the control strategy, operating requirements and integration design."
           },
           "item3": {
-            "icon": "network",
+            "image": "/images/client/solutions/vpp-overview-3.webp",
+            "imageAlt": "",
             "title": "Coordinated Energy Resources",
             "description": "VPP projects may coordinate multiple distributed assets through a suitable control and communication platform. The required platform and integration services must be defined by the project owner or system integrator."
           }
-        },
-        "closing": ""
+        }
       },
       "products": {
         "eyebrow": "Product solutions",
-        "heading": "PV & BESS Products for Virtual Power Plant Applications",
+        "heading": "PV & BESS Products for\nVirtual Power Plant Applications",
         "intro": "VPP projects can involve different combinations of solar generation, battery storage and related electrical equipment. Product selection should follow the system architecture and technical requirements specified by the project team.",
-        "cards": {
+        "items": {
           "card1": {
-            "group": "",
-            "image": "/images/client/products/square/currentwave-bc.webp",
+            "image": "/images/client/solutions/vpp-module.webp",
             "imageAlt": "CNX CurrentWave BC solar module",
             "title": "Solar PV Modules",
             "description": "Source PV modules for distributed solar installations according to required power ratings, dimensions, electrical parameters and applicable certifications.",
@@ -4848,8 +4844,7 @@
             "fallbackHref": "/manufacturing/solar-panels"
           },
           "card2": {
-            "group": "",
-            "image": "/images/client/products/square/bess-ci-grid-tied.webp",
+            "image": "/images/client/solutions/vpp-bess.webp",
             "imageAlt": "CNX battery storage cabinet",
             "title": "Battery Energy Storage Systems",
             "description": "Explore battery storage product options based on rated power, energy capacity, operating environment and the project’s specified integration requirements.",
@@ -4859,8 +4854,7 @@
             "fallbackHref": "/manufacturing/bess"
           },
           "card3": {
-            "group": "",
-            "image": "/images/client/products/square/hithium-integrated.webp",
+            "image": "/images/client/solutions/utility-module-2.webp",
             "imageAlt": "Integrated PV and storage unit",
             "title": "Inverters & Brand Products",
             "description": "Hybrid and storage inverters from selected Tier 1 brands, where included in the project scope.",
@@ -4875,36 +4869,39 @@
         "eyebrow": "Application scenarios",
         "heading": "Where Virtual Power Plant Solutions Are Used",
         "intro": "Virtual power plant applications depend on the available energy resources, the operating objectives and the control capabilities of the project. Common application contexts may include:",
-        "cards": {
+        "items": {
           "residential": {
-            "image": "/images/client/home/scene-residential.webp",
-            "imageAlt": "",
+            "tab": "Residential Energy Resources",
             "title": "Residential Energy Resources",
             "description": "Aggregated residential PV and battery storage assets, where supported by the applicable platform and operating arrangements.",
-            "href": "/solutions-projects/solutions/residential"
+            "image": "/images/client/home/scene-residential.webp",
+            "imageAlt": ""
           },
           "commercial": {
-            "image": "/images/client/home/scene-commercial-industrial.webp",
-            "imageAlt": "",
+            "tab": "Commercial & Industrial Energy Resources",
             "title": "Commercial & Industrial Energy Resources",
             "description": "Distributed generation and storage across commercial or industrial facilities.",
-            "href": "/solutions-projects/solutions/commercial-industrial"
+            "image": "/images/client/home/scene-commercial-industrial.webp",
+            "imageAlt": ""
           },
           "storage": {
-            "image": "/images/client/home/scene-supply-chain-financing.webp",
-            "imageAlt": "",
+            "tab": "Distributed Storage Portfolios",
             "title": "Distributed Storage Portfolios",
             "description": "Multiple battery storage installations coordinated under a defined energy management strategy.",
-            "href": "/solutions-projects/solutions/utilities"
+            "image": "/images/client/home/scene-supply-chain-financing.webp",
+            "imageAlt": ""
           },
           "integration": {
-            "image": "/images/client/home/scene-utility.webp",
-            "imageAlt": "",
+            "tab": "Renewable Energy Integration",
             "title": "Renewable Energy Integration",
             "description": "Projects seeking to coordinate distributed renewable generation and storage resources.",
-            "href": "/solutions-projects/renewable-projects/grid-tie"
+            "image": "/images/client/home/scene-utility.webp",
+            "imageAlt": ""
           }
-        }
+        },
+        "specLabel": "Application context",
+        "buttonLabel": "Discuss Your VPP Project",
+        "buttonHref": "/contact"
       },
       "considerations": {
         "eyebrow": "Project requirements",
@@ -4927,14 +4924,12 @@
             "title": "Technical Documentation and Compliance",
             "description": "Identify required datasheets, certifications, test reports and other technical documents before product selection and quotation."
           }
-        },
-        "closing": ""
+        }
       },
       "whyChoose": {
         "eyebrow": "Why choose CNX",
         "heading": "Why Choose CNX for VPP-Related Product Sourcing?",
-        "intro": "",
-        "image": "/images/hero/hero-488kwh-bess.webp",
+        "image": "/images/client/solutions/storage-snow.webp",
         "items": {
           "reason1": {
             "title": "Flexible PV & BESS Sourcing",
@@ -4956,29 +4951,34 @@
       },
       "process": {
         "eyebrow": "Procurement process",
-        "heading": "From VPP Project Requirements to Product Sourcing",
+        "heading": "From VPP Project Requirements\nto Product Sourcing",
         "intro": "",
         "steps": {
           "step1": {
             "title": "Share the Project Architecture",
-            "description": "Provide the application, project location and an overview of the intended VPP configuration."
+            "description": "Provide the application, project location and an overview of the intended VPP configuration.",
+            "image": "/images/client/solutions/vpp-hero.webp",
+            "imageAlt": ""
           },
           "step2": {
             "title": "Define Equipment Requirements",
-            "description": "Specify PV modules, battery storage, inverters and any required technical parameters."
+            "description": "Specify PV modules, battery storage, inverters and any required technical parameters.",
+            "image": "/images/client/solutions/vpp-hero.webp",
+            "imageAlt": ""
           },
           "step3": {
             "title": "Review Product Options",
-            "description": "CNX reviews the requested scope and identifies relevant sourcing options, subject to availability and compatibility requirements."
+            "description": "CNX reviews the requested scope and identifies relevant sourcing options, subject to availability and compatibility requirements.",
+            "image": "/images/client/solutions/vpp-hero.webp",
+            "imageAlt": ""
           },
           "step4": {
             "title": "Confirm the Supply Scope",
-            "description": "Confirm product models, quantities, documentation, commercial terms and delivery arrangements before placing an order."
+            "description": "Confirm product models, quantities, documentation, commercial terms and delivery arrangements before placing an order.",
+            "image": "/images/client/solutions/vpp-hero.webp",
+            "imageAlt": ""
           }
-        },
-        "note": "",
-        "ctaLabel": "",
-        "ctaHref": "/contact"
+        }
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -5023,65 +5023,64 @@
         "description": "Procurement support for PV and BESS buyers: CNX clarifies product requirements, order quantities, payment terms and delivery planning. Any financing is confirmed separately."
       },
       "hero": {
-        "eyebrow": "Supply Chain Financing",
+        "eyebrow": "Solutions · Supply Chain Financing",
         "heading": "Solar & BESS Supply Chain Financing Support",
-        "description": "Solar and battery energy storage procurement involves product selection, order commitments, payment terms and delivery planning. For distributors, EPC contractors and project buyers, aligning these commercial requirements is an important part of managing purchasing operations.\nCNX works with business buyers to clarify PV and BESS product requirements, procurement quantities and commercial arrangements. Where applicable financing options or financing partners are available, their scope and terms must be confirmed separately.",
+        "lead": "Solar and battery energy storage procurement involves product selection, order commitments, payment terms and delivery planning.",
+        "description": "For distributors, EPC contractors and project buyers, aligning these commercial requirements is an important part of managing purchasing operations. CNX works with business buyers to clarify PV and BESS product requirements, procurement quantities and commercial arrangements. Where applicable financing options or financing partners are available, their scope and terms must be confirmed separately.",
         "image": "/images/client/solutions/supply-chain-financing-hero.webp",
         "imageAlt": "Battery storage products ready for shipment",
-        "primaryLabel": "Discuss Your Procurement Needs",
+        "primaryLabel": "Discuss your requirements",
         "primaryHref": "/contact",
-        "secondaryLabel": "Explore PV & BESS Products",
-        "secondaryHref": "#scope",
-        "note": ""
+        "secondaryLabel": "Explore products",
+        "secondaryHref": "#scope"
       },
       "context": {
         "eyebrow": "Business context",
-        "heading": "Understanding Financing Needs in Solar Procurement",
+        "heading": "Understanding Financing Needs\nin Solar Procurement",
         "intro": "Solar and battery energy storage procurement may involve substantial order values, advance payments, delivery lead times and project-specific purchasing commitments. These factors can affect how distributors, EPC contractors and project buyers plan their working capital.\nThe appropriate commercial arrangement depends on the buyer’s financial position, order structure, supplier terms and any applicable financing arrangements.",
         "items": {
           "item1": {
-            "icon": "package-search",
             "title": "Inventory and Purchasing Commitments",
-            "description": "Distributors may need to plan product inventory, purchase quantities and expected demand while balancing working capital requirements."
+            "description": "Distributors may need to plan product inventory, purchase quantities and expected demand while balancing working capital requirements.",
+            "image": "/images/client/solutions/scf-context.webp",
+            "imageAlt": ""
           },
           "item2": {
-            "icon": "clipboard-list",
             "title": "Project-Based Procurement",
-            "description": "EPC contractors and project buyers may need to coordinate product orders with project milestones, contractual obligations and delivery schedules."
+            "description": "EPC contractors and project buyers may need to coordinate product orders with project milestones, contractual obligations and delivery schedules.",
+            "image": "/images/client/solutions/scf-context.webp",
+            "imageAlt": ""
           },
           "item3": {
-            "icon": "wallet",
             "title": "Payment and Delivery Alignment",
-            "description": "Payment terms, production or sourcing lead times and shipping arrangements need to be reviewed together before purchasing commitments are finalized."
+            "description": "Payment terms, production or sourcing lead times and shipping arrangements need to be reviewed together before purchasing commitments are finalized.",
+            "image": "/images/client/solutions/scf-context.webp",
+            "imageAlt": ""
           }
-        },
-        "closing": ""
+        }
       },
       "scope": {
         "eyebrow": "Procurement scope",
-        "heading": "Procurement Requirements for Solar & Battery Storage",
+        "heading": "Procurement Requirements for\nSolar & Battery Storage",
         "intro": "Supply chain planning begins with a clear understanding of the products being purchased, the order value, delivery requirements and commercial terms.\nCNX supports business buyers in clarifying product and procurement requirements across relevant PV and BESS categories.",
-        "cards": {
+        "items": {
           "modules": {
-            "image": "/images/client/home/hero-1.webp",
+            "image": "/images/client/solutions/scf-scope-1.webp",
             "imageAlt": "",
             "title": "Solar Module Procurement",
-            "description": "Clarify module specifications, order quantities, certification requirements and delivery destinations for residential, C&I or utility-scale solar projects.",
-            "href": "/manufacturing/solar-panels"
+            "description": "Clarify module specifications, order quantities, certification requirements and delivery destinations for residential, C&I or utility-scale solar projects."
           },
           "bess": {
             "image": "/images/client/home/scene-supply-chain-financing.webp",
             "imageAlt": "",
             "title": "Battery Energy Storage Procurement",
-            "description": "Define the required BESS configuration, power and energy capacity, quantities and technical documentation before commercial arrangements are reviewed.",
-            "href": "/manufacturing/bess"
+            "description": "Define the required BESS configuration, power and energy capacity, quantities and technical documentation before commercial arrangements are reviewed."
           },
           "multi": {
-            "image": "/images/client/why-choose/tier1-brands.webp",
+            "image": "/images/client/solutions/scf-scope-3.webp",
             "imageAlt": "",
             "title": "Multi-Category Product Sourcing",
-            "description": "Coordinate requirements across modules, inverters and storage products when a purchase involves multiple product categories or supplier arrangements.",
-            "href": "/tier-1-brands"
+            "description": "Coordinate requirements across modules, inverters and storage products when a purchase involves multiple product categories or supplier arrangements."
           }
         }
       },
@@ -5089,7 +5088,7 @@
         "eyebrow": "Commercial challenges",
         "heading": "Managing Cash Flow and Purchasing Commitments",
         "intro": "Solar and energy storage businesses may face commercial challenges when purchase commitments, inventory requirements and customer payment schedules do not align.",
-        "items": {
+        "steps": {
           "item1": {
             "title": "Balancing Inventory and Demand",
             "description": "Distributors need to evaluate purchasing quantities against sales forecasts, inventory levels and expected customer demand."
@@ -5107,13 +5106,14 @@
             "description": "Where financing options are available, buyers should understand the eligibility criteria, fees, repayment terms and approval requirements before entering into a financing arrangement."
           }
         },
-        "closing": ""
+        "ctaLabel": "Discuss your procurement needs",
+        "ctaHref": "/contact"
       },
       "support": {
         "eyebrow": "Support model",
-        "heading": "Coordinating Procurement Requirements with CNX",
+        "heading": "Coordinating Procurement\nRequirements with CNX",
         "intro": "CNX supports PV and BESS buyers by helping clarify product specifications, order quantities, sourcing options and delivery requirements. This provides a clearer basis for commercial discussions and any applicable financing assessment.",
-        "image": "/images/client/why-choose/global-logistics.webp",
+        "image": "/images/client/solutions/hub-support.webp",
         "items": {
           "reason1": {
             "title": "Product and Order Review",
@@ -5131,7 +5131,8 @@
             "title": "Documentation Preparation",
             "description": "Coordinate relevant product specifications, quotation documents and order information required for procurement review."
           }
-        }
+        },
+        "imageAlt": ""
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -5180,53 +5181,50 @@
         "description": "Source solar modules, inverters and battery storage for grid-connected projects through one procurement contact, with project-specific product review and delivery coordination."
       },
       "hero": {
-        "eyebrow": "Grid-tie Projects",
+        "eyebrow": "Grid-tie projects",
         "heading": "Source the Right Solar Equipment for Your Grid-Connected Project",
         "description": "We help EPC contractors, project developers and procurement teams source solar modules, inverters and battery storage products for grid-connected solar projects. With access to our manufacturing capabilities and selected brand partners, CNX offers flexible sourcing options and project-focused procurement coordination.",
         "image": "/images/client/projects/grid-tie-hero-hd.webp",
         "imageAlt": "Rows of solar modules at a grid-connected plant",
-        "chips": {
-          "chip1": {
-            "text": "PV Module Sourcing"
-          },
-          "chip2": {
-            "text": "Inverter & BESS Options"
-          },
-          "chip3": {
-            "text": "Project-Based Procurement"
-          }
-        },
         "primaryLabel": "Request a Project Quote",
         "primaryHref": "/contact",
         "secondaryLabel": "Explore Solar & BESS Products",
         "secondaryHref": "#equipment",
-        "note": ""
+        "listTitle": "How CNX helps",
+        "points": {
+          "point1": {
+            "text": "PV Module Sourcing"
+          },
+          "point2": {
+            "text": "Inverter & BESS Options"
+          },
+          "point3": {
+            "text": "Project-Based Procurement"
+          }
+        }
       },
       "equipment": {
         "eyebrow": "Equipment sourcing",
         "heading": "Source Solar and Storage Equipment for Your Project",
         "intro": "A grid-connected project requires more than individual products. Product specifications, inverter requirements, storage needs and delivery schedules must fit the project scope. CNX helps you review these requirements and coordinate relevant equipment sourcing through one procurement contact.",
-        "rows": {
+        "items": {
           "row1": {
-            "image": "/images/client/home/scene-utility.webp",
+            "image": "/images/client/projects/grid-equipment-1.webp",
             "imageAlt": "",
             "title": "Solar PV Modules",
-            "description": "We offer access to our manufacturing capabilities and selected module brands, helping you compare available product options against project specifications, required quantities and commercial targets.",
-            "linkHref": "/manufacturing/solar-panels"
+            "description": "We offer access to our manufacturing capabilities and selected module brands, helping you compare available product options against project specifications, required quantities and commercial targets."
           },
           "row2": {
-            "image": "/images/hero/hero-488kwh-bess.webp",
+            "image": "/images/client/projects/grid-equipment-2.webp",
             "imageAlt": "",
             "title": "Battery Energy Storage Systems (BESS)",
-            "description": "Where storage is part of the project scope, we can coordinate relevant BESS sourcing alongside PV equipment to simplify multi-category procurement.",
-            "linkHref": "/manufacturing/bess"
+            "description": "Where storage is part of the project scope, we can coordinate relevant BESS sourcing alongside PV equipment to simplify multi-category procurement."
           }
         }
       },
       "whyChoose": {
         "eyebrow": "Why choose CNX",
         "heading": "Why Choose CNX for Grid-Connected Solar Projects?",
-        "intro": "",
         "image": "/images/client/projects/grid-tie-why-choose.webp",
         "items": {
           "reason1": {
@@ -5253,29 +5251,26 @@
         "intro": "Whether you are procuring modules for a utility-scale solar farm or coordinating equipment for a commercial grid-connected installation, CNX starts with the project requirements rather than a fixed product package.",
         "items": {
           "item1": {
-            "icon": "maximize",
             "title": "Project Scale",
-            "description": "Installed capacity or target system size."
+            "description": "Installed capacity or target system size, so we can match product options to the scale of your grid-connected project."
           },
           "item2": {
-            "icon": "layers",
             "title": "Equipment Scope",
-            "description": "PV modules, inverters, BESS or other requested categories."
+            "description": "PV modules, inverters, BESS or other requested categories that need to be sourced for the project."
           },
           "item3": {
-            "icon": "file-text",
             "title": "Technical Requirements",
-            "description": "Datasheets, specifications and applicable certifications."
+            "description": "Datasheets, specifications and applicable certifications that the selected products must meet."
           },
           "item4": {
-            "icon": "clipboard-list",
             "title": "Procurement Plan",
-            "description": "Quantities, destination, target delivery date and quotation requirements."
+            "description": "Quantities, destination, target delivery date and quotation requirements for your procurement schedule."
           }
         },
-        "closing": "",
         "ctaLabel": "Discuss Your Project Requirements",
-        "ctaHref": "/contact"
+        "ctaHref": "/contact",
+        "image": "/images/client/solutions/hub-sourcing.webp",
+        "imageAlt": ""
       },
       "process": {
         "eyebrow": "Procurement process",
@@ -5299,13 +5294,12 @@
             "description": "Once terms are agreed, we coordinate the confirmed supply and delivery arrangements."
           }
         },
-        "note": "",
-        "ctaLabel": "",
+        "ctaLabel": "Request a Project Quote",
         "ctaHref": "/contact"
       },
       "faq": {
         "eyebrow": "FAQ",
-        "heading": "Grid-Connected Solar Project FAQs",
+        "heading": "Grid-Connected Solar\nProject FAQs",
         "cardCtaHref": "/contact",
         "items": {
           "q1": {
@@ -5345,111 +5339,106 @@
         "eyebrow": "Off-grid Projects",
         "heading": "Build Your Off-Grid Power Project Around the Right Equipment",
         "description": "Off-grid projects need equipment selected around actual loads, available solar resources, required autonomy and operating conditions. CNX helps project buyers source solar modules, battery storage and relevant power equipment based on their project scope, with procurement coordination from product review to delivery planning.",
-        "image": "/images/hero/hero-488kwh-bess.webp",
-        "imageAlt": "Standalone battery energy storage system",
+        "image": "/images/client/solutions/storage-snow.webp",
+        "imageAlt": "Battery storage cabinet in a snowy street",
         "primaryLabel": "Request an Off-Grid Project Quote",
         "primaryHref": "/contact",
         "secondaryLabel": "Explore BESS Products",
-        "secondaryHref": "/manufacturing/bess",
-        "note": ""
+        "secondaryHref": "/manufacturing/bess"
       },
       "applications": {
         "eyebrow": "Applications we can help you source for",
-        "heading": "Off-Grid Equipment Sourcing for Different Power Needs",
-        "intro": "From remote facilities to standalone power systems, CNX helps buyers coordinate relevant solar and storage product sourcing around the equipment requirements of each application.",
-        "rows": {
+        "heading": "Off-Grid Equipment Sourcing\nfor Different Power Needs",
+        "intro": "",
+        "items": {
           "row1": {
-            "image": "/images/home/supplyChainFinancing.webp",
+            "image": "/images/client/projects/type-2.webp",
             "imageAlt": "",
             "title": "Remote Communities & Mini-Grids",
-            "description": "We help project buyers explore PV and battery storage options for remote power applications, based on expected demand, project scale and required operating hours.",
-            "linkHref": ""
+            "description": "PV and battery storage options for remote power, based on expected demand, project scale and operating hours."
           },
           "row2": {
-            "image": "/images/home/commercialBuildings.webp",
+            "image": "/images/client/projects/offgrid-app-2.webp",
             "imageAlt": "",
-            "title": "Remote Industrial & Commercial Facilities",
-            "description": "For sites with limited grid access, we coordinate sourcing options around the requested load profile, equipment scope and operating environment.",
-            "linkHref": ""
+            "title": "Remote Industrial & Commercial Sites",
+            "description": "Sourcing options around the load profile, equipment scope and operating environment of sites with limited grid access."
           },
           "row3": {
-            "image": "/images/client/home/hero-2.webp",
+            "image": "/images/client/projects/offgrid-app-3.webp",
             "imageAlt": "",
             "title": "Telecom & Essential Remote Loads",
-            "description": "We help identify relevant solar and battery products for remote equipment sites, where storage capacity, backup duration and environmental conditions need careful consideration.",
-            "linkHref": ""
+            "description": "Solar and battery products for remote equipment sites, where backup duration and site conditions matter."
           },
           "row4": {
-            "image": "/images/home/virtualPowerPlantSolutions.webp",
+            "image": "/images/client/solutions/utility-overview-3.webp",
             "imageAlt": "",
-            "title": "Agricultural & Water-Pumping Applications",
-            "description": "We can review sourcing needs for solar-powered pumping and similar applications, using load information and operating schedules to guide product discussions.",
-            "linkHref": ""
+            "title": "Agricultural & Water Pumping",
+            "description": "Sourcing for solar-powered pumping, guided by load information and daily operating schedules."
           }
         }
       },
       "whyChoose": {
-        "eyebrow": "Why choose CNX",
-        "heading": "Why Choose CNX for Off-Grid Solar & Storage Projects?",
-        "intro": "",
-        "image": "/images/client/why-choose/hybrid-procurement.webp",
+        "eyebrow": "Why choose us",
+        "heading": "Why Choose CNX for Off-Grid\nSolar & Storage Projects",
+        "intro": "One procurement contact for PV modules, battery storage and related equipment, sized around your load requirements.",
+        "image": "/images/client/projects/offgrid-why.webp",
         "items": {
           "reason1": {
             "title": "Solar and Storage Sourcing in One Place",
-            "description": "We help you source PV modules and battery storage through one procurement contact, with relevant inverters and other equipment considered where available within the agreed supply scope."
+            "description": "We help you source PV modules and battery storage through one procurement contact, with inverters and other equipment considered within the agreed supply scope.",
+            "icon": "building"
           },
           "reason2": {
-            "title": "Product Selection Starts With Your Load Requirements",
-            "description": "We review the load profile, required operating hours, storage needs and project conditions you provide, helping narrow down product options before detailed technical confirmation."
+            "title": "Selection Starts With Your Load",
+            "description": "We review the load profile, required operating hours, storage needs and project conditions you provide, helping narrow down product options before detailed technical confirmation.",
+            "icon": "gauge"
           },
           "reason3": {
-            "title": "Flexible Options for Different Project Scales",
-            "description": "We combine available manufacturing capabilities and selected partner brands to explore product options that fit your requested quantities, specifications and commercial requirements."
+            "title": "Flexible Options for Any Project Scale",
+            "description": "We combine available manufacturing capabilities and selected partner brands to explore product options that fit your requested quantities, specifications and commercial requirements.",
+            "icon": "layers"
           },
           "reason4": {
             "title": "Practical Procurement Coordination",
-            "description": "We coordinate product datasheets, requested certifications, order quantities and delivery planning, helping your team address purchasing details before order confirmation."
+            "description": "We coordinate product datasheets, requested certifications, order quantities and delivery planning, helping your team address purchasing details before order confirmation.",
+            "icon": "handshake"
           }
-        }
+        },
+        "imageAlt": "Home with ground-mounted solar and battery storage"
       },
       "requirements": {
         "eyebrow": "What determines the right off-grid equipment?",
-        "heading": "Start With the Power Requirements, Not Just the Panel Wattage",
+        "heading": "Start With the Power Requirements,\nNot Just the Panel Wattage",
         "intro": "Choosing off-grid equipment involves more than selecting solar panel output. The load profile, peak demand, operating hours, required backup duration and local conditions all influence product selection.",
         "items": {
           "item1": {
-            "icon": "activity",
             "title": "Load Profile & Peak Demand",
             "description": "We review your estimated daily energy consumption and peak load information to help frame the product sourcing requirements."
           },
           "item2": {
-            "icon": "battery",
             "title": "Battery Capacity & Autonomy",
             "description": "We consider the requested backup duration and storage requirements when discussing suitable BESS options. Final sizing should be validated by the project’s qualified system designer."
           },
           "item3": {
-            "icon": "sun",
             "title": "Solar Resources & Operating Conditions",
             "description": "Project location, seasonal solar availability, temperature, dust, humidity and other site conditions can affect equipment selection."
           },
           "item4": {
-            "icon": "plug",
             "title": "Inverter & Equipment Compatibility",
             "description": "Voltage, power rating, charging requirements and interfaces must be checked against the intended system architecture and manufacturer documentation."
           }
         },
-        "closing": "",
-        "ctaLabel": "Discuss Your Off-Grid Equipment Requirements",
+        "ctaLabel": "Discuss Your Requirements",
         "ctaHref": "/contact"
       },
       "faq": {
         "eyebrow": "FAQ",
-        "heading": "Off-Grid Solar Project FAQs",
+        "heading": "Off-Grid Solar\nProject FAQs",
         "cardCtaHref": "/contact",
         "items": {
           "q1": {
             "question": "What equipment is needed for an off-grid solar project?",
-            "answer": "A typical project may require PV modules, battery storage, inverters or other power conversion equipment, plus system-specific protection and control components. The exact scope depends on the load, system architecture and project design."
+            "answer": "A typical project may need PV modules, battery storage, inverters or other power conversion equipment, plus protection and control parts. The exact scope depends on the load, system architecture and design."
           },
           "q2": {
             "question": "Can CNX help source both solar panels and battery storage?",
@@ -5484,13 +5473,12 @@
         "eyebrow": "Project Financing",
         "heading": "Align Project Funding Needs With Your Solar & BESS Procurement Plan",
         "description": "Financing and equipment procurement need to move together. CNX works with project developers, EPC contractors and commercial buyers to clarify equipment requirements, procurement scope and relevant commercial arrangements. Where applicable financing or credit programs are available, eligibility and terms are subject to the relevant provider’s assessment and approval.",
-        "image": "/images/news/news-tariff-outlook.webp",
+        "image": "/images/client/projects/financing-hero.webp",
         "imageAlt": "Solar modules at dusk",
         "primaryLabel": "Discuss Your Project Requirements",
         "primaryHref": "/contact",
         "secondaryLabel": "Explore Solar & BESS Products",
-        "secondaryHref": "/manufacturing/solar-panels",
-        "note": ""
+        "secondaryHref": "/manufacturing/solar-panels"
       },
       "lifecycle": {
         "eyebrow": "Financing needs across the project lifecycle",
@@ -5512,14 +5500,12 @@
             "title": "Commercial Terms & Funding Coordination",
             "description": "We clarify applicable payment, delivery and contractual requirements within our supply scope. Any external financing or credit arrangement must be separately assessed and approved by the relevant provider."
           }
-        },
-        "closing": ""
+        }
       },
       "whyChoose": {
         "eyebrow": "Why choose CNX",
         "heading": "Why Work With CNX on Solar Project Procurement?",
-        "intro": "",
-        "image": "/images/client/why-choose/epc-financing.webp",
+        "image": "/images/client/projects/financing-why.webp",
         "items": {
           "reason1": {
             "title": "Connect Funding Discussions With Real Equipment Requirements",
@@ -5543,7 +5529,7 @@
         "eyebrow": "How CNX supports the procurement process",
         "heading": "From Project Scope to Procurement Planning",
         "intro": "",
-        "steps": {
+        "items": {
           "step1": {
             "title": "Understand Your Project",
             "description": "We review the project type, estimated capacity, location, equipment requirements and target schedule."
@@ -5560,10 +5546,7 @@
             "title": "Confirm the Agreed Supply Plan",
             "description": "Once product availability, commercial terms and any required approvals are confirmed, we coordinate the agreed procurement and delivery arrangements."
           }
-        },
-        "note": "",
-        "ctaLabel": "",
-        "ctaHref": "/contact"
+        }
       },
       "checklist": {
         "eyebrow": "What we need to understand your project",
@@ -5595,7 +5578,7 @@
       },
       "faq": {
         "eyebrow": "FAQ",
-        "heading": "Solar & Renewable Energy Project Financing FAQs",
+        "heading": "Solar & Renewable Energy\nProject Financing FAQs",
         "cardCtaHref": "/contact",
         "items": {
           "q1": {

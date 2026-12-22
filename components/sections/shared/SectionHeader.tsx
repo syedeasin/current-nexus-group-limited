@@ -45,7 +45,7 @@ export default function SectionHeader({ eyebrow, heading, intro, dark = false, c
         <Reveal as="div" delay={cascade(2)} className={cn(centered && "flex w-full flex-col items-center", introClassName)}>
           {/* TopHeavyText takes plain text only; copy with bold words wraps on its own. */}
           {centered && !intro.includes("**") ? (
-            <TopHeavyText className={cn(BODY_TEXT, "text-neutral-3")}>{intro}</TopHeavyText>
+            <TopHeavyText className={cn(BODY_TEXT, dark ? "text-neutral-8" : "text-neutral-3")}>{intro}</TopHeavyText>
           ) : (
             <RichText text={intro} className={dark ? "text-neutral-8" : undefined} />
           )}

@@ -14,22 +14,7 @@
 export type DetailGroup = "SOLUTIONS" | "RENEWABLE_PROJECTS";
 
 export type BlockKind =
-  | "hero"
-  | "rows"
-  | "imageCards"
-  | "products"
-  | "list"
-  | "features"
-  | "steps"
-  | "checklist"
-  | "cases"
-  | "faq"
   | "cta"
-  | "routes"
-  | "comparison"
-  | "buyers"
-  | "caseExample"
-  | "trust"
   | "inquiry"
   | "sectionNav"
   // BC / HJT / TOPCon pages (Figma Template B)
@@ -56,7 +41,30 @@ export type BlockKind =
   | "textPhoto"
   | "checkCards"
   | "processTabs"
-  | "markets";
+  | "markets"
+  // Solutions & Projects pages (Figma 08)
+  | "splitHeroDark"
+  | "splitHeroGlass"
+  | "photoHero"
+  | "imageCards"
+  | "productGrid"
+  | "productsOpen"
+  | "productsBoxed"
+  | "productsBoxedSplit"
+  | "cardTimeline"
+  | "whyDark"
+  | "photoCards"
+  | "photoCardsDark"
+  | "projectTabs"
+  | "projectRows"
+  | "projectInquiry"
+  | "numberCards"
+  | "numberCardsLeft"
+  | "iconListSplit"
+  | "photoCardsBand"
+  | "checklistCard"
+  | "sideFaq"
+  | "sideFaqDetailed";
 
 export interface BlockSectionDef {
   /** Message key under the page, also the section's anchor id (#inquiry). */
@@ -65,6 +73,8 @@ export interface BlockSectionDef {
   /** Name in the dashboard editor. */
   label: string;
   description?: string;
+  /** Fixed background (Figma 08 sets each section's); otherwise white and grey alternate. */
+  tone?: "white" | "muted";
 }
 
 export interface BlockPageDef {
@@ -86,10 +96,7 @@ export interface BlockPageDef {
   sections: BlockSectionDef[];
 }
 
-const HERO: BlockSectionDef = { id: "hero", kind: "hero", label: "Banner" };
-const FAQ: BlockSectionDef = { id: "faq", kind: "faq", label: "FAQ" };
 const CTA: BlockSectionDef = { id: "cta", kind: "cta", label: "Bottom call to action" };
-const WHY: BlockSectionDef = { id: "whyChoose", kind: "features", label: "Why choose CNX" };
 
 /* Solar Panels product pages (client revision 1201, "products pages - solar
    panel"): banner, in-page menu, formats or programme options, technology,
@@ -217,6 +224,12 @@ const SOLAR_PANEL_PAGES: BlockPageDef[] = [
   },
 ];
 
+const HERO_HELP = "Words between **two stars** are shown bold. “Points” is the numbered list on the right of the banner.";
+const CASES_HELP = "The tabs are your newest published Case Studies posts (Dashboard → News → Posts); “Match words” puts matching posts first.";
+const DARK_HERO = (label = "Banner"): BlockSectionDef => ({ id: "hero", kind: "splitHeroDark", label, description: HERO_HELP });
+const WHY_DARK: BlockSectionDef = { id: "whyChoose", kind: "whyDark", label: "Why choose CNX", description: "The first reason is open; the photo stays beside the list." };
+const SIDE_FAQ: BlockSectionDef = { id: "faq", kind: "sideFaq", label: "FAQ", description: "The inquiry card beside the questions comes from Homepage → FAQ." };
+
 export const BLOCK_PAGES: BlockPageDef[] = [
   ...SOLAR_PANEL_PAGES,
   {
@@ -224,15 +237,15 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     label: "Solutions (overview)",
     group: "Solutions & Projects",
     href: "/solutions-projects/solutions",
-    description: "The page that opens from Solutions & Projects → Solutions. The project cards are your published Case Studies posts.",
+    description: "The page that opens from Solutions & Projects → Solutions. The project tabs are your published Case Studies posts.",
     sections: [
-      HERO,
-      { id: "solutions", kind: "imageCards", label: "Choose your solution" },
-      { id: "support", kind: "list", label: "How CNX supports your project (4 icon cards)" },
-      { id: "sourcing", kind: "features", label: "From product selection to supply coordination" },
-      { id: "cases", kind: "cases", label: "Project examples", description: "Shows the newest published Case Studies posts (Dashboard → News → Posts)." },
-      { id: "process", kind: "steps", label: "Sourcing process" },
-      FAQ,
+      { id: "hero", kind: "serviceHero", label: "Banner", description: BOLD_HELP },
+      { id: "solutions", kind: "imageCards", label: "Choose your solution", tone: "muted", description: "More than four cards scroll with arrows." },
+      { id: "support", kind: "options", label: "Solutions built around your project requirements", tone: "white" },
+      { id: "sourcing", kind: "photoCards", label: "From product selection to supply coordination", tone: "muted" },
+      { id: "cases", kind: "projectTabs", label: "Project examples", tone: "white", description: CASES_HELP },
+      { id: "process", kind: "timeline", label: "Sourcing process", tone: "muted" },
+      CENTERED_FAQ,
       CTA,
     ],
   },
@@ -241,20 +254,21 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     label: "Renewable Projects (overview)",
     group: "Solutions & Projects",
     href: "/solutions-projects/renewable-projects",
-    description: "The page that opens from Solutions & Projects → Renewable Projects. The project cards are your published Case Studies posts.",
+    description: "The page that opens from Solutions & Projects → Renewable Projects. The project rows are your published Case Studies posts.",
     sections: [
-      HERO,
-      { id: "types", kind: "imageCards", label: "Explore projects by type" },
-      { id: "considerations", kind: "list", label: "Different projects, different requirements" },
-      { id: "support", kind: "features", label: "PV & BESS sourcing for projects" },
-      { id: "cases", kind: "cases", label: "Selected projects", description: "Shows the newest published Case Studies posts (Dashboard → News → Posts)." },
+      { id: "hero", kind: "splitHeroGlass", label: "Banner", description: HERO_HELP },
+      { id: "types", kind: "imageCards", label: "Explore projects by type", tone: "muted" },
+      { id: "considerations", kind: "cardTimeline", label: "Different projects, different requirements", tone: "muted" },
+      { id: "support", kind: "photoCards", label: "PV & BESS sourcing for projects", tone: "white" },
+      { id: "cases", kind: "projectRows", label: "Selected projects", tone: "muted", description: "Your newest published Case Studies posts (Dashboard → News → Posts)." },
       {
         id: "inquiry",
-        kind: "inquiry",
+        kind: "projectInquiry",
         label: "How to start your project inquiry (checklist + form)",
-        description: "The checklist sits beside a short project form. Requests arrive in Dashboard → Inquiries.",
+        tone: "muted",
+        description: "The checklist card sits beside a short project form. Requests arrive in Dashboard → Inquiries.",
       },
-      FAQ,
+      CENTERED_FAQ,
       CTA,
     ],
   },
@@ -266,12 +280,12 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Solutions → Residential. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "SOLUTIONS", slugWords: ["residential"] },
     sections: [
-      HERO,
-      { id: "overview", kind: "rows", label: "Solar & battery storage for homes" },
-      { id: "products", kind: "products", label: "Product entry points" },
-      { id: "challenges", kind: "list", label: "Procurement challenges" },
-      WHY,
-      FAQ,
+      { id: "hero", kind: "serviceHero", label: "Banner", description: BOLD_HELP },
+      { id: "overview", kind: "options", label: "Solar & battery storage for homes", tone: "muted" },
+      { id: "products", kind: "productsOpen", label: "Residential solar products", tone: "white" },
+      { id: "challenges", kind: "options", label: "Procurement challenges", tone: "white" },
+      { id: "whyChoose", kind: "photoCards", label: "Why choose CNX", tone: "muted" },
+      CENTERED_FAQ,
       CTA,
     ],
   },
@@ -283,13 +297,13 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Solutions → C&I. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "SOLUTIONS", slugWords: ["commercial", "ci", "c-i"] },
     sections: [
-      HERO,
-      { id: "overview", kind: "rows", label: "Solar & storage for C&I facilities" },
-      { id: "products", kind: "products", label: "Product entry points" },
-      { id: "challenges", kind: "list", label: "Procurement challenges" },
-      WHY,
-      { id: "applications", kind: "cases", label: "Project applications", description: "Project facets plus your newest published Case Studies posts." },
-      FAQ,
+      DARK_HERO(),
+      { id: "overview", kind: "imageCards", label: "Solar & storage for C&I facilities", tone: "muted" },
+      { id: "products", kind: "productGrid", label: "PV & BESS products", description: "“Specs” is the grey line above the title." },
+      { id: "challenges", kind: "cardTimeline", label: "Procurement challenges", tone: "white" },
+      WHY_DARK,
+      { id: "applications", kind: "projectTabs", label: "Project applications", tone: "white", description: CASES_HELP },
+      CENTERED_FAQ,
       CTA,
     ],
   },
@@ -301,13 +315,13 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Solutions → Utilities. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "SOLUTIONS", slugWords: ["utilities", "utility"] },
     sections: [
-      HERO,
-      { id: "overview", kind: "rows", label: "Module sourcing for utility projects" },
-      { id: "products", kind: "products", label: "Solar modules and related products" },
-      { id: "requirements", kind: "list", label: "Procurement requirements" },
-      WHY,
-      { id: "projects", kind: "cases", label: "Project examples", description: "Shows the newest published Case Studies posts." },
-      FAQ,
+      DARK_HERO(),
+      { id: "overview", kind: "imageCards", label: "Module sourcing for utility projects", tone: "muted" },
+      { id: "products", kind: "productsBoxed", label: "Solar modules and related products", tone: "muted" },
+      { id: "requirements", kind: "cardTimeline", label: "Procurement requirements", tone: "muted" },
+      WHY_DARK,
+      { id: "projects", kind: "projectTabs", label: "Project examples", tone: "white", description: CASES_HELP },
+      CENTERED_FAQ,
       CTA,
     ],
   },
@@ -319,14 +333,14 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Solutions → Virtual Power Plant. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "SOLUTIONS", slugWords: ["virtual", "vpp"] },
     sections: [
-      HERO,
-      { id: "overview", kind: "list", label: "Application overview" },
-      { id: "products", kind: "products", label: "PV & BESS products" },
-      { id: "scenarios", kind: "imageCards", label: "Application scenarios" },
-      { id: "considerations", kind: "list", label: "Key considerations" },
-      WHY,
-      { id: "process", kind: "steps", label: "Procurement process" },
-      FAQ,
+      DARK_HERO(),
+      { id: "overview", kind: "imageCards", label: "Application overview", tone: "muted" },
+      { id: "products", kind: "productsBoxedSplit", label: "PV & BESS products", tone: "muted" },
+      { id: "scenarios", kind: "projectTabs", label: "Application scenarios", tone: "white", description: "One tab per scenario; the button is shared." },
+      { id: "considerations", kind: "cardTimeline", label: "Key considerations", tone: "muted" },
+      WHY_DARK,
+      { id: "process", kind: "processTabs", label: "Procurement process", tone: "white", description: "Tabs on desktop, one card per step on phones and tablets." },
+      CENTERED_FAQ,
       CTA,
     ],
   },
@@ -338,12 +352,12 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Solutions → Supply Chain Financing. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "SOLUTIONS", slugWords: ["supply"] },
     sections: [
-      HERO,
-      { id: "context", kind: "list", label: "Business context" },
-      { id: "scope", kind: "imageCards", label: "Procurement scope" },
-      { id: "challenges", kind: "list", label: "Commercial challenges" },
-      { id: "support", kind: "features", label: "Support model" },
-      FAQ,
+      { id: "hero", kind: "serviceHero", label: "Banner", description: BOLD_HELP },
+      { id: "context", kind: "options", label: "Understanding financing needs", tone: "muted" },
+      { id: "scope", kind: "imageCards", label: "Procurement requirements", tone: "white" },
+      { id: "challenges", kind: "timeline", label: "Commercial challenges", tone: "white" },
+      { id: "support", kind: "photoCardsDark", label: "Coordinating procurement with CNX" },
+      CENTERED_FAQ,
       CTA,
     ],
   },
@@ -355,12 +369,12 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Renewable Projects → Grid-tie. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "RENEWABLE_PROJECTS", slugWords: ["grid", "gridtie", "grid-tie", "grid-tied"] },
     sections: [
-      HERO,
-      { id: "equipment", kind: "rows", label: "Equipment sourcing" },
-      WHY,
-      { id: "requirements", kind: "list", label: "Built around your project requirements" },
-      { id: "process", kind: "steps", label: "Procurement process" },
-      FAQ,
+      { id: "hero", kind: "splitHeroGlass", label: "Banner", description: HERO_HELP },
+      { id: "equipment", kind: "imageCards", label: "Equipment sourcing", tone: "muted" },
+      WHY_DARK,
+      { id: "requirements", kind: "photoCards", label: "Built around your project requirements", tone: "muted" },
+      { id: "process", kind: "timeline", label: "Procurement process", tone: "muted" },
+      SIDE_FAQ,
       CTA,
     ],
   },
@@ -372,11 +386,11 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Renewable Projects → Off-grid. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "RENEWABLE_PROJECTS", slugWords: ["offgrid", "off"] },
     sections: [
-      HERO,
-      { id: "applications", kind: "rows", label: "Applications" },
-      WHY,
-      { id: "requirements", kind: "list", label: "What determines the right equipment" },
-      FAQ,
+      { id: "hero", kind: "photoHero", label: "Banner", description: BOLD_HELP },
+      { id: "applications", kind: "imageCards", label: "Applications", tone: "muted" },
+      { ...WHY_DARK, description: "Each reason's icon is picked from the icon list; the photo stays beside the list." },
+      { id: "requirements", kind: "numberCards", label: "What determines the right equipment", tone: "white" },
+      SIDE_FAQ,
       CTA,
     ],
   },
@@ -388,12 +402,12 @@ export const BLOCK_PAGES: BlockPageDef[] = [
     description: "Renewable Projects → Project Financing. Draft / Published, menu label and SEO address stay in Dashboard → Solutions & Projects.",
     detail: { group: "RENEWABLE_PROJECTS", slugWords: ["project", "financing"] },
     sections: [
-      HERO,
-      { id: "lifecycle", kind: "list", label: "Financing needs across the project lifecycle" },
-      WHY,
-      { id: "process", kind: "steps", label: "Procurement process" },
-      { id: "checklist", kind: "checklist", label: "What we need to understand your project" },
-      FAQ,
+      { id: "hero", kind: "photoHero", label: "Banner", description: BOLD_HELP },
+      { id: "lifecycle", kind: "iconListSplit", label: "Financing needs across the project lifecycle", tone: "white" },
+      { id: "whyChoose", kind: "photoCardsBand", label: "Why work with CNX" },
+      { id: "process", kind: "numberCardsLeft", label: "From project scope to procurement planning", tone: "white" },
+      { id: "checklist", kind: "checklistCard", label: "What we need to understand your project", tone: "muted" },
+      { ...SIDE_FAQ, kind: "sideFaqDetailed" },
       CTA,
     ],
   },
@@ -416,5 +430,5 @@ export function blockPageForSlug(group: DetailGroup, slug: string): BlockPageDef
 
 /** Block pages with a form section, and that section's id — the only forms the public inquiry action accepts. */
 export function inquirySection(key: string): BlockSectionDef | undefined {
-  return getBlockPage(key)?.sections.find((section) => section.kind === "inquiry");
+  return getBlockPage(key)?.sections.find((section) => section.kind === "inquiry" || section.kind === "projectInquiry");
 }

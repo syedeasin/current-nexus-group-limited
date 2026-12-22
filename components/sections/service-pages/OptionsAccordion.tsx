@@ -7,7 +7,7 @@ import SectionHeader, { SECTION_GAP, SECTION_PADDING_TIGHT_TOP } from "@/compone
 import PhotoStack from "@/components/sections/technology/PhotoStack";
 import { readAccordionItems } from "@/components/sections/technology/Technology";
 import TechnologyAccordion from "@/components/sections/technology/TechnologyAccordion";
-import type { BlockProps } from "@/components/sections/blocks/ContentBlocks";
+import type { BlockProps } from "@/components/sections/blocks/types";
 import { sectionBg, SectionButton } from "@/components/sections/service-pages/shared";
 import { cascade } from "@/lib/motion/timing";
 import { str } from "@/lib/page-content/read";
