@@ -188,8 +188,11 @@ function wrapWord(
       key={`word-${index}`}
       // The mask. `clip` rather than `hidden` so the span can never become a
       // scroll container, and the vertical padding/negative margin pair gives
-      // descenders (g, y, p) room without moving the baseline.
-      className="inline-flex overflow-clip py-[0.14em] my-[-0.14em] align-bottom"
+      // descenders (g, y, p) room without moving the baseline. Only the
+      // vertical axis is clipped: words rise, they never slide sideways, and
+      // display type with negative tracking draws its last letter past the
+      // box's right edge ("Support" lost the arm of its t).
+      className="inline-flex overflow-x-visible overflow-y-clip py-[0.14em] my-[-0.14em] align-bottom"
     >
       <span
         // `will-change` only while the word still has somewhere to go. A
