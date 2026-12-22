@@ -48,9 +48,9 @@ export default function DownloadsPagination({
           href={pageHref(basePath, params, currentPage - 1)}
           scroll={false}
           aria-label={labels.previous}
-          className={cn(cellStyles, "text-neutral-1 hover:bg-neutral-11")}
+          className={cn(cellStyles, "border border-[#dde1f0] bg-white text-neutral-1 hover:border-neutral-6")}
         >
-          <ChevronLeft size={24} aria-hidden="true" />
+          <ChevronLeft size={18} aria-hidden="true" />
         </Link>
       ) : (
         <button
@@ -58,13 +58,13 @@ export default function DownloadsPagination({
           disabled
           aria-disabled="true"
           aria-label={labels.previous}
-          className={cn(cellStyles, "text-neutral-1 opacity-40")}
+          className={cn(cellStyles, "border border-[#dde1f0] bg-white text-neutral-1 opacity-40")}
         >
-          <ChevronLeft size={24} aria-hidden="true" />
+          <ChevronLeft size={18} aria-hidden="true" />
         </button>
       )}
 
-      <ul className="flex items-center">
+      <ul className="flex items-center gap-8">
         {pages.map((page) => {
           const isCurrent = page === currentPage;
           return (
@@ -77,7 +77,7 @@ export default function DownloadsPagination({
                 className={cn(
                   cellStyles,
                   "text-p3 font-medium",
-                  isCurrent ? "text-secondary" : "text-neutral-5 hover:text-neutral-1"
+                  isCurrent ? "bg-primary text-white" : "text-neutral-1 hover:bg-white"
                 )}
               >
                 {page}
@@ -94,7 +94,7 @@ export default function DownloadsPagination({
           aria-label={labels.next}
           className={cn(cellStyles, "text-neutral-1 hover:bg-neutral-11")}
         >
-          <ChevronRight size={24} aria-hidden="true" />
+          <ChevronRight size={18} aria-hidden="true" />
         </Link>
       ) : (
         <button
@@ -104,7 +104,7 @@ export default function DownloadsPagination({
           aria-label={labels.next}
           className={cn(cellStyles, "text-neutral-1 opacity-40")}
         >
-          <ChevronRight size={24} aria-hidden="true" />
+          <ChevronRight size={18} aria-hidden="true" />
         </button>
       )}
     </nav>

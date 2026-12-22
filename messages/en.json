@@ -892,8 +892,8 @@
         "description": "Access datasheets, brochures, certifications, installation guides, and other technical documents to support product selection, system design, and project implementation."
       },
       "banner": {
-        "eyebrow": "DOWNLOADS",
-        "heading": "Technical resource",
+        "eyebrow": "Service · Downloads",
+        "heading": "Technical resources",
         "description": "Access datasheets, brochures, certifications, installation guides, and other technical documents to support product selection, system design, and project implementation.",
         "image": "/images/client/service/banner.webp"
       },
@@ -5612,6 +5612,87 @@
         "secondaryHref": "",
         "image": "/images/client/cta/cta-3.webp"
       }
+    }
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "heading": "Connection lost",
+    "body": "The page you’re looking for may have moved or no longer exists. Head back to the homepage or contact our team.",
+    "home": "Back to homepage",
+    "contact": "Contact our team",
+    "tips": {
+      "address": {
+        "title": "Check the address",
+        "body": "Double-check the URL spelling."
+      },
+      "menu": {
+        "title": "Browse the menu",
+        "body": "Find products in the menu above."
+      },
+      "team": {
+        "title": "Ask our team",
+        "body": "Write to"
+      }
+    }
+  },
+  "search": {
+    "metaTitle": "Search",
+    "metaDescription": "Search CNX Energy products, technologies, solutions, projects, news and downloads.",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "heading": "Search",
+    "inputLabel": "Search the site",
+    "placeholder": "Search products, solutions, news…",
+    "clear": "Clear search",
+    "submit": "Search",
+    "resultsLabel": "Search results",
+    "filters": "Filters",
+    "clearAll": "Clear all",
+    "contentType": "Content type",
+    "market": "Market",
+    "date": "Date",
+    "apply": "Apply filters",
+    "sortBy": "Sort by",
+    "activeFilters": "Active filters",
+    "removeFilter": "Remove filter: {label}",
+    "showing": "Showing {from}–{to} of {total} results for <b>“{query}”</b>",
+    "none": "No results for <b>“{query}”</b>",
+    "prompt": "Type a product, technology or topic above to search the site.",
+    "emptyTitle": "Nothing matches your search",
+    "emptyBody": "Try fewer or different words, check the spelling, or clear the filters.",
+    "pagination": "Search results pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "goToPage": "Page {page}",
+    "types": {
+      "product": "Products",
+      "technology": "Technology",
+      "solution": "Solutions",
+      "news": "News",
+      "project": "Projects",
+      "download": "Downloads"
+    },
+    "singular": {
+      "product": "Product",
+      "technology": "Technology",
+      "solution": "Solution",
+      "news": "News",
+      "project": "Project",
+      "download": "Download"
+    },
+    "markets": {
+      "utility": "Utility-scale",
+      "commercial": "Commercial & industrial",
+      "residential": "Residential"
+    },
+    "dates": {
+      "any": "Any time",
+      "month": "Past month",
+      "year": "Past year"
+    },
+    "sorts": {
+      "relevant": "Most relevant",
+      "newest": "Newest"
     }
   }
 }

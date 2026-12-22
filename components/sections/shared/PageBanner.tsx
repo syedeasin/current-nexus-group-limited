@@ -38,6 +38,8 @@ interface PageBannerProps {
    * pages are taller and centre their text instead, so they pass their own.
    */
   containerClassName?: string;
+  /** "plain" draws the eyebrow as a lavender caption with no dot (Figma Service · Downloads). */
+  eyebrowVariant?: "dot" | "plain";
 }
 
 export default function PageBanner({
@@ -49,6 +51,7 @@ export default function PageBanner({
   descriptionClassName,
   descriptionTopHeavy = false,
   containerClassName = "h-400 justify-end py-64 md:h-460 xl:h-548 xl:pt-140 xl:pb-120",
+  eyebrowVariant = "dot",
 }: PageBannerProps) {
   return (
     <section
@@ -85,7 +88,11 @@ export default function PageBanner({
       <Container className={cn("relative z-10 flex flex-col", containerClassName)}>
         <div className={cn("flex flex-col gap-12", textMaxWidthClassName)}>
           <Reveal as="div" delay={0}>
-            <DotEyebrow label={eyebrowLabel} size="md" tone="dark" />
+            {eyebrowVariant === "plain" ? (
+              <p className="text-[14px] font-medium uppercase leading-[20px] tracking-[0.08em] text-[#b9bff2]">{eyebrowLabel}</p>
+            ) : (
+              <DotEyebrow label={eyebrowLabel} size="md" tone="dark" />
+            )}
           </Reveal>
           {/* Figma node 4028:10446 keeps the heading and its paragraph 16px apart
               inside the 12px eyebrow gap, so they group as one block. */}

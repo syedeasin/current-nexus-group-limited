@@ -40,8 +40,8 @@ export default function DesktopNav({ items, isTransparent, pathname, openKey, on
                   className={cn(
                     "flex items-center whitespace-nowrap text-p3 transition-colors",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2",
-                    isTransparent ? "text-white hover:text-secondary" : "text-neutral-1 hover:text-secondary",
-                    isRouteActive && "font-medium text-secondary"
+                    isTransparent ? "text-white hover:text-secondary" : "text-neutral-1 hover:text-[#8c6a2a]",
+                    isRouteActive && (isTransparent ? "font-medium text-secondary" : "font-medium text-[#8c6a2a]")
                   )}
                 >
                   {t(item.labelKey)}
@@ -62,8 +62,8 @@ export default function DesktopNav({ items, isTransparent, pathname, openKey, on
                 className={cn(
                   "flex items-center gap-4 whitespace-nowrap text-p3 transition-colors",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2",
-                  isTransparent ? "text-white hover:text-secondary" : "text-neutral-1 hover:text-secondary",
-                  active && "font-medium text-secondary"
+                  isTransparent ? "text-white hover:text-secondary" : "text-neutral-1 hover:text-[#8c6a2a]",
+                  active && (isTransparent ? "font-medium text-secondary" : "font-medium text-[#8c6a2a]")
                 )}
               >
                 <span className="whitespace-nowrap">{t(item.labelKey)}</span>

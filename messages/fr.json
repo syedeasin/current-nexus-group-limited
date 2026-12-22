@@ -893,7 +893,7 @@
         "description": "Accédez aux fiches techniques, brochures, certifications, guides d’installation et autres documents techniques pour faciliter le choix des produits, la conception des systèmes et la réalisation des projets."
       },
       "banner": {
-        "eyebrow": "TÉLÉCHARGEMENTS",
+        "eyebrow": "Service · Téléchargements",
         "heading": "Ressources techniques",
         "description": "Accédez aux fiches techniques, brochures, certifications, guides d’installation et autres documents techniques pour faciliter le choix des produits, la conception des systèmes et la réalisation des projets.",
         "image": "/images/client/service/banner.webp"
@@ -5613,6 +5613,87 @@
         "secondaryHref": "",
         "image": "/images/client/cta/cta-3.webp"
       }
+    }
+  },
+  "notFound": {
+    "metaTitle": "Page introuvable",
+    "heading": "Connexion perdue",
+    "body": "La page que vous cherchez a peut-être été déplacée ou n’existe plus. Revenez à l’accueil ou contactez notre équipe.",
+    "home": "Retour à l’accueil",
+    "contact": "Contacter notre équipe",
+    "tips": {
+      "address": {
+        "title": "Vérifiez l’adresse",
+        "body": "Contrôlez l’orthographe de l’URL."
+      },
+      "menu": {
+        "title": "Parcourez le menu",
+        "body": "Trouvez nos produits dans le menu ci-dessus."
+      },
+      "team": {
+        "title": "Écrivez-nous",
+        "body": "Écrivez à"
+      }
+    }
+  },
+  "search": {
+    "metaTitle": "Recherche",
+    "metaDescription": "Recherchez les produits, technologies, solutions, projets, actualités et téléchargements CNX Energy.",
+    "breadcrumb": "Fil d’Ariane",
+    "home": "Accueil",
+    "heading": "Recherche",
+    "inputLabel": "Rechercher sur le site",
+    "placeholder": "Produits, solutions, actualités…",
+    "clear": "Effacer la recherche",
+    "submit": "Rechercher",
+    "resultsLabel": "Résultats de recherche",
+    "filters": "Filtres",
+    "clearAll": "Tout effacer",
+    "contentType": "Type de contenu",
+    "market": "Marché",
+    "date": "Date",
+    "apply": "Appliquer les filtres",
+    "sortBy": "Trier par",
+    "activeFilters": "Filtres actifs",
+    "removeFilter": "Retirer le filtre : {label}",
+    "showing": "Résultats {from}–{to} sur {total} pour <b>« {query} »</b>",
+    "none": "Aucun résultat pour <b>« {query} »</b>",
+    "prompt": "Saisissez un produit, une technologie ou un sujet pour lancer la recherche.",
+    "emptyTitle": "Aucun résultat ne correspond",
+    "emptyBody": "Essayez d’autres mots, vérifiez l’orthographe ou effacez les filtres.",
+    "pagination": "Pages de résultats",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "goToPage": "Page {page}",
+    "types": {
+      "product": "Produits",
+      "technology": "Technologie",
+      "solution": "Solutions",
+      "news": "Actualités",
+      "project": "Projets",
+      "download": "Téléchargements"
+    },
+    "singular": {
+      "product": "Produit",
+      "technology": "Technologie",
+      "solution": "Solution",
+      "news": "Actualité",
+      "project": "Projet",
+      "download": "Téléchargement"
+    },
+    "markets": {
+      "utility": "Grande échelle",
+      "commercial": "Commercial et industriel",
+      "residential": "Résidentiel"
+    },
+    "dates": {
+      "any": "Toutes les dates",
+      "month": "Dernier mois",
+      "year": "Dernière année"
+    },
+    "sorts": {
+      "relevant": "Pertinence",
+      "newest": "Plus récents"
     }
   }
 }

@@ -45,7 +45,7 @@ export default function DownloadsSearch({
       role="search"
       onSubmit={handleSubmit}
       className={cn(
-        "flex w-full items-center gap-8 rounded-full border-[1.5px] border-neutral-10 bg-white py-18 pl-24 pr-18",
+        "flex h-48 w-full items-center gap-10 rounded-full border border-[#dde1f0] bg-white px-16",
         "focus-within:border-secondary transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] motion-reduce:transition-none",
         className
       )}

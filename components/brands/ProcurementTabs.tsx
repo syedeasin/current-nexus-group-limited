@@ -62,7 +62,7 @@ export default function ProcurementTabs({ steps, label }: { steps: BrandTextItem
                 selected ? "rounded-16 border-transparent bg-neutral-2" : "border-white/16 last:border-transparent hover:bg-white/5"
               )}
             >
-              <span aria-hidden="true" className={cn("w-40 shrink-0 text-h5 font-semibold tabular-nums", selected ? "text-secondary" : "text-neutral-5")}>
+              <span aria-hidden="true" className={cn("w-40 shrink-0 text-h5 font-semibold tabular-nums", selected ? "text-secondary" : "text-neutral-7")}>
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="flex min-w-0 flex-col gap-8">

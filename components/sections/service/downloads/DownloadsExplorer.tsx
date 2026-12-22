@@ -11,7 +11,6 @@ import DownloadsSearch from "./DownloadsSearch";
 import DownloadsSidebar from "./DownloadsSidebar";
 import FilterDrawer from "./FilterDrawer";
 import ResultsHeader from "./ResultsHeader";
-import SidebarRail from "./SidebarRail";
 import SortSelect from "./SortSelect";
 import type { DownloadsLabels } from "./labels";
 
@@ -53,13 +52,13 @@ export default function DownloadsExplorer({
   const hasResults = result.items.length > 0;
 
   return (
-    <section className={cn("bg-surface-2", className)}>
+    <section className={cn("bg-surface-1", className)}>
       <Container>
         {/* No `gap` on the row: Figma puts 32px between the sidebar and the
             track and none between the track and the results, whose own 48px
             left padding carries the rest. */}
-        <div className="flex flex-col py-48 md:py-64 lg:flex-row lg:py-80">
-          <Reveal delay={HEADING_DELAY_MS} className="hidden w-344 shrink-0 lg:block">
+        <div className="flex flex-col gap-24 py-48 md:py-64 lg:flex-row lg:items-start lg:gap-32 lg:pt-80 lg:pb-120 xl:gap-48">
+          <Reveal delay={HEADING_DELAY_MS} className="hidden w-300 shrink-0 lg:block xl:w-320">
             <DownloadsSidebar
               groups={groups}
               params={params}
@@ -68,9 +67,7 @@ export default function DownloadsExplorer({
             />
           </Reveal>
 
-          <SidebarRail className="ml-32 hidden lg:block" />
-
-          <div className="flex min-w-0 flex-1 flex-col gap-24 lg:pl-48">
+          <div className="flex min-w-0 flex-1 flex-col gap-20">
             <Reveal delay={EYEBROW_DELAY_MS} className="flex flex-col gap-16 lg:hidden">
               <DownloadsSearch params={params} basePath={basePath} labels={labels} />
               <div className="flex flex-wrap items-center justify-between gap-12">

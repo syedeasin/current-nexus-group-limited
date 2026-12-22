@@ -80,14 +80,14 @@ export default function FilterPanel({
   }
 
   return (
-    <form onSubmit={handleApply} className={cn("flex flex-col gap-40", className)}>
-      <div className="flex flex-col gap-24">
+    <form onSubmit={handleApply} className={cn("flex flex-col gap-24", className)}>
+      <div className="flex flex-col gap-20">
         <div className="flex items-center justify-between gap-16">
           <h2 className="text-h5 font-semibold text-neutral-1">{labels.filterHeading}</h2>
           <button
             type="button"
             onClick={handleClearAll}
-            className="rounded-4 text-p4 font-medium text-neutral-1 underline underline-offset-2 transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] hover:text-neutral-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary motion-reduce:transition-none"
+            className="rounded-4 text-p4 font-semibold text-primary underline underline-offset-2 transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] hover:text-neutral-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary motion-reduce:transition-none"
           >
             {labels.clearAll}
           </button>
@@ -105,8 +105,8 @@ export default function FilterPanel({
               <fieldset
                 key={group.id}
                 className={cn(
-                  "min-w-0 border-b-[1.5px] border-neutral-10 py-24",
-                  index === 0 && "border-t-[1.5px]"
+                  "min-w-0 border-b border-neutral-9 py-20 last:border-b-0",
+                  index === 0 && "border-t"
                 )}
               >
                 <legend className="w-full p-0">
@@ -119,7 +119,7 @@ export default function FilterPanel({
                     }
                     className="flex w-full items-center justify-between gap-12 rounded-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
                   >
-                    <span className="text-p3 font-medium text-neutral-1">{group.name}</span>
+                    <span className="text-p3 font-semibold text-neutral-1">{group.name}</span>
                     <span className="flex shrink-0 items-center py-4 text-neutral-1">
                       <ChevronDown
                         size={20}
@@ -133,7 +133,7 @@ export default function FilterPanel({
                   </button>
                 </legend>
 
-                <div id={panelId} hidden={!isOpen} className="mt-16 flex flex-col gap-12">
+                <div id={panelId} hidden={!isOpen} className="mt-14 flex flex-col gap-12">
                   {group.options.map((option) => {
                     const checked = selected.includes(option.slug);
                     return (

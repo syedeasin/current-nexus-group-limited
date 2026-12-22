@@ -7,6 +7,7 @@ import Text from "@/components/ui/Text";
 import Button, { BUTTON_ICON_SIZE_SM } from "@/components/ui/Button";
 import PageBanner from "@/components/sections/shared/PageBanner";
 import PageToc from "@/components/sections/shared/PageToc";
+import Reveal from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/icons/ArrowRight";
 import { Link } from "@/i18n/navigation";
 import { entries, str } from "@/lib/page-content/read";
@@ -182,7 +183,7 @@ export default async function LegalPage({ pageKey }: { pageKey: LegalKey }) {
             )}
 
             {summary.length > 0 && (
-              <div className="mt-32 flex flex-col gap-20 rounded-16 bg-surface-2 p-24 md:p-32">
+              <Reveal as="div" delay={120} className="mt-32 flex flex-col gap-20 rounded-16 bg-surface-2 p-24 md:p-32">
                 <Heading level={2} size="h6">
                   {t.has("summaryHeading") ? t("summaryHeading") : ""}
                 </Heading>
@@ -194,7 +195,7 @@ export default async function LegalPage({ pageKey }: { pageKey: LegalKey }) {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             )}
 
             <div className="mt-16 flex flex-col">
@@ -210,12 +211,14 @@ export default async function LegalPage({ pageKey }: { pageKey: LegalKey }) {
                       sub ? "gap-14 pt-8 pb-24" : "gap-16 border-t border-neutral-10 pt-40 pb-24 first:border-t-0"
                     )}
                   >
-                    {section.heading ? (
-                      <Heading level={sub ? 3 : 2} size={sub ? "h6" : "h5"}>
-                        {section.heading}
-                      </Heading>
-                    ) : null}
-                    <Body body={section.body} />
+                    <Reveal as="div" className={cn("flex flex-col", sub ? "gap-14" : "gap-16")}>
+                      {section.heading ? (
+                        <Heading level={sub ? 3 : 2} size={sub ? "h6" : "h5"}>
+                          {section.heading}
+                        </Heading>
+                      ) : null}
+                      <Body body={section.body} />
+                    </Reveal>
                   </section>
                 );
               })}

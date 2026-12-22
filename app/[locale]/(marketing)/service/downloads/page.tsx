@@ -128,8 +128,9 @@ export default async function DownloadsPage({
         heading={t("banner.heading")}
         description={t("banner.description")}
         image={{ src: t("banner.image") }}
-        textMaxWidthClassName="max-w-573"
-        containerClassName="h-460 justify-center pt-56 md:h-560 xl:h-660 xl:pt-88"
+        eyebrowVariant="plain"
+        textMaxWidthClassName="max-w-720"
+        containerClassName="h-420 justify-end pb-48 md:h-460 md:pb-56 xl:h-530 xl:pb-64"
       />
 
       <DownloadsExplorer

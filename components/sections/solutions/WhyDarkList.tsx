@@ -43,7 +43,7 @@ export default function WhyDarkList({ reasons, image, imageAlt }: { reasons: Why
                     aria-hidden="true"
                     className={cn(
                       "flex size-32 shrink-0 items-center justify-center text-[16px] font-semibold text-secondary tabular-nums transition-opacity duration-[250ms] motion-reduce:transition-none",
-                      selected ? "opacity-100" : "opacity-50"
+                      selected ? "opacity-100" : "opacity-70"
                     )}
                   >
                     {reason.marker}

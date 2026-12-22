@@ -19,9 +19,15 @@ export default function DownloadsSidebar({
   labels,
 }: DownloadsSidebarProps) {
   return (
-    <aside aria-label={labels.filterLandmark} className="flex flex-col gap-40">
+    <aside aria-label={labels.filterLandmark} className="flex flex-col gap-16">
       <DownloadsSearch params={params} basePath={basePath} labels={labels} />
-      <FilterPanel groups={groups} params={params} basePath={basePath} labels={labels} />
+      <FilterPanel
+        groups={groups}
+        params={params}
+        basePath={basePath}
+        labels={labels}
+        className="rounded-16 border border-[#dde1f0] bg-white p-24 shadow-[0_8px_24px_rgba(27,43,105,0.06)]"
+      />
     </aside>
   );
 }

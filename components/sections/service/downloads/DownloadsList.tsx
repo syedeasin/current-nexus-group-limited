@@ -11,7 +11,7 @@ interface DownloadsListProps {
 
 export default function DownloadsList({ items, labels }: DownloadsListProps) {
   return (
-    <ul className="flex flex-col rounded-16 border-[1.5px] border-neutral-10">
+    <ul className="flex flex-col overflow-hidden rounded-16 border border-[#dde1f0] bg-white shadow-[0_8px_24px_rgba(27,43,105,0.06)]">
       {items.map((item, index) => (
         <Reveal
           key={item.id}
@@ -23,7 +23,7 @@ export default function DownloadsList({ items, labels }: DownloadsListProps) {
           // right and the title column absorbs the slack instead — below 1600 the
           // results column is narrower than Figma's 884px, so a nowrap title would
           // otherwise push the whole button onto its own line.
-          className="group flex flex-wrap items-center justify-between gap-16 border-b-[1.5px] border-neutral-10 p-24 last:border-b-0 sm:flex-nowrap"
+          className="group flex flex-wrap items-center justify-between gap-16 border-b border-neutral-10 px-16 py-16 last:border-b-0 sm:flex-nowrap sm:px-24 sm:py-20"
         >
           <DownloadRow item={item} labels={labels} />
         </Reveal>
