@@ -4,7 +4,7 @@ import { toAbsolute } from "@/lib/manufacturing/metadata";
 import { BLOCK_PAGES_NAMESPACE, type BlockPageDef } from "@/lib/block-pages/config";
 import { str } from "@/lib/page-content/read";
 import { getAt } from "@/lib/page-content/tree";
-import { pageTitle } from "@/lib/seo";
+import { launchMetadata, pageTitle } from "@/lib/seo";
 
 /**
  * Metadata for a content-block page from its SEO section (Dashboard → Pages
@@ -20,11 +20,15 @@ export async function blockPageMetadata(page: BlockPageDef, locale: string, path
   // Pages whose banner shows a cut-out product set their own share image.
   const image = str(meta, "image") || str(hero, "image");
   const url = toAbsolute(`/${locale}${path}`);
-  return {
-    title: pageTitle(title),
-    description,
-    alternates: { canonical: url },
-    openGraph: { type: "website", title, description, url, images: image ? [{ url: toAbsolute(image) }] : undefined },
-    twitter: { card: "summary_large_image", title, description, images: image ? [toAbsolute(image)] : undefined },
-  };
+  return launchMetadata(
+    {
+      title: pageTitle(title),
+      description,
+      alternates: { canonical: url },
+      openGraph: { type: "website", title, description, url, images: image ? [{ url: toAbsolute(image) }] : undefined },
+      twitter: { card: "summary_large_image", title, description, images: image ? [toAbsolute(image)] : undefined },
+    },
+    locale,
+    path
+  );
 }

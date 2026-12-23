@@ -193,150 +193,60 @@
       "viewAll": "View All",
       "viewAllHref": "/tier-1-brands",
       "brands": {
-        "jaSolar": {
-          "label": "JA Solar",
-          "title": "JA Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/ja-solar"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/ja-solar"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/ja-solar"
-            }
-          }
-        },
         "tongwei": {
           "label": "Tongwei",
           "title": "Tongwei Solar",
           "products": {
             "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/tongwei"
+              "title": "TNC 2.0 FULLX TWMNH-48HW · 480–500 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc-54.webp",
+              "href": "/tier-1-brands/tongwei#products"
             },
             "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/tongwei"
+              "title": "TNC 2.0 TWMNH-48HD · 455–475 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc2-48hd.webp",
+              "href": "/tier-1-brands/tongwei#products"
             },
             "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/tongwei"
+              "title": "TNC 1.0 TWMNH-54HD · 500–520 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc1-54hd.webp",
+              "href": "/tier-1-brands/tongwei#products"
+            },
+            "product4": {
+              "title": "TNC TWMND-72HD · 580–600 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc-72.webp",
+              "href": "/tier-1-brands/tongwei#products"
+            },
+            "product5": {
+              "title": "TNC 3.0 TWMNH-66QD · 645–670 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc3-66qd-g12r.webp",
+              "href": "/tier-1-brands/tongwei#products"
+            },
+            "product6": {
+              "title": "TNC 3.0 TWMNF-66QD · 740–770 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc3-66qd-g12.webp",
+              "href": "/tier-1-brands/tongwei#products"
             }
           }
         },
         "hithium": {
-          "label": "Hithium",
-          "title": "Hithium Solar",
+          "label": "HiTHIUM",
+          "title": "HiTHIUM",
           "products": {
-            "pvEssIntegratedMachine": {
-              "title": "PV and ESS Integrated Machine 125kW/261kWh",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/hithium"
+            "product1": {
+              "title": "∞Power 1022 kWh liquid-cooled BESS",
+              "image": "/images/client/tier1-brands/products/hithium-infinity-power-1022.webp",
+              "href": "/tier-1-brands/hithium#products"
             },
-            "essCabinet": {
-              "title": "ESS Cabinet 125kW/261kWh",
+            "product2": {
+              "title": "ESS Cabinet 125 kW / 261 kWh",
               "image": "/images/client/products/rail/hithium-ess-cabinet.webp",
-              "href": "/tier-1-brands/hithium"
-            },
-            "infinityBlock": {
-              "title": "∞Block 418 kWh",
-              "image": "/images/client/products/rail/hithium-block.webp",
-              "href": "/tier-1-brands/hithium"
-            }
-          }
-        },
-        "growatt": {
-          "label": "Growatt",
-          "title": "Growatt Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/growatt"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/growatt"
+              "href": "/tier-1-brands/hithium#products"
             },
             "product3": {
-              "title": "Product 3",
+              "title": "PV and ESS Integrated Machine 125 kW / 261 kWh",
               "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/growatt"
-            }
-          }
-        },
-        "deye": {
-          "label": "DEYE",
-          "title": "DEYE Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/deye"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/deye"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/deye"
-            }
-          }
-        },
-        "solis": {
-          "label": "Solis",
-          "title": "Solis Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/solis"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/solis"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/solis"
-            }
-          }
-        },
-        "goodwe": {
-          "label": "Goodwe",
-          "title": "Goodwe Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/goodwe"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/goodwe"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/goodwe"
+              "href": "/tier-1-brands/hithium#products"
             }
           }
         }
@@ -576,9 +486,9 @@
   "topBar": {
     "show": "true",
     "tag": "News",
-    "message": "CNX strengthens solar, inverter and BESS supply network",
+    "message": "HJT, TOPCon ou BC : rendement, production et meilleurs usages",
     "cta": "Read more",
-    "href": "/news/cnx-strengthens-solar-inverter-and-bess-supply-network",
+    "href": "/news/hjt-vs-topcon-vs-bc-solar-panels-efficiency-yield-and-best-use",
     "whatsapp": "WhatsApp sales"
   },
   "nav": {
@@ -3035,7 +2945,8 @@
     "odm": {
       "meta": {
         "title": "ODM and Private Label Solar Modules for Distributors",
-        "description": "Source solar modules under your brand. CNX supports platform selection, custom formats, samples, branding, market documentation and delivery planning."
+        "description": "Source solar modules under your brand. CNX supports platform selection, custom formats, samples, branding, market documentation and delivery planning.",
+        "image": "/images/client/manufacturing/banners/odm.webp"
       },
       "hero": {
         "eyebrow": "Solar Panels · ODM & Private Label",
@@ -3416,7 +3327,8 @@
     "revamping": {
       "meta": {
         "title": "Solar Panel Revamping and PV Module Replacement",
-        "description": "Replace damaged, degraded or discontinued solar modules. CNX reviews diagnostics, dimensions, string and inverter compatibility, and phased replacement."
+        "description": "Replace damaged, degraded or discontinued solar modules. CNX reviews diagnostics, dimensions, string and inverter compatibility, and phased replacement.",
+        "image": "/images/client/manufacturing/banners/revamping.webp"
       },
       "hero": {
         "eyebrow": "Solar Panels · Revamping & Replacement",

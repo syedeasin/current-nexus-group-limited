@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import {
   Hero,
   TrustedLogos,
@@ -13,14 +13,19 @@ import {
   Faq,
 } from "@/components/sections/home";
 import CtaBand from "@/components/sections/shared/CtaBand";
+import { launchMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("home.meta");
-  return {
-    // Absolute: the homepage title is the whole title, not "%s | CNX Energy".
-    title: { absolute: t("title") },
-    description: t("description"),
-  };
+  const [t, locale] = await Promise.all([getTranslations("home.meta"), getLocale()]);
+  return launchMetadata(
+    {
+      // Absolute: the homepage title is the whole title, not "%s | CNX Energy".
+      title: { absolute: t("title") },
+      description: t("description"),
+    },
+    locale,
+    "/"
+  );
 }
 
 export default function Home() {

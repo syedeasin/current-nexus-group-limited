@@ -11,7 +11,7 @@ import Reveal from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/icons/ArrowRight";
 import { Link } from "@/i18n/navigation";
 import { entries, str } from "@/lib/page-content/read";
-import { pageTitle } from "@/lib/seo";
+import { launchMetadata, pageTitle } from "@/lib/seo";
 import { assertPageVisible } from "@/lib/page-visibility";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +25,7 @@ const LEGAL_PATHS: Record<LegalKey, string> = {
 
 export async function legalMetadata(locale: string, key: LegalKey): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: `legal.${key}.meta` });
-  return { title: pageTitle(t("title")), description: t("description") };
+  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, LEGAL_PATHS[key]);
 }
 
 type Block = { kind: "text"; text: string } | { kind: "list"; items: string[] };

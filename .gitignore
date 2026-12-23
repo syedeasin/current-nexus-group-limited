@@ -24,6 +24,7 @@
 /public/uploads/*
 # ...except the files the client supplied for the 14 Dec 2026 content update
 !/public/uploads/client-1214/
+!/public/uploads/client-1223/
 # enquiry attachments (BOQs) — private, served only to signed-in staff
 /private-uploads
 

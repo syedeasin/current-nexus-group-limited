@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Locale as PrismaLocale } from "@prisma/client";
 import PageBanner from "@/components/sections/shared/PageBanner";
 import DownloadsExplorer from "@/components/sections/service/downloads/DownloadsExplorer";
@@ -13,14 +13,14 @@ import {
   type FilterGroupView,
 } from "@/lib/data/downloads";
 import { parseDownloadParams, type RawSearchParams } from "@/lib/downloads-params";
-import { pageTitle } from "@/lib/seo";
+import { launchMetadata, pageTitle } from "@/lib/seo";
 import { assertPageVisible } from "@/lib/page-visibility";
 
 const BASE_PATH = "/service/downloads";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("service.downloads.meta");
-  return { title: pageTitle(t("title")), description: t("description") };
+  const [t, locale] = await Promise.all([getTranslations("service.downloads.meta"), getLocale()]);
+  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, "/service/downloads");
 }
 
 /** next-intl's locale strings are lower case; Prisma's enum is upper. */

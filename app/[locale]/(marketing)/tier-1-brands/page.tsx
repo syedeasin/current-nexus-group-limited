@@ -15,7 +15,7 @@ import { productTitle } from "@/lib/brands/images";
 import { entries, str } from "@/lib/page-content/read";
 import type { MessageTree } from "@/lib/page-content/tree";
 import { assertPageVisible } from "@/lib/page-visibility";
-import { pageTitle } from "@/lib/seo";
+import { launchMetadata, pageTitle } from "@/lib/seo";
 
 /** Brand wall groups, in order. Inverter + storage brands (Deye) sit with the inverters, as in the wireframe. */
 const GROUPS: { category: BrandCategory; includes: BrandCategory[] }[] = [
@@ -31,7 +31,7 @@ const CNX_LOGO = "/logos/cnx-logo-dark.svg";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "tier1Brands.meta" });
-  return { title: pageTitle(t("title")), description: t("description") };
+  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, "/tier-1-brands");
 }
 
 /**
@@ -73,15 +73,26 @@ export default async function Tier1BrandsPage({ params }: { params: Promise<{ lo
     return [{ id: category, label: tabLabel || BRAND_CATEGORY_LABELS[category], cards }];
   });
 
-  // One product per brand, in the order of the design: storage, modules, then inverters.
-  const featured: FeaturedProduct[] = FEATURED_ORDER.flatMap((category) => brands.filter((brand) => brand.category === category))
-    .flatMap((brand) => {
-      const items = readBrandContent(brand.name, brand.category, brand.content).products.items;
-      const product = items.find((item) => item.image) ?? items[0];
-      if (!product) return [];
-      return [{ key: `${brand.slug}-${product.id}`, brand: brand.name, logo: brand.logo, title: productTitle(product.series), image: product.image, imageClass: FEATURED_IMAGE_CLASS[brand.category], href: `${brandEntryHref(brand.slug)}#products` }];
-    })
-    .slice(0, FEATURED_COUNT);
+  // Products with a photo, taken in turns from each brand in the order of the
+  // design (storage, modules, then inverters), so the row stays full when only
+  // a few brands are published.
+  const perBrand: FeaturedProduct[][] = FEATURED_ORDER.flatMap((category) => brands.filter((brand) => brand.category === category)).map((brand) =>
+    readBrandContent(brand.name, brand.category, brand.content)
+      .products.items.filter((item) => item.image)
+      .map((product) => ({
+        key: `${brand.slug}-${product.id}`,
+        brand: brand.name,
+        logo: brand.logo,
+        title: productTitle(product.series),
+        image: product.image,
+        imageClass: FEATURED_IMAGE_CLASS[brand.category],
+        href: `${brandEntryHref(brand.slug)}#products`,
+      }))
+  );
+  const featured: FeaturedProduct[] = [];
+  for (let round = 0; featured.length < FEATURED_COUNT && perBrand.some((items) => items.length > round); round++) {
+    for (const items of perBrand) if (items[round] && featured.length < FEATURED_COUNT) featured.push(items[round]);
+  }
 
   const countries = entries(t.raw("partnership.countries" as never))
     .map(([id, item]) => ({ id, name: str(item, "name"), latitude: Number(str(item, "latitude")), longitude: Number(str(item, "longitude")) }))

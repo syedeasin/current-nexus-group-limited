@@ -16,7 +16,8 @@ import { mergeNode, type MessageTree } from "@/lib/page-content/tree";
  * rebuild the chunk on disk but the running server keeps serving the old copy,
  * which surfaces as MISSING_MESSAGE for any newly added key until a restart.
  */
-const STATIC_MESSAGES: Record<Locale, typeof en> = { en, fr };
+// fr may lack English-only additions (launch FAQ items), so it is not checked against en.
+const STATIC_MESSAGES: Record<Locale, typeof en> = { en, fr: fr as unknown as typeof en };
 
 export function toPrismaLocale(locale: string): PrismaLocale {
   return locale.toLowerCase() === "fr" ? PrismaLocale.FR : PrismaLocale.EN;

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { NextIntlClientProvider, hasLocale, type AbstractIntlMessages } from "next-intl";
+import { getMessages } from "next-intl/server";
 import { switzer } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/site.config";
@@ -41,12 +42,22 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  // Only the namespaces client components read (useTranslations in "use client"
+  // files: nav, contact.form, home.applicationScenes). Passing every message
+  // put ~300 KB of copy into each page's HTML.
+  const messages = (await getMessages()) as Record<string, Record<string, unknown>>;
+  const clientMessages = {
+    nav: messages.nav,
+    contact: { form: messages.contact?.form },
+    home: { applicationScenes: messages.home?.applicationScenes },
+  } as AbstractIntlMessages;
+
   return (
     <html lang={locale} className={`${switzer.variable} h-full antialiased`}>
       {/* Browser extensions (Grammarly, ColorZilla…) add attributes to <body> before
           React hydrates; that mismatch is not ours, so it is not reported. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </NextIntlClientProvider>
       </body>

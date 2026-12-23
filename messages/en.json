@@ -80,8 +80,8 @@
     },
     "about": {
       "eyebrow": "ABOUT CNX ENERGY",
-      "heading": "About CNX energy",
-      "paragraph1": "CurrentNexus Group Limited, a Hong Kong-registered new-energy company, develops, manufactures, and globally sells photovoltaic modules and C&I energy storage products.",
+      "heading": "Solar Modules and Battery Storage for EPCs and Distributors",
+      "paragraph1": "CNX Energy combines CurrentWave solar modules and private-label manufacturing with sourcing for selected inverter and battery storage brands. Buyers can request individual products or send one equipment list for review by market and delivery date.",
       "paragraph2": "With a smart manufacturing base in Wuxi, Jiangsu, the company integrates R&D, manufacturing and trade, and leverages its Hong Kong platform to connect global suppliers with end customers — delivering efficient, reliable solar-plus-storage solutions to C&I and overseas markets.",
       "cta": "Learn more",
       "ctaHref": "/about/why-choose-cnx",
@@ -192,150 +192,60 @@
       "viewAll": "View all Tier 1 brands",
       "viewAllHref": "/tier-1-brands",
       "brands": {
-        "jaSolar": {
-          "label": "JA Solar",
-          "title": "JA Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/ja-solar"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/ja-solar"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/ja-solar"
-            }
-          }
-        },
         "tongwei": {
           "label": "Tongwei",
           "title": "Tongwei Solar",
           "products": {
             "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/tongwei"
+              "title": "TNC 2.0 FULLX TWMNH-48HW · 480–500 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc-54.webp",
+              "href": "/tier-1-brands/tongwei#products"
             },
             "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/tongwei"
+              "title": "TNC 2.0 TWMNH-48HD · 455–475 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc2-48hd.webp",
+              "href": "/tier-1-brands/tongwei#products"
             },
             "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/tongwei"
+              "title": "TNC 1.0 TWMNH-54HD · 500–520 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc1-54hd.webp",
+              "href": "/tier-1-brands/tongwei#products"
+            },
+            "product4": {
+              "title": "TNC TWMND-72HD · 580–600 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc-72.webp",
+              "href": "/tier-1-brands/tongwei#products"
+            },
+            "product5": {
+              "title": "TNC 3.0 TWMNH-66QD · 645–670 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc3-66qd-g12r.webp",
+              "href": "/tier-1-brands/tongwei#products"
+            },
+            "product6": {
+              "title": "TNC 3.0 TWMNF-66QD · 740–770 W",
+              "image": "/images/client/tier1-brands/products/tongwei-tnc3-66qd-g12.webp",
+              "href": "/tier-1-brands/tongwei#products"
             }
           }
         },
         "hithium": {
-          "label": "Hithium",
-          "title": "Hithium Solar",
+          "label": "HiTHIUM",
+          "title": "HiTHIUM",
           "products": {
-            "pvEssIntegratedMachine": {
-              "title": "PV and ESS Integrated Machine 125kW/261kWh",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/hithium"
+            "product1": {
+              "title": "∞Power 1022 kWh liquid-cooled BESS",
+              "image": "/images/client/tier1-brands/products/hithium-infinity-power-1022.webp",
+              "href": "/tier-1-brands/hithium#products"
             },
-            "essCabinet": {
-              "title": "ESS Cabinet 125kW/261kWh",
+            "product2": {
+              "title": "ESS Cabinet 125 kW / 261 kWh",
               "image": "/images/client/products/rail/hithium-ess-cabinet.webp",
-              "href": "/tier-1-brands/hithium"
-            },
-            "infinityBlock": {
-              "title": "∞Block 418 kWh",
-              "image": "/images/client/products/rail/hithium-block.webp",
-              "href": "/tier-1-brands/hithium"
-            }
-          }
-        },
-        "growatt": {
-          "label": "Growatt",
-          "title": "Growatt Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/growatt"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/growatt"
+              "href": "/tier-1-brands/hithium#products"
             },
             "product3": {
-              "title": "Product 3",
+              "title": "PV and ESS Integrated Machine 125 kW / 261 kWh",
               "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/growatt"
-            }
-          }
-        },
-        "deye": {
-          "label": "DEYE",
-          "title": "DEYE Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/deye"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/deye"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/deye"
-            }
-          }
-        },
-        "solis": {
-          "label": "Solis",
-          "title": "Solis Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/solis"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/solis"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/solis"
-            }
-          }
-        },
-        "goodwe": {
-          "label": "Goodwe",
-          "title": "Goodwe Solar",
-          "products": {
-            "product1": {
-              "title": "Product 1",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/goodwe"
-            },
-            "product2": {
-              "title": "Product 2",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/goodwe"
-            },
-            "product3": {
-              "title": "Product 3",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
-              "href": "/tier-1-brands/goodwe"
+              "href": "/tier-1-brands/hithium#products"
             }
           }
         }
@@ -533,6 +443,14 @@
         "note": "Have a product list or technical specification? Share it with us for a quick review."
       },
       "items": {
+        "geo1": {
+          "question": "Q. Can I request a quote for several brands at once?",
+          "answer": "Yes. List each model, quantity and destination. Mark items that must match exactly and those where an alternative is acceptable."
+        },
+        "geo2": {
+          "question": "Q. Can I send a request before the model is finalized?",
+          "answer": "Yes. State the intended use, capacity and mandatory requirements. Identify which components can be proposed as alternatives."
+        },
         "productsProvided": {
           "question": "Q. What products does CNX Energy provide?",
           "answer": "CNX Energy supplies solar modules, energy storage systems, and balance-of-system components for residential, commercial, and utility-scale projects."
@@ -575,9 +493,9 @@
   "topBar": {
     "show": "true",
     "tag": "News",
-    "message": "CNX strengthens solar, inverter and BESS supply network",
+    "message": "HJT vs TOPCon vs BC solar panels: efficiency, yield and best use",
     "cta": "Read more",
-    "href": "/news/cnx-strengthens-solar-inverter-and-bess-supply-network",
+    "href": "/news/hjt-vs-topcon-vs-bc-solar-panels-efficiency-yield-and-best-use",
     "whatsapp": "WhatsApp sales"
   },
   "nav": {
@@ -651,7 +569,7 @@
       },
       "banner": {
         "eyebrow": "SOLAR PANELS",
-        "heading": "High-Performance solar panels for your every project",
+        "heading": "CurrentWave Solar Panels and Custom Modules",
         "image": "/images/client/manufacturing/solar-panels-banner.webp"
       },
       "products": {
@@ -893,8 +811,8 @@
       },
       "banner": {
         "eyebrow": "Service · Downloads",
-        "heading": "Technical resources",
-        "description": "Access datasheets, brochures, certifications, installation guides, and other technical documents to support product selection, system design, and project implementation.",
+        "heading": "Solar Panel Datasheets and Technical Downloads",
+        "description": "Use the complete CW model code, including the cell layout and construction suffix. Check the power range, glass and frame variant against the quotation. For a certificate or warranty request, include the model and destination country.",
         "image": "/images/client/service/banner.webp"
       },
       "searchPlaceholder": "Search what you want ...",
@@ -977,9 +895,9 @@
         "keywords": "Solar Manufacturer, Solar Manufacturing Partner, ODM Solar Partner, Global PV Supplier, BESS Solution Provider, Solar Supply Chain Partner, Renewable Energy Partner, Global Solar Supply Chain Partner, Solar Energy Solution Provider, Solar Supplier for EPC Companies"
       },
       "hero": {
-        "eyebrow": "ABOUT US",
-        "heading": "Global Solar Energy & BESS Solutions Partner",
-        "subtext": "CNX Energy connects solar module manufacturing, trusted Tier 1 PV and BESS brands, and project-oriented supply chain services to help businesses source solar and energy storage solutions with greater confidence.",
+        "eyebrow": "GLOBAL SOLAR & BESS PARTNER",
+        "heading": "About CNX Energy",
+        "subtext": "CNX Energy works with distributors, EPC contractors and project developers on solar module manufacturing, product selection and export coordination. Its work can include private labeling, sourcing selected brands and organizing documentation for the destination market.",
         "tagline": "One partner. Flexible sourcing. Connected energy solutions.",
         "taglineLabel": "Our promise",
         "cta": "Explore Our Capabilities",
@@ -1204,7 +1122,7 @@
         },
         "tabLabel": "All news",
         "bannerEyebrow": "News room",
-        "bannerHeading": "Discover the latest news\n& industry insights",
+        "bannerHeading": "Solar and Battery Storage News and Guides",
         "bannerImage": "/images/client/news/hero-news.webp",
         "bannerImagePosition": "center",
         "highlightsHeading": "Highlights news",
@@ -1309,8 +1227,8 @@
     },
     "banner": {
       "eyebrow": "CONTACT US",
-      "heading": "Let's power your next project",
-      "description": "Tell us what you're planning — our energy specialists will review it and reply within one business day.",
+      "heading": "Contact CNX Energy for a Project Quote",
+      "description": "Choose a topic and include the model or application, quantity, destination country and target delivery date in your message. For a project inquiry, add the site capacity. For a replacement, include the original module code.",
       "image": "/images/client/cta/cta-2.webp"
     },
     "intro": {
@@ -1751,12 +1669,12 @@
   "tier1Brands": {
     "meta": {
       "title": "Tier 1 PV & BESS Brands",
-      "description": "Source CNX modules and BESS together with Tier 1 brands JA Solar, Tongwei, Hithium, Growatt, Deye, Solis and GoodWe: one quotation, one delivery plan, one partner."
+      "description": "Compare Tongwei solar modules and HiTHIUM battery storage through CNX Energy. Send a model list and destination to check sourcing options, documents and delivery."
     },
     "hero": {
       "eyebrow": "PV & BESS brands",
-      "heading": "Tier 1 PV and BESS brands, one trusted partner",
-      "description": "Source modules, inverters and battery storage from leading Tier 1 brands alongside CNX-manufactured products, coordinated in one quotation and one delivery plan for every project.",
+      "heading": "Solar Panel and Battery Storage Brands",
+      "description": "Ask about Tongwei TNC solar modules and HiTHIUM battery storage. CNX checks the requested model, destination, documentation and delivery window for each inquiry.",
       "primaryCta": {
         "label": "Request a multi-brand quote",
         "href": "/contact"
@@ -1855,6 +1773,14 @@
       "eyebrow": "FAQ",
       "heading": "Working with multiple brands",
       "items": {
+        "geo1": {
+          "question": "Does a listing confirm authorized distribution in my country?",
+          "answer": "A listing identifies a sourcing option. Ask for current evidence of the supply channel, territory and warranty route for the exact brand and model."
+        },
+        "geo2": {
+          "question": "How should I list acceptable alternatives?",
+          "answer": "Group items by application and specify which brand, electrical limits or certificate requirements must stay fixed. Ask for substitutions on separate quotation lines."
+        },
         "combine": {
           "question": "Can I combine products from different brands in one order?",
           "answer": "Yes. CNX can consolidate modules, inverters and battery storage from different brands into one quotation and one delivery plan."
@@ -1903,7 +1829,7 @@
       "hero": {
         "eyebrow": "Solar Panels · Back-Contact (BC)",
         "heading": "Back-Contact Solar Modules",
-        "description": "**Back-contact (BC) solar cells** place both electrical contacts on the rear of the cell. The front surface is free of conventional busbars, giving the module a **more uniform appearance**.\nCurrentNexus (CNX) offers BC module options for **premium residential roofs** and **larger commercial projects**. Compare the compact all-black format for residential roofs with the large bifacial format for commercial or ground-mounted arrays.",
+        "description": "Back-contact cells place electrical contacts on the rear for a uniform front surface. The compact 485–495 W all-black format suits roofs where appearance and space matter. The larger 645–670 W bifacial option needs enough mounting area and rear light.\nCurrentNexus (CNX) offers BC module options for **premium residential roofs** and **larger commercial projects**. Compare the compact all-black format for residential roofs with the large bifacial format for commercial or ground-mounted arrays.",
         "image": "/images/client/products/cutout/currentwave-bc.webp",
         "imageAlt": "All-black back-contact solar module, front and side view",
         "primaryLabel": "Compare formats",
@@ -2044,6 +1970,10 @@
         "heading": "Frequently asked questions",
         "cardCtaHref": "#inquiry",
         "items": {
+          "geo1": {
+            "question": "Can I check the black finish before placing an order?",
+            "answer": "Request a close-up and a sample for the exact model. Confirm the frame, glass and visible cell pattern with the approved sample before ordering."
+          },
           "q1": {
             "question": "How do back-contact solar panels work?",
             "answer": "The cell’s positive and negative contacts sit on the rear. This arrangement removes conventional front busbars and produces the clean front surface associated with back-contact modules."
@@ -2241,7 +2171,7 @@
       "hero": {
         "eyebrow": "Solar Panels · Heterojunction (HJT)",
         "heading": "HJT Solar Modules",
-        "description": "**Heterojunction technology (HJT)** combines a crystalline silicon wafer with thin amorphous silicon layers.\nCurrentNexus (CNX) offers HJT module options for projects where **temperature response**, **rear-side generation** or **module footprint** matters. Compare compact and large half-cell formats with 0BB multi-cut designs for utility arrays and appearance-sensitive rooftops.",
+        "description": "Heterojunction modules combine crystalline silicon with thin amorphous silicon layers. For a ground-mounted array, compare rear irradiance and temperature response. For rooftops, check dimensions, weight and finish before choosing a half-cell or 0BB format.\nCurrentNexus (CNX) offers HJT module options for projects where **temperature response**, **rear-side generation** or **module footprint** matters. Compare compact and large half-cell formats with 0BB multi-cut designs for utility arrays and appearance-sensitive rooftops.",
         "image": "/images/client/products/square/currentwave-hjt.webp",
         "imageAlt": "Bifacial HJT solar module, front and rear view",
         "primaryLabel": "Compare formats",
@@ -2447,6 +2377,10 @@
         "heading": "Frequently asked questions",
         "cardCtaHref": "#inquiry",
         "items": {
+          "geo1": {
+            "question": "Is the 730–765 W format a substitute for a smaller rooftop panel?",
+            "answer": "Only after a layout and equipment review. Compare dimensions, weight, mounting limits and string current with the rooftop options, including the 530–565 W all-black format."
+          },
           "q1": {
             "question": "What is an HJT solar module?",
             "answer": "An HJT solar module uses heterojunction cells made from a crystalline silicon wafer and thin amorphous silicon layers. Its datasheet provides the measured electrical ratings, temperature coefficient and applicable rear-side performance."
@@ -2635,7 +2569,7 @@
       "hero": {
         "eyebrow": "Solar Panels · N-Type TOPCon",
         "heading": "N-Type TOPCon Solar Modules",
-        "description": "CurrentNexus (CNX) supplies **n-type TOPCon solar modules** for utility plants, commercial rooftops and residential portfolios.\nChoose a **large-format module** for a ground-mounted array, a **rectangular format** for commercial projects or a **compact finish** for a residential roof. We can help you compare module footprints, electrical limits and the documents available for your destination market.",
+        "description": "N-type TOPCon cells use a thin tunnel oxide and passivated contacts. The CurrentWave range includes compact 450–470 W formats and large 720–750 W modules. Match the exact glass and frame configuration to mounting and handling limits.\nChoose a **large-format module** for a ground-mounted array, a **rectangular format** for commercial projects or a **compact finish** for a residential roof. We can help you compare module footprints, electrical limits and the documents available for your destination market.",
         "image": "/images/client/products/cutout/currentwave-topcon.webp",
         "imageAlt": "N-type TOPCon glass-glass solar module, front and rear view",
         "primaryLabel": "Compare formats",
@@ -2852,6 +2786,10 @@
         "heading": "Frequently asked questions",
         "cardCtaHref": "#inquiry",
         "items": {
+          "geo1": {
+            "question": "Why are there several datasheets for the same power range?",
+            "answer": "Models can share a wattage range while differing in glass thickness, frame color or construction. Match the complete model code and configuration before specifying a product."
+          },
           "q1": {
             "question": "What is an n-type TOPCon solar module?",
             "answer": "It is a photovoltaic module made with n-type silicon cells that use tunnel oxide passivated contacts to reduce losses at the cell contact. The finished module’s power, voltage, current and efficiency are listed in its model datasheet."
@@ -3034,12 +2972,13 @@
     "odm": {
       "meta": {
         "title": "ODM and Private Label Solar Modules for Distributors",
-        "description": "Source solar modules under your brand. CNX supports platform selection, custom formats, samples, branding, market documentation and delivery planning."
+        "description": "Source solar modules under your brand. CNX supports platform selection, custom formats, samples, branding, market documentation and delivery planning.",
+        "image": "/images/client/manufacturing/banners/odm.webp"
       },
       "hero": {
         "eyebrow": "Solar Panels · ODM & Private Label",
         "heading": "ODM and Private Label Solar Modules",
-        "lead": "CurrentNexus (CNX) develops private-label and ODM solar modules for distributors, installers, EPCs and project developers.",
+        "lead": "A private-label program starts with an existing module platform and agreed branding. ODM can change dimensions, construction or appearance. CNX reviews engineering feasibility, sample approval and documentation for the intended market before production.",
         "description": "A **private-label program** pairs your brand with an agreed module platform. An **ODM program** starts with your product requirements and can include changes to the format, construction or appearance, subject to **engineering and certification review**.",
         "image": "/images/client/manufacturing/services/odm-hero.webp",
         "imageAlt": "Technicians checking solar modules on an automated production line",
@@ -3196,6 +3135,10 @@
         "heading": "Frequently asked questions",
         "cardCtaHref": "#inquiry",
         "items": {
+          "geo1": {
+            "question": "Does adding my logo change certification requirements?",
+            "answer": "It can. Confirm the certificate holder, listed brand, approved model and labeling rules for the target market before printing packaging or promising delivery."
+          },
           "q1": {
             "question": "What is the difference between private label and ODM solar modules?",
             "answer": "Private label applies your branding to an agreed product platform. ODM can include developing or adapting the module around requirements that affect its dimensions, electrical ratings, appearance or intended use."
@@ -3415,12 +3358,13 @@
     "revamping": {
       "meta": {
         "title": "Solar Panel Revamping and PV Module Replacement",
-        "description": "Replace damaged, degraded or discontinued solar modules. CNX reviews diagnostics, dimensions, string and inverter compatibility, and phased replacement."
+        "description": "Replace damaged, degraded or discontinued solar modules. CNX reviews diagnostics, dimensions, string and inverter compatibility, and phased replacement.",
+        "image": "/images/client/manufacturing/banners/revamping.webp"
       },
       "hero": {
         "eyebrow": "Solar Panels · Revamping & Replacement",
         "heading": "Solar Panel Revamping and Replacement",
-        "lead": "CurrentNexus (CNX) helps PV asset owners, operators and EPCs evaluate replacements for damaged, degraded or discontinued solar panels.",
+        "lead": "Start with the old module label, dimensions, mounting points, string layout and inverter model. CNX reviews these constraints to assess a like-for-like replacement, a custom format or a wider repowering plan for the existing plant.",
         "description": "We start with the **existing installation**, including the module dimensions, mounting points, string design and inverter limits. That review helps determine whether to **replace individual modules**, commission a **custom replacement** or evaluate broader **plant repowering**.",
         "image": "/images/client/manufacturing/services/revamping-hero.webp",
         "imageAlt": "Three engineers reviewing plant drawings and measurements beside solar arrays",
@@ -3583,6 +3527,10 @@
         "heading": "Frequently asked questions",
         "cardCtaHref": "#inquiry",
         "items": {
+          "geo1": {
+            "question": "Is matching the original panel wattage enough?",
+            "answer": "No. Frame depth, mounting zones, connectors and electrical limits also matter. Include photos and the original datasheet so the proposed replacement can be checked against the existing system."
+          },
           "q1": {
             "question": "Can a higher-wattage panel replace an older module?",
             "answer": "A higher-rated panel may be considered if it fits the installation and is compatible with the other modules and inverter. Check voltage and current across the operating temperature range, together with mounting, loads and project approvals."
@@ -3798,8 +3746,8 @@
       },
       "hero": {
         "eyebrow": "Solutions",
-        "heading": "Solar Energy Solutions for\nDifferent Applications",
-        "lead": "CNX supports solar and energy storage sourcing for a range of applications, from residential and commercial systems to utility-scale projects.",
+        "heading": "Solar and Energy Storage Solutions by Application",
+        "lead": "Residential projects start with roof area and household loads. Commercial projects depend on facility demand, while utility plants need a procurement schedule and grid specifications. For virtual power plants, include the fleet operator’s control requirements.",
         "description": "We help customers identify suitable PV modules, inverters and battery energy storage products based on project requirements, system configuration and procurement needs.",
         "image": "/images/client/solutions/hub-hero-hd.webp",
         "imageAlt": "Solar modules on terraced hills above a misty valley",
@@ -3942,6 +3890,14 @@
         "heading": "Solar Energy Solutions FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "Can I request one component instead of a complete system?",
+            "answer": "Yes. Identify the equipment already selected and the items still needed. CNX can review individual product requests or a coordinated supply list."
+          },
+          "geo2": {
+            "question": "How should I describe a project with no grid access?",
+            "answer": "Use the off-grid project form. Add daily consumption, peak and starting loads, existing generators and desired hours of autonomy."
+          },
           "q1": {
             "question": "What types of solar energy solutions does CNX support?",
             "answer": "CNX supports product sourcing for different solar and energy storage applications, including residential, commercial and industrial, and utility-scale projects. Product availability and the scope of support depend on the project requirements."
@@ -3981,8 +3937,8 @@
       },
       "hero": {
         "eyebrow": "Renewable projects",
-        "heading": "Renewable Energy Projects and Supply Solutions",
-        "description": "Renewable energy projects require more than individual products. They involve technical specifications, application conditions, equipment selection, procurement planning and delivery coordination.",
+        "heading": "Renewable Energy Projects and Equipment Supply",
+        "description": "Describe the site, grid connection, project stage and target capacity. Grid-tied projects need connection requirements. Standalone systems need load and autonomy data. If funding affects delivery, include the relevant procurement milestones.",
         "image": "/images/client/projects/hub-hero.webp",
         "imageAlt": "Rows of solar modules under an evening sky",
         "primaryLabel": "Discuss Your Project",
@@ -4202,6 +4158,14 @@
         "heading": "Renewable Energy Project FAQs",
         "cardCtaHref": "#inquiry",
         "items": {
+          "geo1": {
+            "question": "Can I submit a preliminary bill of quantities?",
+            "answer": "Yes. Mark provisional quantities and separate fixed specifications from items open to alternatives. Include the expected tender or delivery date."
+          },
+          "geo2": {
+            "question": "Can I ask for products without requesting installation?",
+            "answer": "Yes. List the products to be sourced and state which engineering, logistics and installation activities your own team will handle."
+          },
           "q1": {
             "question": "What is the difference between grid-tied and off-grid solar projects?",
             "answer": "Grid-tied solar projects connect to the electricity grid and must follow the applicable project design and grid connection requirements. Off-grid projects operate independently of the public grid and may require battery storage to meet electricity demand when solar generation is insufficient."
@@ -4241,8 +4205,8 @@
       },
       "hero": {
         "eyebrow": "Solutions · Residential",
-        "heading": "Residential Solar Solutions for Modern Homes",
-        "lead": "From individual product procurement to coordinated PV and battery storage sourcing, we help customers evaluate suitable options for their residential energy projects.",
+        "heading": "Residential Solar and Home Battery Solutions",
+        "lead": "Start with roof layout, available area and household consumption. Match the module footprint to the usable roof, confirm the inverter phase and list any loads that require battery backup. Installers can group repeat configurations by home type.",
         "description": "Residential solar projects require products that match household energy needs, roof conditions and system configuration. CNX supports residential solar businesses and project buyers with sourcing options for solar modules, inverters and home battery storage products based on project specifications.",
         "image": "/images/client/solutions/residential-hero.webp",
         "imageAlt": "Home with rooftop solar panels",
@@ -4366,6 +4330,14 @@
         "heading": "Residential Solar FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "What should I send for a portfolio of homes?",
+            "answer": "Group homes by roof type and electrical supply. Include a typical layout, target capacity, backup needs and the number of systems of each type."
+          },
+          "geo2": {
+            "question": "Can I request an option for an existing solar installation?",
+            "answer": "Share the current inverter model, array capacity and intended battery use. An equipment review can then identify which interfaces need confirmation."
+          },
           "q1": {
             "question": "What products are typically used in residential solar solutions?",
             "answer": "Residential solar systems commonly use PV modules and inverters. Battery storage may also be included when required by the system design and project objectives."
@@ -4401,8 +4373,8 @@
       },
       "hero": {
         "eyebrow": "Commercial & Industrial",
-        "heading": "Commercial & Industrial Solar Solutions for Business Facilities",
-        "description": "Commercial and industrial solar projects require product selections that align with facility requirements, energy usage patterns, system design and project schedules. CNX supports C&I project buyers with sourcing options for solar modules, inverters and battery energy storage products.",
+        "heading": "Commercial and Industrial Solar Solutions",
+        "description": "A facility’s interval load data shows when peaks occur and how long they last. Pair it with the tariff, PV generation profile and backup priorities to compare required power and usable energy before selecting a cabinet.",
         "image": "/images/client/solutions/commercial-industrial-hero.webp",
         "imageAlt": "Industrial facility",
         "primaryLabel": "Discuss Your C&I Project",
@@ -4557,6 +4529,14 @@
         "heading": "C&I Solar FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "Is a monthly electricity bill enough for a storage inquiry?",
+            "answer": "A bill can start the conversation. Interval data, peak demand periods and operating hours help distinguish short peaks from longer energy needs."
+          },
+          "geo2": {
+            "question": "Can one storage configuration serve several facilities?",
+            "answer": "Compare demand profiles, tariffs and connection limits separately. A repeated cabinet design may require different controls or quantities at each site."
+          },
           "q1": {
             "question": "What is a commercial and industrial solar solution?",
             "answer": "A C&I solar solution generally refers to a solar power system designed for a commercial or industrial facility. Depending on the project, it may include PV modules, inverters and battery energy storage."
@@ -4596,8 +4576,8 @@
       },
       "hero": {
         "eyebrow": "Utility-scale solar",
-        "heading": "Utility-Scale Solar Solutions\nfor Large-Scale Projects",
-        "description": "Utility-scale solar projects require careful alignment between module specifications, project design, procurement volumes and delivery schedules. CNX supports large-scale solar project buyers with PV module sourcing and related product procurement based on confirmed project requirements.",
+        "heading": "Utility-Scale Solar Solutions for Large Projects",
+        "description": "Specify the plant capacity, accepted module dimensions, string and tracker constraints, required documentation and phased delivery plan. Compare candidate formats using the same site design and schedule before requesting final pricing.",
         "image": "/images/client/solutions/utility-hero.webp",
         "imageAlt": "Aerial view of a utility-scale solar plant",
         "primaryLabel": "Discuss Your Project",
@@ -4742,6 +4722,14 @@
         "heading": "Utility-Scale Solar FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "Can I request alternatives to a specified module?",
+            "answer": "Yes. Identify mandatory requirements and permitted deviations. Ask for a comparison of dimensions, electrical data and shipping quantities against the tender baseline."
+          },
+          "geo2": {
+            "question": "What should a phased supply plan include?",
+            "answer": "List quantities per batch, required arrival dates, receiving locations, unloading limits and inspection milestones for each release."
+          },
           "q1": {
             "question": "What is a utility-scale solar project?",
             "answer": "A utility-scale solar project is a large solar power development intended to generate electricity at scale. The project’s design, capacity, equipment and procurement requirements depend on its technical specifications and development plan."
@@ -4781,8 +4769,8 @@
       },
       "hero": {
         "eyebrow": "Virtual Power Plant",
-        "heading": "Virtual Power Plant Solutions for Distributed Energy Resources",
-        "description": "Virtual power plants coordinate distributed energy resources, such as solar generation, battery storage and other controllable assets, to support energy management and grid-related applications.",
+        "heading": "Virtual Power Plant Solutions for Distributed Energy",
+        "description": "A virtual power plant coordinates distributed assets such as solar arrays and batteries. CNX can review sourcing against the operator’s device list, telemetry, control interfaces and dispatch needs. The aggregator confirms platform enrollment and participation rules.",
         "image": "/images/client/solutions/vpp-hero.webp",
         "imageAlt": "Rooftop solar on homes connected to a distributed energy network",
         "primaryLabel": "Discuss Your VPP Project",
@@ -4985,6 +4973,14 @@
         "heading": "Virtual Power Plant FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "Can I assume any connected inverter will join my VPP?",
+            "answer": "No. Ask the aggregator to confirm the exact device, firmware, control protocol and metering requirements for the program before procurement."
+          },
+          "geo2": {
+            "question": "What if my portfolio includes several device generations?",
+            "answer": "Group devices by model and firmware. Provide the operator’s integration requirements and flag equipment already approved for that program."
+          },
           "q1": {
             "question": "What is a virtual power plant?",
             "answer": "A virtual power plant coordinates distributed energy resources, such as solar generation and battery storage, through appropriate monitoring, communication and control arrangements. Its capabilities depend on the project’s technical architecture and operating model."
@@ -5024,8 +5020,8 @@
       },
       "hero": {
         "eyebrow": "Solutions · Supply Chain Financing",
-        "heading": "Solar & BESS Supply Chain Financing Support",
-        "lead": "Solar and battery energy storage procurement involves product selection, order commitments, payment terms and delivery planning.",
+        "heading": "Solar and BESS Supply Chain Financing Support",
+        "lead": "Supply chain financing concerns the timing of purchase commitments, payments and delivery. CNX helps business buyers organize order details for discussion. Available arrangements, eligibility and terms depend on the relevant provider’s review.",
         "description": "For distributors, EPC contractors and project buyers, aligning these commercial requirements is an important part of managing purchasing operations. CNX works with business buyers to clarify PV and BESS product requirements, procurement quantities and commercial arrangements. Where applicable financing options or financing partners are available, their scope and terms must be confirmed separately.",
         "image": "/images/client/solutions/supply-chain-financing-hero.webp",
         "imageAlt": "Battery storage products ready for shipment",
@@ -5139,6 +5135,14 @@
         "heading": "Supply Chain Financing FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "What should I share for a first discussion about payment terms?",
+            "answer": "Send a non-confidential summary of the destination, product mix, estimated volumes and order schedule. Any formal application follows the provider’s separate process."
+          },
+          "geo2": {
+            "question": "Does a supply quotation include credit approval?",
+            "answer": "No. A product quotation describes a supply offer. Credit availability, limits and conditions require separate confirmation from the relevant provider."
+          },
           "q1": {
             "question": "What is solar supply chain financing?",
             "answer": "Solar supply chain financing refers to financing arrangements associated with transactions across the solar equipment supply chain. Depending on the structure, it may help eligible buyers or suppliers manage payment timing and working capital requirements."
@@ -5182,8 +5186,8 @@
       },
       "hero": {
         "eyebrow": "Grid-tie projects",
-        "heading": "Source the Right Solar Equipment for Your Grid-Connected Project",
-        "description": "We help EPC contractors, project developers and procurement teams source solar modules, inverters and battery storage products for grid-connected solar projects. With access to our manufacturing capabilities and selected brand partners, CNX offers flexible sourcing options and project-focused procurement coordination.",
+        "heading": "Equipment for Grid-Tied Solar Projects",
+        "description": "Share the project country, grid connection requirements, DC and AC capacity, approved equipment list and delivery schedule. CNX can review module, inverter and storage sourcing against that scope. The project team confirms local connection approval.",
         "image": "/images/client/projects/grid-tie-hero-hd.webp",
         "imageAlt": "Rows of solar modules at a grid-connected plant",
         "primaryLabel": "Request a Project Quote",
@@ -5302,6 +5306,14 @@
         "heading": "Grid-Connected Solar\nProject FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "Do you need the final grid approval to review the equipment list?",
+            "answer": "A preliminary list can be reviewed if you flag pending requirements. Recheck the equipment against final connection conditions before placing the order."
+          },
+          "geo2": {
+            "question": "How do I describe an export-limited project?",
+            "answer": "Include the permitted export level, metering location and any utility control requirements. Identify the party responsible for verifying the final control scheme."
+          },
           "q1": {
             "question": "What equipment can CNX source for grid-connected solar projects?",
             "answer": "We can support sourcing for solar PV modules, inverters and battery energy storage products, subject to project requirements, product availability and confirmed supply arrangements."
@@ -5337,8 +5349,8 @@
       },
       "hero": {
         "eyebrow": "Off-grid Projects",
-        "heading": "Build Your Off-Grid Power Project Around the Right Equipment",
-        "description": "Off-grid projects need equipment selected around actual loads, available solar resources, required autonomy and operating conditions. CNX helps project buyers source solar modules, battery storage and relevant power equipment based on their project scope, with procurement coordination from product review to delivery planning.",
+        "heading": "Off-Grid Solar and Battery Storage Projects",
+        "description": "Off-grid procurement starts with daily energy use, peak and starting loads, operating hours and required autonomy. Describe local solar conditions, existing generation and access constraints so the site team can compare equipment options.",
         "image": "/images/client/solutions/storage-snow.webp",
         "imageAlt": "Battery storage cabinet in a snowy street",
         "primaryLabel": "Request an Off-Grid Project Quote",
@@ -5436,6 +5448,14 @@
         "heading": "Off-Grid Solar\nProject FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "Why does a remote project need both kW and kWh data?",
+            "answer": "Peak power in kW describes the load at a moment in time. Energy in kWh shows how much supply is needed over a period. Both affect equipment selection."
+          },
+          "geo2": {
+            "question": "What if a generator already supplies the site?",
+            "answer": "Share the generator rating, fuel constraints, operating hours and desired role of the battery. Identify loads that cannot tolerate an interruption."
+          },
           "q1": {
             "question": "What equipment is needed for an off-grid solar project?",
             "answer": "A typical project may need PV modules, battery storage, inverters or other power conversion equipment, plus protection and control parts. The exact scope depends on the load, system architecture and design."
@@ -5471,8 +5491,8 @@
       },
       "hero": {
         "eyebrow": "Project Financing",
-        "heading": "Align Project Funding Needs With Your Solar & BESS Procurement Plan",
-        "description": "Financing and equipment procurement need to move together. CNX works with project developers, EPC contractors and commercial buyers to clarify equipment requirements, procurement scope and relevant commercial arrangements. Where applicable financing or credit programs are available, eligibility and terms are subject to the relevant provider’s assessment and approval.",
+        "heading": "Solar and Battery Project Financing Support",
+        "description": "Funding milestones can determine when equipment is ordered and delivered. CNX can help align the supply plan with project stages. Financing availability, eligibility and terms remain subject to the relevant provider’s assessment and approval.",
         "image": "/images/client/projects/financing-hero.webp",
         "imageAlt": "Solar modules at dusk",
         "primaryLabel": "Discuss Your Project Requirements",
@@ -5581,6 +5601,14 @@
         "heading": "Solar & Renewable Energy\nProject Financing FAQs",
         "cardCtaHref": "/contact",
         "items": {
+          "geo1": {
+            "question": "Should I use this page for supplier payment terms?",
+            "answer": "For payment timing on a specific purchase order, use supply chain financing support. For funding tied to construction phases, share the project stage and procurement schedule here."
+          },
+          "geo2": {
+            "question": "Does discussing the project confirm funding?",
+            "answer": "No. A discussion helps define the procurement timeline. Funding decisions and conditions rest with the relevant provider."
+          },
           "q1": {
             "question": "Does CNX directly provide project financing?",
             "answer": "Financing availability depends on the specific commercial arrangements confirmed by CNX and the relevant financing provider. CNX can discuss equipment procurement requirements and applicable arrangements within its confirmed scope, but financing should not be assumed to be available for every project."

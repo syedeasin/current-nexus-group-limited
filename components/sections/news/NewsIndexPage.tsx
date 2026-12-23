@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { PostSection } from "@prisma/client";
 import AllNews from "@/components/sections/news/AllNews";
 import Highlights from "@/components/sections/news/Highlights";
@@ -8,11 +8,11 @@ import CtaBand from "@/components/sections/shared/CtaBand";
 import PhotoBanner from "@/components/sections/shared/PhotoBanner";
 import { NEWS_SECTION_LIST, NEWS_SECTIONS } from "@/lib/news-sections";
 import { assertPageVisible, getHiddenPaths } from "@/lib/page-visibility";
-import { pageTitle } from "@/lib/seo";
+import { launchMetadata, pageTitle } from "@/lib/seo";
 
 export async function newsSectionMetadata(section: PostSection): Promise<Metadata> {
-  const t = await getTranslations(`news.sections.${NEWS_SECTIONS[section].messageKey}.meta`);
-  return { title: pageTitle(t("title")), description: t("description") };
+  const [t, locale] = await Promise.all([getTranslations(`news.sections.${NEWS_SECTIONS[section].messageKey}.meta`), getLocale()]);
+  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, NEWS_SECTIONS[section].path);
 }
 
 /**

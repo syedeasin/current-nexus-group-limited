@@ -318,8 +318,9 @@ export default function HeroCarousel({
                   )}
                 >
                   <div className="flex w-full flex-col items-center gap-12 md:gap-16 lg:items-start xl:gap-20 [@media(min-width:80rem)_and_(max-height:43.75rem)]:gap-12">
-                    {/* Only the first slide is the page's h1; the others are h2 at the same size. */}
-                    <Heading level={slideIndex === 0 ? 1 : 2} size="h1" className={cn(HEADING_TYPE, widths.heading)}>
+                    {/* Slide headlines are h2 at display size: the page h1 is the About
+                        section heading (launch SEO sheet, H00). */}
+                    <Heading level={2} size="h1" className={cn(HEADING_TYPE, widths.heading)}>
                       {slide.heading}
                     </Heading>
                     <p className={cn(BODY_TYPE, widths.body)}>{slide.body}</p>

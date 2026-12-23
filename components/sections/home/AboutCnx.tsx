@@ -38,9 +38,9 @@ export default async function AboutCnx() {
                   <SectionEyebrow label={t("eyebrow")} />
                 </Reveal>
                 <TextReveal delay={cascade(1)}>
-                  {/* Figma H2: 28/36/-1.5 mobile, 40/48/-2.2 at 768 and 1024, 48/56/-2.5 from 1280. */}
+                  {/* The page h1 (launch SEO sheet, H00), styled as the Figma H2: 28/36/-1.5 mobile, 40/48/-2.2 at 768 and 1024, 48/56/-2.5 from 1280. */}
                   <Heading
-                    level={2}
+                    level={1}
                     size="h2"
                     className="text-[28px] leading-[36px] tracking-[-1.5px] md:text-[40px] md:leading-[48px] md:tracking-[-2.2px] xl:text-[48px] xl:leading-[56px] xl:tracking-[-2.5px]"
                   >

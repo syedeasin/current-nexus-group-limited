@@ -10,7 +10,7 @@ import DotEyebrow from "@/components/ui/DotEyebrow";
 import { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
 import { ABOUT_COLUMN } from "@/components/sections/about/why-choose-cnx/AboutHeader";
 import ContactForm from "@/components/sections/contact/ContactForm";
-import { pageTitle } from "@/lib/seo";
+import { launchMetadata, pageTitle } from "@/lib/seo";
 import { assertPageVisible } from "@/lib/page-visibility";
 import { cascade } from "@/lib/motion/timing";
 import { entries, str } from "@/lib/page-content/read";
@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact.meta" });
-  return { title: pageTitle(t("title")), description: t("description") };
+  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, "/contact");
 }
 
 export default async function ContactPage() {
