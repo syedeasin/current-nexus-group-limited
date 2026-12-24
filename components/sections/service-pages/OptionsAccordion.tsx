@@ -26,7 +26,7 @@ export default function OptionsAccordion({ data, tone, ruledButton = false }: Bl
   return (
     <section aria-label={str(data, "heading")} className={cn("w-full", sectionBg(tone))}>
       <Container className={cn("flex flex-col", SECTION_GAP, SECTION_PADDING_TIGHT_TOP)}>
-        <SectionHeader eyebrow={str(data, "eyebrow")} heading={str(data, "heading")} intro={str(data, "intro")} centered />
+        <SectionHeader eyebrow={str(data, "eyebrow")} heading={str(data, "heading")} intro={str(data, "intro")} centered introClassName="max-w-720" />
         <div className="flex flex-col gap-32 lg:grid lg:grid-cols-[minmax(0,413fr)_minmax(0,435fr)] lg:gap-48 xl:grid-cols-[minmax(0,600fr)_minmax(0,640fr)] xl:gap-80">
           <Reveal variant="scale" delay={cascade(1)} className="lg:order-2">
             <PhotoStack

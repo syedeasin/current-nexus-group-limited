@@ -42,7 +42,7 @@ export default function ProductCards({ data, tone, variant, split = false }: Blo
             ) : null}
           </div>
         ) : (
-          <SectionHeader eyebrow={str(data, "eyebrow")} heading={heading} intro={str(data, "intro")} centered introClassName="max-w-760" />
+          <SectionHeader eyebrow={str(data, "eyebrow")} heading={heading} intro={str(data, "intro")} centered introClassName="max-w-760" introMaxExtraLines={0} />
         )}
         <ul className={cn("mx-auto grid w-full gap-16 md:grid-cols-2 lg:gap-20 xl:gap-24", items.length >= 3 && "xl:grid-cols-3", boxed && "max-w-1200")}>
           {items.map(([id, item], index) => (

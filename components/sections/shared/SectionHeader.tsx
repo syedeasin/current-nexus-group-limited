@@ -22,11 +22,13 @@ interface SectionHeaderProps {
   dark?: boolean;
   centered?: boolean;
   introClassName?: string;
+  /** Extra lines TopHeavyText may add to make the wrap top heavy; 0 keeps the intro at its full width. */
+  introMaxExtraLines?: number;
   className?: string;
 }
 
 /** Figma "Section header": eyebrow, H2 8px below it, and an optional intro 20px below that. */
-export default function SectionHeader({ eyebrow, heading, intro, dark = false, centered = false, introClassName, className }: SectionHeaderProps) {
+export default function SectionHeader({ eyebrow, heading, intro, dark = false, centered = false, introClassName, introMaxExtraLines, className }: SectionHeaderProps) {
   return (
     <div className={cn("flex w-full flex-col gap-20", centered && "items-center text-center", className)}>
       <div className={cn("flex w-full flex-col gap-8", centered && "items-center")}>
@@ -45,7 +47,7 @@ export default function SectionHeader({ eyebrow, heading, intro, dark = false, c
         <Reveal as="div" delay={cascade(2)} className={cn(centered && "flex w-full flex-col items-center", introClassName)}>
           {/* TopHeavyText takes plain text only; copy with bold words wraps on its own. */}
           {centered && !intro.includes("**") ? (
-            <TopHeavyText className={cn(BODY_TEXT, dark ? "text-neutral-8" : "text-neutral-3")}>{intro}</TopHeavyText>
+            <TopHeavyText maxExtraLines={introMaxExtraLines} className={cn(BODY_TEXT, dark ? "text-neutral-8" : "text-neutral-3")}>{intro}</TopHeavyText>
           ) : (
             <RichText text={intro} className={dark ? "text-neutral-8" : undefined} />
           )}
