@@ -44,6 +44,8 @@ export type NavLink = {
   /** Raw, already-localised label — used by DB-driven links that have no i18n key. */
   label?: string;
   href: string;
+  /** 72x54 thumbnail shown beside the label in a "groups" panel. */
+  image?: string;
 };
 
 export type NavProduct = {
@@ -150,18 +152,6 @@ export const NAV_ITEMS: NavItem[] = [
             { labelKey: "virtualPowerPlant", href: "/solutions-projects/solutions/virtual-power-plant" },
             { labelKey: "supplyChainFinancing", href: "/solutions-projects/solutions/supply-chain-financing" },
           ],
-          products: [
-            {
-              labelKey: "uranusPro",
-              href: "/products/uranus-pro",
-              image: "/images/manufacturing/bc-solar/g12-0bb-uranus-pro.webp",
-            },
-            {
-              labelKey: "venusPro",
-              href: "/products/venus-pro",
-              image: "/images/manufacturing/bc-solar/g12-0bb-venus-pro.webp",
-            },
-          ],
         },
         {
           labelKey: "renewableProjects",
@@ -191,16 +181,9 @@ export const NAV_ITEMS: NavItem[] = [
   {
     labelKey: "newsRoom",
     href: "/news",
-    panel: {
-      kind: "flat",
-      items: [
-        { labelKey: "news", href: "/news" },
-        { labelKey: "reAnalysis", href: "/news/re-analysis" },
-        { labelKey: "knowledgeDatabase", href: "/news/knowledge-database" },
-        { labelKey: "events", href: "/news/events" },
-        { labelKey: "caseStudies", href: "/news/case-studies" },
-      ],
-    },
+    // A plain link in the final mega menu design (Figma "03 · Navigation"):
+    // the News Room sections are reached from the tabs on /news.
+    panel: { kind: "flat", items: [{ labelKey: "news", href: "/news" }] },
   },
 ];
 
@@ -261,6 +244,33 @@ const KNOWN_LOGO_WIDTHS: Record<string, number> = {
 
 export function knownLogoWidth(logo: string): number | undefined {
   return KNOWN_LOGO_WIDTHS[logo.replace(/ /g, "%20")];
+}
+
+/**
+ * Menu thumbnails from the final mega menu design, by the first word of the
+ * page slug, so dashboard slugs like "residential-solar-solutions" or
+ * "commercial-and-industrial" still find theirs.
+ */
+const NAV_THUMBNAILS: Record<string, string> = {
+  bc: "/images/nav/bc.webp",
+  hjt: "/images/nav/hjt.webp",
+  topcon: "/images/nav/topcon.webp",
+  odm: "/images/nav/odm.webp",
+  revamping: "/images/nav/revamping.webp",
+  residential: "/images/nav/residential.webp",
+  commercial: "/images/nav/commercial.webp",
+  utilities: "/images/nav/utilities.webp",
+  virtual: "/images/nav/virtual.webp",
+  supply: "/images/nav/supply.webp",
+  grid: "/images/nav/utilities.webp",
+  offgrid: "/images/nav/offgrid.webp",
+  project: "/images/nav/project.webp",
+};
+
+function withThumbnail(link: NavLink): NavLink {
+  if (link.image) return link;
+  const image = NAV_THUMBNAILS[firstSlugWord(link.href)];
+  return image ? { ...link, image } : link;
 }
 
 function firstSlugWord(href: string): string {
@@ -382,7 +392,18 @@ export function buildNavItems({ solutions = [], manufacturing = [], brands = [],
     }
     return item;
   });
-  return withoutHidden(items, hidden);
+  const withThumbnails = items.map((item) =>
+    item.panel.kind === "groups"
+      ? {
+          ...item,
+          panel: {
+            ...item.panel,
+            groups: item.panel.groups.map((group) => ({ ...group, links: (group.links ?? []).map(withThumbnail) })),
+          },
+        }
+      : item
+  );
+  return withoutHidden(withThumbnails, hidden);
 }
 
 /**
