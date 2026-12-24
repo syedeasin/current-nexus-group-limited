@@ -191,7 +191,7 @@ export default function BrandTabs({
                       (49px in the 1440 frame). */}
                   {/* -my-8/py-8 give the hover lift and focus ring room inside
                       the scroller without changing the layout. */}
-                  <div className="brand-rail-scroll -my-8 flex gap-12 overflow-x-auto py-8 md:my-0 md:grid md:py-0 md:grid-cols-3 md:gap-24 md:overflow-visible min-[90rem]:gap-49 min-[100rem]:gap-24">
+                  <div className="brand-rail-scroll -my-8 flex gap-12 overflow-x-auto py-8 md:my-0 md:grid md:py-0 md:grid-cols-3 md:gap-24 md:overflow-visible">
                     {brand.products.map((product) => (
                       <ProductCard
                         key={product.key}
@@ -203,10 +203,15 @@ export default function BrandTabs({
                         imageBgClassName="bg-neutral-2"
                         imageBorderClassName="border border-neutral-3"
                         imageSizes="(min-width: 768px) 280px, 200px"
+                        // Trimmed cutouts (images/client/home/premium), each
+                        // contained in the same padded frame: every panel
+                        // stands the same height with an even margin all round.
+                        imageFrameClassName="inset-16 md:inset-24"
+                        splitTitle
                         // Caption: 16px above the title to 1023px (block min 56),
                         // 20px from 1024 with two title lines reserved.
                         infoClassName="min-h-56 gap-0 px-0 pt-16 sm:px-0 sm:pt-16 lg:min-h-0 lg:pt-20"
-                        titleClassName="text-[20px] leading-[28px] tracking-[-0.5px] text-neutral-1 group-hover:text-neutral-1 group-focus-visible:text-neutral-1 lg:min-h-56"
+                        titleClassName="text-[16px] leading-[24px] tracking-[-0.3px] min-[100rem]:text-[18px] min-[100rem]:leading-[26px] min-[100rem]:tracking-[-0.4px] text-neutral-1 group-hover:text-neutral-1 group-focus-visible:text-neutral-1 lg:min-h-48 min-[100rem]:min-h-52"
                       />
                     ))}
                   </div>

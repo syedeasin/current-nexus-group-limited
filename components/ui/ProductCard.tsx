@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "@/components/ui/Picture";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,23 @@ interface ProductCardProps {
   infoClassName?: string;
   /** Replaces the title's size/wrapping classes and is merged over its colour. */
   titleClassName?: string;
+  /**
+   * Splits "Model · Spec" titles into two parts that wrap as wholes: one line
+   * when both fit, otherwise the model on top and the spec below, so a lone
+   * word or a broken model code never ends up on the last line.
+   */
+  splitTitle?: boolean;
   className?: string;
+}
+
+/** Words that carry a hyphen (model codes, "liquid-cooled") never break at it. */
+function TitlePart({ text }: { text: string }) {
+  return text.split(" ").map((word, index) => (
+    <span key={`${word}-${index}`}>
+      {index > 0 ? " " : null}
+      {word.includes("-") ? <span className="whitespace-nowrap">{word}</span> : word}
+    </span>
+  ));
 }
 
 export default function ProductCard({
@@ -49,8 +65,11 @@ export default function ProductCard({
   imageFrameClassName,
   infoClassName,
   titleClassName,
+  splitTitle = false,
   className,
 }: ProductCardProps) {
+  const titleParts = splitTitle ? title.split(/\s+·\s+/).filter(Boolean) : [title];
+  const plainTitle = titleParts.join(" ");
   const reducedMotion = usePrefersReducedMotion();
   const hydrated = useHydrated();
   const imgRef = useRef<HTMLImageElement>(null);
@@ -68,7 +87,7 @@ export default function ProductCard({
   return (
     <Link
       href={href}
-      aria-label={title}
+      aria-label={plainTitle}
       className={cn(
         "group flex w-full flex-col rounded-12",
         "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary",
@@ -146,7 +165,18 @@ export default function ProductCard({
                 : "truncate text-[clamp(12px,3.6vw,14px)] leading-[20px] sm:text-h6")
           )}
         >
-          {title}
+          {titleParts.length > 1
+            ? titleParts.map((part, index) => (
+                // A plain space between the parts is where the line breaks,
+                // so the second line starts flush and stays centred.
+                <Fragment key={part}>
+                  {index > 0 ? " " : null}
+                  <span className="inline-block [text-wrap:pretty]">
+                    <TitlePart text={part} />
+                  </span>
+                </Fragment>
+              ))
+            : title}
         </span>
       </div>
     </Link>

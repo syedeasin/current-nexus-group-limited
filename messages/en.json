@@ -198,32 +198,32 @@
           "products": {
             "product1": {
               "title": "TNC 2.0 FULLX TWMNH-48HW · 480–500 W",
-              "image": "/images/client/tier1-brands/products/tongwei-tnc-54.webp",
+              "image": "/images/client/home/premium/tongwei-tnc2-fullx-48hw.webp",
               "href": "/tier-1-brands/tongwei#products"
             },
             "product2": {
               "title": "TNC 2.0 TWMNH-48HD · 455–475 W",
-              "image": "/images/client/tier1-brands/products/tongwei-tnc2-48hd.webp",
+              "image": "/images/client/home/premium/tongwei-tnc2-48hd.webp",
               "href": "/tier-1-brands/tongwei#products"
             },
             "product3": {
               "title": "TNC 1.0 TWMNH-54HD · 500–520 W",
-              "image": "/images/client/tier1-brands/products/tongwei-tnc1-54hd.webp",
+              "image": "/images/client/home/premium/tongwei-tnc1-54hd.webp",
               "href": "/tier-1-brands/tongwei#products"
             },
             "product4": {
               "title": "TNC TWMND-72HD · 580–600 W",
-              "image": "/images/client/tier1-brands/products/tongwei-tnc-72.webp",
+              "image": "/images/client/home/premium/tongwei-tnc-72hd.webp",
               "href": "/tier-1-brands/tongwei#products"
             },
             "product5": {
               "title": "TNC 3.0 TWMNH-66QD · 645–670 W",
-              "image": "/images/client/tier1-brands/products/tongwei-tnc3-66qd-g12r.webp",
+              "image": "/images/client/home/premium/tongwei-tnc3-66qd.webp",
               "href": "/tier-1-brands/tongwei#products"
             },
             "product6": {
               "title": "TNC 3.0 TWMNF-66QD · 740–770 W",
-              "image": "/images/client/tier1-brands/products/tongwei-tnc3-66qd-g12.webp",
+              "image": "/images/client/home/premium/tongwei-tnc3-66qd-f.webp",
               "href": "/tier-1-brands/tongwei#products"
             }
           }
@@ -233,18 +233,18 @@
           "title": "HiTHIUM",
           "products": {
             "product1": {
-              "title": "∞Power 1022 kWh liquid-cooled BESS",
-              "image": "/images/client/tier1-brands/products/hithium-infinity-power-1022.webp",
+              "title": "∞Power liquid-cooled BESS · 1022 kWh",
+              "image": "/images/client/home/premium/hithium-infinity-power-1022.webp",
               "href": "/tier-1-brands/hithium#products"
             },
             "product2": {
-              "title": "ESS Cabinet 125 kW / 261 kWh",
-              "image": "/images/client/products/rail/hithium-ess-cabinet.webp",
+              "title": "ESS Cabinet · 125 kW / 261 kWh",
+              "image": "/images/client/home/premium/hithium-ess-cabinet.webp",
               "href": "/tier-1-brands/hithium#products"
             },
             "product3": {
-              "title": "PV and ESS Integrated Machine 125 kW / 261 kWh",
-              "image": "/images/client/products/rail/hithium-integrated.webp",
+              "title": "PV and ESS Integrated Machine · 125 kW / 261 kWh",
+              "image": "/images/client/home/premium/hithium-integrated.webp",
               "href": "/tier-1-brands/hithium#products"
             }
           }
