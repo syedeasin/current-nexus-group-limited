@@ -9,6 +9,7 @@ import Heading from "@/components/ui/Heading";
 import DotEyebrow from "@/components/ui/DotEyebrow";
 import { SECTION_PADDING } from "@/components/sections/shared/SectionHeader";
 import { ABOUT_COLUMN } from "@/components/sections/about/why-choose-cnx/AboutHeader";
+import OrganizationJsonLd from "@/components/sections/shared/OrganizationJsonLd";
 import ContactForm from "@/components/sections/contact/ContactForm";
 import { launchMetadata, pageTitle } from "@/lib/seo";
 import { assertPageVisible } from "@/lib/page-visibility";
@@ -18,8 +19,8 @@ import { cn } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "contact.meta" });
-  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, "/contact");
+  const t = await getTranslations({ locale, namespace: "contact" });
+  return launchMetadata({ title: pageTitle(t("meta.title")), description: t("meta.description") }, locale, "/contact", t("banner.image"));
 }
 
 export default async function ContactPage() {
@@ -60,6 +61,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <OrganizationJsonLd />
       <PageBanner
         eyebrowLabel={t("banner.eyebrow")}
         heading={t("banner.heading")}

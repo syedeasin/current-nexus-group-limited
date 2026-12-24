@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/site.config";
 import type { PublishedManufacturingPage } from "@/lib/data/manufacturing-pages";
-import { pageTitle } from "@/lib/seo";
+import { absoluteUrl, pageTitle } from "@/lib/seo";
 
-/** Resolve a stored image path (or absolute URL) to an absolute URL for OG/Twitter tags and JSON-LD. Mirrors news/[slug]'s toAbsolute(). */
-export function toAbsolute(pathOrUrl: string): string {
-  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url;
-  return `${base}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
-}
+/** Resolve a stored image path (or absolute URL) to an absolute URL for OG/Twitter tags and JSON-LD. */
+export const toAbsolute = absoluteUrl;
 
 function manufacturingUrl(categorySegment: "solar-panels" | "bess", locale: string, slug: string): string {
   return toAbsolute(`/${locale}/manufacturing/${categorySegment}/${slug}`);

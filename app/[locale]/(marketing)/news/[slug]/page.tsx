@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import ArticlePage from "@/components/sections/news/ArticlePage";
 import CaseStudyDetail from "@/components/sections/news/CaseStudyDetail";
 import { getAllSlugs, getOtherCaseStudies, getPostBySlug } from "@/lib/data/news";
-import { postPublicUrl } from "@/lib/routes";
+import { postPublicPath } from "@/lib/routes";
 import { siteConfig } from "@/site.config";
-import { pageTitle } from "@/lib/seo";
+import { absoluteUrl, pageTitle } from "@/lib/seo";
 
 /** Render posts published after build on demand instead of 404ing. */
 export const dynamicParams = true;
@@ -20,13 +20,6 @@ function plainText(html: string): string {
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-}
-
-/** Resolve a stored image path (or absolute URL) to an absolute URL for OG tags. */
-function toAbsolute(pathOrUrl: string): string {
-  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.url;
-  return `${base}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
 }
 
 export async function generateMetadata({
@@ -44,12 +37,12 @@ export async function generateMetadata({
   const title = post.metaTitle || post.title;
   const description =
     post.metaDescription || post.excerpt || plainText(post.content).slice(0, 155);
-  const canonical = post.canonicalUrl || postPublicUrl(locale, slug);
-  const url = postPublicUrl(locale, slug);
+  const canonical = post.canonicalUrl || absoluteUrl(postPublicPath(locale, slug));
+  const url = absoluteUrl(postPublicPath(locale, slug));
 
   const imagePath = post.ogImage || post.coverImage;
   const images = imagePath
-    ? [{ url: toAbsolute(imagePath), alt: post.coverImageAlt || post.title }]
+    ? [{ url: absoluteUrl(imagePath), alt: post.coverImageAlt || post.title }]
     : undefined;
 
   return {
@@ -83,7 +76,7 @@ export default async function NewsDetailsPage({
   const post = await getPostBySlug(slug, locale);
   if (!post) notFound();
 
-  const postUrl = postPublicUrl(locale, slug);
+  const postUrl = absoluteUrl(postPublicPath(locale, slug));
 
   const isEvent = post.section === "EVENTS" && Boolean(post.eventStartDate);
   const articleJsonLd = isEvent
@@ -94,7 +87,7 @@ export default async function NewsDetailsPage({
         "@type": "Event",
         name: post.title,
         ...(post.excerpt ? { description: post.excerpt } : {}),
-        ...(post.coverImage ? { image: [toAbsolute(post.coverImage)] } : {}),
+        ...(post.coverImage ? { image: [absoluteUrl(post.coverImage)] } : {}),
         startDate: post.eventStartDate!.slice(0, 10),
         ...(post.eventEndDate ? { endDate: post.eventEndDate.slice(0, 10) } : {}),
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
@@ -106,7 +99,7 @@ export default async function NewsDetailsPage({
         "@context": "https://schema.org",
         "@type": "Article",
         headline: post.title,
-        ...(post.coverImage ? { image: [toAbsolute(post.coverImage)] } : {}),
+        ...(post.coverImage ? { image: [absoluteUrl(post.coverImage)] } : {}),
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         author: [{ "@type": "Person", name: post.authorName }],

@@ -24,8 +24,8 @@ const LEGAL_PATHS: Record<LegalKey, string> = {
 };
 
 export async function legalMetadata(locale: string, key: LegalKey): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: `legal.${key}.meta` });
-  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, LEGAL_PATHS[key]);
+  const t = await getTranslations({ locale, namespace: `legal.${key}` });
+  return launchMetadata({ title: pageTitle(t("meta.title")), description: t("meta.description") }, locale, LEGAL_PATHS[key], t("bannerImage"));
 }
 
 type Block = { kind: "text"; text: string } | { kind: "list"; items: string[] };

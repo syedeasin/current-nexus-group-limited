@@ -8,8 +8,8 @@ import type { ProductCategory } from "@/lib/data/manufacturing";
 import { launchMetadata, pageTitle } from "@/lib/seo";
 
 export async function categoryMetadata(category: ProductCategory): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations(`${category.namespace}.meta`), getLocale()]);
-  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, `/manufacturing/${category.slug}`);
+  const [t, locale] = await Promise.all([getTranslations(category.namespace), getLocale()]);
+  return launchMetadata({ title: pageTitle(t("meta.title")), description: t("meta.description") }, locale, `/manufacturing/${category.slug}`, t("banner.image"));
 }
 
 export default async function CategoryPage({ category }: { category: ProductCategory }) {

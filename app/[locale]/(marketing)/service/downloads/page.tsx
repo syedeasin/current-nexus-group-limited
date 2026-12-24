@@ -19,8 +19,8 @@ import { assertPageVisible } from "@/lib/page-visibility";
 const BASE_PATH = "/service/downloads";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations("service.downloads.meta"), getLocale()]);
-  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, "/service/downloads");
+  const [t, locale] = await Promise.all([getTranslations("service.downloads"), getLocale()]);
+  return launchMetadata({ title: pageTitle(t("meta.title")), description: t("meta.description") }, locale, "/service/downloads", t("banner.image"));
 }
 
 /** next-intl's locale strings are lower case; Prisma's enum is upper. */

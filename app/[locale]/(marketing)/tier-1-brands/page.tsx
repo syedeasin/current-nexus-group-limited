@@ -30,8 +30,8 @@ const CNX_LOGO = "/logos/cnx-logo-dark.svg";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "tier1Brands.meta" });
-  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, "/tier-1-brands");
+  const t = await getTranslations({ locale, namespace: "tier1Brands" });
+  return launchMetadata({ title: pageTitle(t("meta.title")), description: t("meta.description") }, locale, "/tier-1-brands", t("hero.image"));
 }
 
 /**

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import PageBanner from "@/components/sections/shared/PageBanner";
-import { pageTitle } from "@/lib/seo";
+import { launchMetadata, pageTitle } from "@/lib/seo";
 import { assertPageVisible } from "@/lib/page-visibility";
 
 export async function generateMetadata({
@@ -10,12 +10,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "about.technology.meta" });
+  const t = await getTranslations({ locale, namespace: "about.technology" });
 
-  return {
-    title: pageTitle(t("title")),
-    description: t("description"),
-  };
+  return launchMetadata(
+    { title: pageTitle(t("meta.title")), description: t("meta.description") },
+    locale,
+    "/about/technology",
+    t("banner.image")
+  );
 }
 
 export default async function TechnologyPage() {

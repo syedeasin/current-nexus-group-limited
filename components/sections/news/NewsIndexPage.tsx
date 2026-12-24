@@ -11,8 +11,8 @@ import { assertPageVisible, getHiddenPaths } from "@/lib/page-visibility";
 import { launchMetadata, pageTitle } from "@/lib/seo";
 
 export async function newsSectionMetadata(section: PostSection): Promise<Metadata> {
-  const [t, locale] = await Promise.all([getTranslations(`news.sections.${NEWS_SECTIONS[section].messageKey}.meta`), getLocale()]);
-  return launchMetadata({ title: pageTitle(t("title")), description: t("description") }, locale, NEWS_SECTIONS[section].path);
+  const [t, locale] = await Promise.all([getTranslations(`news.sections.${NEWS_SECTIONS[section].messageKey}`), getLocale()]);
+  return launchMetadata({ title: pageTitle(t("meta.title")), description: t("meta.description") }, locale, NEWS_SECTIONS[section].path, t("bannerImage"));
 }
 
 /**

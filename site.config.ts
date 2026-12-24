@@ -3,6 +3,10 @@ export const siteConfig = {
   legalName: "Current Nexus Group Limited",
   /** Placeholder production domain — used for canonical URLs, OG/Twitter tags, and share links until the real domain is confirmed. */
   url: "https://www.currentnexus.com",
+  /** Picture shown when a page without its own banner is shared (WhatsApp, LinkedIn…). */
+  shareImage: "/images/client/cta/cta-1.webp",
+  /** Square logo for search engines (Organization structured data). */
+  logo: "/logos/cnx-logo-square.png",
   /** Defaults — overridable in Dashboard → Pages → Footer → Contact info. */
   contact: {
     /** Footer addresses (revision 1213). An empty name and address hides that address. */

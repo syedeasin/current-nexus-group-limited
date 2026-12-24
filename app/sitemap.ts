@@ -32,6 +32,9 @@ const STATIC_PATHS = [
   "/terms",
 ];
 
+/** Published in the dashboard, but forwarded to a code-built page by next.config.ts `redirects`. */
+const REDIRECTED_PATHS = new Set(["/manufacturing/solar-panels/bc-solar-panels"]);
+
 function entry(locale: string, path: string, lastModified?: Date): MetadataRoute.Sitemap[number] {
   return {
     url: `${siteConfig.url}/${locale}${path}`,
@@ -74,7 +77,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
     pages.push(
       ...posts.map((p) => single(p.locale, `/news/${p.slug}`, p.updatedAt)),
-      ...manufacturing.map((p) => single(p.locale, manufacturingEntryHref(p.category, p.slug), p.updatedAt)),
+      ...manufacturing
+        .filter((p) => !REDIRECTED_PATHS.has(manufacturingEntryHref(p.category, p.slug)))
+        .map((p) => single(p.locale, manufacturingEntryHref(p.category, p.slug), p.updatedAt)),
       ...solutions.map((p) => single(p.locale, solutionEntryHref(p.menuGroup, p.slug), p.updatedAt)),
       ...brands.map((p) => single(p.locale, brandEntryHref(p.slug), p.updatedAt))
     );

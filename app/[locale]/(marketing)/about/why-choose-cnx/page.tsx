@@ -6,6 +6,7 @@ import WhoWeAre from "@/components/sections/about/why-choose-cnx/WhoWeAre";
 import SourcingRoutes from "@/components/sections/about/why-choose-cnx/SourcingRoutes";
 import CaseStudy from "@/components/sections/about/why-choose-cnx/CaseStudy";
 import FinalInquiry from "@/components/sections/about/why-choose-cnx/FinalInquiry";
+import OrganizationJsonLd from "@/components/sections/shared/OrganizationJsonLd";
 import { launchMetadata, pageTitle } from "@/lib/seo";
 import { assertPageVisible } from "@/lib/page-visibility";
 
@@ -15,16 +16,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "about.whyChooseCnx.meta" });
+  const t = await getTranslations({ locale, namespace: "about.whyChooseCnx" });
 
   return launchMetadata(
     {
-      title: pageTitle(t("title")),
-      description: t("description"),
-      keywords: t("keywords") || undefined,
+      title: pageTitle(t("meta.title")),
+      description: t("meta.description"),
+      keywords: t("meta.keywords") || undefined,
     },
     locale,
-    "/about/why-choose-cnx"
+    "/about/why-choose-cnx",
+    t("hero.backgroundImage")
   );
 }
 
@@ -33,6 +35,7 @@ export default async function WhyChooseCnxPage() {
 
   return (
     <>
+      <OrganizationJsonLd />
       <Hero />
       <WhoWeAre />
       <CompetitiveAdvantage />
