@@ -356,6 +356,30 @@ export async function getPostBySlug(
 }
 
 /**
+ * "en" when `href` is a news article published in English but not in `locale`,
+ * so a link to it opens the English article instead of a 404. Otherwise
+ * undefined: link in the current language.
+ */
+export async function getNewsLinkFallbackLocale(href: string, locale: string): Promise<"en" | undefined> {
+  const slug = /^\/news\/([^/?#]+)\/?$/.exec(href)?.[1];
+  const prismaLocale = toPrismaLocale(locale);
+  const english = toPrismaLocale("en");
+  if (!slug || !prismaLocale || !english || prismaLocale === english) return undefined;
+
+  try {
+    const rows = await prisma.post.findMany({
+      where: { slug, locale: { in: [prismaLocale, english] }, status: PostStatus.PUBLISHED },
+      select: { locale: true },
+    });
+    const has = (value: typeof english) => rows.some((row) => row.locale === value);
+    return !has(prismaLocale) && has(english) ? "en" : undefined;
+  } catch (error) {
+    console.error("[news] could not check the article's languages", error);
+    return undefined;
+  }
+}
+
+/**
  * Previous (newer) and next (older) published post in the same locale and
  * News Room section, ordered by publishedAt, for the prev/next navigation on
  * the detail page.

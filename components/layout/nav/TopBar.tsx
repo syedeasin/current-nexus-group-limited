@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Mail } from "lucide-react";
 import { ArrowRight } from "@/components/icons/ArrowRight";
 import { Whatsapp } from "@/components/icons/Whatsapp";
 import { Link } from "@/i18n/navigation";
+import { getNewsLinkFallbackLocale } from "@/lib/data/news";
 import { cn } from "@/lib/utils";
 import LanguageSwitcher from "./LanguageSwitcher";
 
@@ -31,6 +32,7 @@ export default async function TopBar() {
   const email = value("email");
   const whatsapp = value("whatsapp").replace(/\D/g, "");
   const showNews = t("show") === "true" && t("message").trim() !== "";
+  const newsLocale = showNews ? await getNewsLinkFallbackLocale(t("href"), await getLocale()) : undefined;
 
   const contactItems: { key: string; node: ReactNode }[] = [];
   if (whatsapp) {
@@ -60,7 +62,12 @@ export default async function TopBar() {
     <div className="hidden h-40 bg-primary text-p4 tracking-[-0.5px] text-white xl:block">
       <div className="mx-auto flex h-full w-full max-w-[calc(var(--container-max)+var(--header-gutter)*2)] items-center justify-between gap-24 px-[var(--header-gutter)]">
         {showNews ? (
-          <Link href={t("href")} className={cn("group flex min-w-0 items-center gap-12 rounded-4", FOCUS)}>
+          <Link
+            href={t("href")}
+            locale={newsLocale}
+            hrefLang={newsLocale}
+            className={cn("group flex min-w-0 items-center gap-12 rounded-4", FOCUS)}
+          >
             <span className="shrink-0 font-semibold text-secondary">{t("tag")}</span>
             <Divider />
             <span className="truncate">{t("message")}</span>

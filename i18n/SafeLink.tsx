@@ -64,16 +64,27 @@ export function LinkAvailabilityProvider({
   return <LinkAvailabilityContext.Provider value={resolve}>{children}</LinkAvailabilityContext.Provider>;
 }
 
+/** Files and endpoints (datasheets, uploads): they have no language version, so "/en" must not be added. */
+const FILE_PATH = /^\/(?:api|media|uploads)\//;
+
 /**
  * Locale-aware link that degrades to plain text when its target page doesn't
  * exist yet, so cards and menus never lead visitors to a 404. With
  * `fallbackHref` (e.g. a product card: product page → its category page) it
- * links there instead while the first page is unpublished.
+ * links there instead while the first page is unpublished. File links
+ * ("/api/downloads/…", "/media/…") render as a plain <a>.
  */
 export default function SafeLink({ fallbackHref, ...props }: ComponentProps<typeof BaseLink> & { fallbackHref?: string }) {
   const resolve = useContext(LinkAvailabilityContext);
   const href = typeof props.href === "string" ? props.href : props.href.pathname ?? "";
   if (!href) return <BaseLink {...props} />;
+
+  if (typeof props.href === "string" && FILE_PATH.test(href)) {
+    // The router-only props mean nothing on a plain <a>.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { href: _href, locale, prefetch, replace, scroll, shallow, passHref, legacyBehavior, onNavigate, as, ...anchorProps } = props;
+    return <a {...anchorProps} href={href} />;
+  }
 
   const target = resolve(href) ?? (fallbackHref ? resolve(fallbackHref) : null);
   if (target === null) {
