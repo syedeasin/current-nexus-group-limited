@@ -16,6 +16,7 @@ import { readContactFields } from "@/lib/inquiries/form-fields";
 import { entries, str } from "@/lib/page-content/read";
 import type { MessageTree } from "@/lib/page-content/tree";
 import { cascade } from "@/lib/motion/timing";
+import { revealOnMount } from "@/lib/motion/reveal-on-mount";
 import { cn } from "@/lib/utils";
 
 /**
@@ -133,7 +134,7 @@ export default function BlockInquiryForm({
         </div>
 
         {sent ? (
-          <div role="status" className={cn("flex flex-col items-start gap-16 self-start rounded-16 p-24 xl:p-32", tone === "white" ? "bg-surface-2" : "bg-white")}>
+          <div ref={revealOnMount} tabIndex={-1} role="status" className={cn("outline-none flex flex-col items-start gap-16 self-start rounded-16 p-24 xl:p-32", tone === "white" ? "bg-surface-2" : "bg-white")}>
             <span className="flex size-56 items-center justify-center rounded-full bg-success/10 text-success">
               <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
             </span>

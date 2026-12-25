@@ -8,6 +8,7 @@ import { usePathname } from "@/i18n/navigation";
 import { submitContact, type ContactErrorKey, type ContactFieldError } from "@/lib/inquiries/actions";
 import { readContactFields } from "@/lib/inquiries/form-fields";
 import { Field, FieldControl } from "@/components/sections/contact/FormFields";
+import { revealOnMount } from "@/lib/motion/reveal-on-mount";
 
 export default function ContactForm() {
   const t = useTranslations("contact.form");
@@ -47,7 +48,7 @@ export default function ContactForm() {
 
   if (sentTo !== null) {
     return (
-      <div role="status" className="flex flex-col items-start gap-16 rounded-[28px] bg-surface-2 p-24 md:p-40">
+      <div ref={revealOnMount} tabIndex={-1} role="status" className="outline-none flex flex-col items-start gap-16 rounded-[28px] bg-surface-2 p-24 md:p-40">
         <span className="flex size-56 items-center justify-center rounded-full bg-success/10 text-success">
           <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
         </span>

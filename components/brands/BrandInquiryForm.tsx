@@ -12,6 +12,7 @@ import Container from "@/components/layout/Container";
 import { Field, FieldControl } from "@/components/sections/contact/FormFields";
 import { BRAND_QUOTE_EVENT } from "@/components/brands/BrandProducts";
 import { submitBrandInquiry, type ContactErrorKey, type ContactFieldError } from "@/lib/inquiries/actions";
+import { revealOnMount } from "@/lib/motion/reveal-on-mount";
 import { cn } from "@/lib/utils";
 import type { BrandContent } from "@/lib/brands/content";
 
@@ -82,7 +83,7 @@ export default function BrandInquiryForm({ slug, data }: { slug: string; data: B
         <SectionHeader eyebrow={data.eyebrow} heading={data.heading} intro={data.body} introClassName="max-w-535" className="xl:sticky xl:top-120 xl:self-start" />
 
         {sentTo !== null ? (
-          <div role="status" className="flex flex-col items-start gap-16 self-start rounded-16 bg-surface-2 p-24 xl:p-32">
+          <div ref={revealOnMount} tabIndex={-1} role="status" className="outline-none flex flex-col items-start gap-16 self-start rounded-16 bg-surface-2 p-24 xl:p-32">
             <span className="flex size-56 items-center justify-center rounded-full bg-success/10 text-success">
               <CheckCircle2 size={28} strokeWidth={1.5} aria-hidden="true" />
             </span>

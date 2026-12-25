@@ -12,6 +12,7 @@ import SectionEyebrow from "@/components/ui/SectionEyebrow";
 import { Link, usePathname } from "@/i18n/navigation";
 import { submitProductQuote } from "@/lib/inquiries/actions";
 import { ChevronRight } from "@/components/icons/ChevronRight";
+import { revealOnMount } from "@/lib/motion/reveal-on-mount";
 import { cn } from "@/lib/utils";
 import type { QuotationFormSection } from "@/lib/data/products/types";
 
@@ -159,7 +160,12 @@ export default function QuotationForm({ data, productName }: { data: QuotationFo
               {data.heading}
             </Heading>
           </div>
-          <div className="flex w-full max-w-840 flex-col items-center gap-16 rounded-16 border border-neutral-10 bg-surface-2 p-48 text-center">
+          <div
+            ref={revealOnMount}
+            tabIndex={-1}
+            role="status"
+            className="flex w-full max-w-840 flex-col items-center gap-16 rounded-16 border border-neutral-10 bg-surface-2 p-48 text-center outline-none"
+          >
             <Heading level={3} size="h5">
               Thanks — your inquiry is in.
             </Heading>
